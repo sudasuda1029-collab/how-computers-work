@@ -34,7 +34,16 @@
 .theme-defense { --accent: #047857; --accent-soft: #dcf5ea; --accent-grad-1: #059669; --accent-grad-2: #34d399; }
 .theme-privacy { --accent: #b45309; --accent-soft: #fdf0dc; --accent-grad-1: #d97706; --accent-grad-2: #fbbf24; }
 .theme-glossary{ --accent: #0f766e; --accent-soft: #d9f2ef; --accent-grad-1: #0d9488; --accent-grad-2: #2dd4bf; }
+.theme-quiz    { --accent: #c2410c; --accent-soft: #fdeee2; --accent-grad-1: #ea580c; --accent-grad-2: #f59e0b; }
 .theme-home    { --accent: #1e50c8; --accent-soft: #e3ebfd; --accent-grad-1: #2f6bff; --accent-grad-2: #7c3aed; }
+
+/* クイズの正誤カラー */
+:root {
+  --ok: #15803d;
+  --ok-soft: #dcf5e3;
+  --ng: #b91c1c;
+  --ng-soft: #fde3e3;
+}
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -59,7 +68,15 @@
   .theme-defense { --accent: #5fd3a5; --accent-soft: #173d31; }
   .theme-privacy { --accent: #f5b95f; --accent-soft: #453311; }
   .theme-glossary{ --accent: #5fd0c5; --accent-soft: #173c39; }
+  .theme-quiz    { --accent: #ffb27a; --accent-soft: #452a15; }
   .theme-home    { --accent: #8db4ff; --accent-soft: #1d2c52; }
+
+  :root {
+    --ok: #4ade80;
+    --ok-soft: #14351f;
+    --ng: #ff9d9d;
+    --ng-soft: #451b1b;
+  }
 }
 
 /* ---------- ベース ---------- */
@@ -804,6 +821,141 @@ footer {
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+/* ---------- チェックテスト（クイズ） ---------- */
+.quiz-total {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 6px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
+}
+
+.quiz-total .quiz-total-num { color: var(--accent); font-size: 1.15rem; }
+
+.quiz-session {
+  margin: 34px 0 10px;
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.quiz-session > h3 {
+  font-size: 1.08rem;
+  margin: 0 0 14px;
+  padding: 8px 14px;
+  background: var(--accent-soft);
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.quiz-q {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz-q .quiz-q-text {
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.quiz-q .quiz-q-text .quiz-q-no {
+  display: inline-block;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 1px 10px;
+  margin-right: 8px;
+  vertical-align: 0.12em;
+}
+
+.quiz-choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.quiz-choices li { margin: 0; }
+
+.quiz-choice {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.quiz-choice:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quiz-choice:disabled { cursor: default; opacity: 0.85; }
+
+.quiz-choice.is-correct {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.quiz-choice.is-wrong {
+  border-color: var(--ng);
+  background: var(--ng-soft);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.quiz-explain {
+  display: none;
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  background: var(--accent-soft);
+  border-radius: 10px;
+  font-size: 0.93rem;
+}
+
+.quiz-q.answered .quiz-explain { display: block; }
+
+.quiz-explain .quiz-result {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.quiz-explain .quiz-result.ok { color: var(--ok); }
+.quiz-explain .quiz-result.ng { color: var(--ng); }
+
+.quiz-score {
+  margin: 4px 0 0;
+  padding: 10px 16px;
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.quiz-score .quiz-score-num { color: var(--accent); }
 
 /* ---------- レスポンシブ ---------- */
 @media (max-width: 900px) {

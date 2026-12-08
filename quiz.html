@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>チェックテスト | コンピュータの仕組み入門</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-quiz">
+<header>
+  <div class="header-inner">
+    <p class="site-title"><a href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>コンピュータの仕組み入門</a></p>
+    <nav aria-label="サイト内ナビゲーション">
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="network.html">ネットワークの仕組み</a></li>
+        <li><a href="crypto.html">暗号と認証</a></li>
+        <li><a href="threats.html">脅威と攻撃手法</a></li>
+        <li><a href="defense.html">防御の考え方</a></li>
+        <li><a href="privacy.html">プライバシーと倫理・法制度</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="quiz.html" class="current" aria-current="page">チェックテスト</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="chapter-hero">
+    <p class="chapter-no">CHECK TEST</p>
+    <h1>チェックテスト</h1>
+  </div>
+
+  <div class="layout">
+    <aside class="toc">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6H21M8.5 12H21M8.5 18H21"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>目次</h2>
+      <ol>
+        <li><a href="#rinri">情報倫理</a></li>
+        <li><a href="#rinri-w1">情報倫理 第1回</a></li>
+        <li><a href="#rinri-w2">情報倫理 第2回</a></li>
+        <li><a href="#rinri-w3">情報倫理 第3回</a></li>
+        <li><a href="#rinri-w4">情報倫理 第4回</a></li>
+        <li><a href="#rinri-w5">情報倫理 第5回</a></li>
+        <li><a href="#rinri-w7">情報倫理 第7回</a></li>
+        <li><a href="#rinri-w8">情報倫理 第8回</a></li>
+        <li><a href="#rinri-w9">情報倫理 第9回</a></li>
+        <li><a href="#rinri-w10">情報倫理 第10回</a></li>
+        <li><a href="#rinri-w11">情報倫理 第11回</a></li>
+        <li><a href="#rinri-w12">情報倫理 第12回</a></li>
+        <li><a href="#rinri-w13">情報倫理 第13回</a></li>
+        <li><a href="#rinri-w14">情報倫理 第14回</a></li>
+        <li><a href="#rinri-w15">情報倫理 第15回</a></li>
+        <li><a href="#sec">情報セキュリティI</a></li>
+        <li><a href="#sec-w1">情報セキュリティI 第1回</a></li>
+        <li><a href="#sec-w2">情報セキュリティI 第2回</a></li>
+        <li><a href="#sec-w3">情報セキュリティI 第3回</a></li>
+        <li><a href="#sec-w4">情報セキュリティI 第4回</a></li>
+        <li><a href="#sec-w5">情報セキュリティI 第5回</a></li>
+        <li><a href="#sec-w6">情報セキュリティI 第6回</a></li>
+        <li><a href="#sec-w7">情報セキュリティI 第7回</a></li>
+        <li><a href="#sec-w8">情報セキュリティI 第8回</a></li>
+        <li><a href="#sec-w9">情報セキュリティI 第9回</a></li>
+        <li><a href="#net">コンピュータネットワーク</a></li>
+        <li><a href="#net-w1">コンピュータネットワーク 第1回</a></li>
+        <li><a href="#net-w2">コンピュータネットワーク 第2回</a></li>
+        <li><a href="#net-w3">コンピュータネットワーク 第3回</a></li>
+        <li><a href="#net-w4">コンピュータネットワーク 第4回</a></li>
+        <li><a href="#net-w5">コンピュータネットワーク 第5回</a></li>
+        <li><a href="#net-w7">コンピュータネットワーク 第7回</a></li>
+        <li><a href="#net-w9">コンピュータネットワーク 第9回</a></li>
+        <li><a href="#net-w10">コンピュータネットワーク 第10回</a></li>
+      </ol>
+    </aside>
+
+    <article>
+  <p class="lead">講義の「一回ごと」に用意した理解度チェックです。各回3問の4択クイズで、選択肢をクリックするとすぐに正解・不正解と解説が表示されます。講義資料の内容にもとづいて作っています。</p>
+  <p class="quiz-total">全体のスコア：<span class="quiz-total-num" id="quiz-total-num">0</span> / 93 問正解</p>
+
+  <h2 id="rinri">情報倫理</h2>
+  <p class="lead">情報倫理の講義資料にもとづくチェックテストです（全14回・42問）。</p>
+  <section class="quiz-session" id="rinri-w1">
+    <h3>第1回 コミュニケーションとインターネットの歴史と特徴</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>資料でいう「データ」と「情報」の関係として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">情報はやり取りの手段で、データが伝えたい意味である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">データはやり取りの手段で、本当に伝えたいのは意味のある情報である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">データと情報はまったく同じ意味である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">データだけを送れば、意味が伝わらなくてもコミュニケーションになる</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>資料では、必要なのは情報のやり取りであり、データはそれを行うための手段だと説明されています。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>ARPANETが目指したネットワークの特徴はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">中央の大型コンピュータに機能を集中させること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">電話線だけで全国を星型につなぐこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">商用サービスだけを高速化すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">一部の回線が切れても通信できるよう、機能を分散させること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ARPANETは機能を分散し、一部が破断しても通信を確保できる冗長性のある構成を目指しました。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>IPv6アドレスについて正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">32ビットで約43億個のアドレスが使える</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">64ビットで電話番号と同じ桁数である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">128ビットで、IPv4よりはるかに多くのアドレスが使える</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">16ビットで家庭内だけで使うもの</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>資料ではIPv6は128ビットで、IPv4の約43億個をはるかに上回る数のアドレスを提供できるとされています。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w2">
+    <h3>第2回 インターネット社会への攻撃と対策</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>情報セキュリティにおける「脆弱性」とは何ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">攻撃に利用されうる、ソフトウェアなどの安全性上の弱点</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">インターネットの通信速度が遅い状態</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">パスワードを長くしすぎた状態</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">ウイルス対策ソフトの名前</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>脆弱性とは、攻撃者が侵入やウイルス感染などに利用する情報セキュリティ上の弱点のことです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>SQLインジェクションとはどのような攻撃ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">サーバに大量のアクセスをして停止させる攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">辞書の単語を試してパスワードを当てる攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">不正なSQL文を入力して、個人情報の窃取やデータ改ざんを行う攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">本物そっくりのサイトでパスワードを入力させる攻撃</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>SQLインジェクションは、不正なSQL文をデータベースに入力して情報の窃取や改ざんを行う攻撃です。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>多要素認証で組み合わせる3つの要素の例として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">氏名・住所・生年月日</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">メール・ホームページ・DNS</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">会社名・部署名・役職</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">知識情報・所持情報・生体情報</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>多要素認証は、パスワードなどの知識情報、スマホなどの所持情報、指紋などの生体情報から2つ以上を組み合わせます。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w3">
+    <h3>第3回 情報通信政策の変遷</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>Society 5.0の説明として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">工場の機械だけを自動化する社会</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">紙の手続きをすべて残す社会</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">インターネットを使わない社会</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">サイバー空間と現実空間を高度に融合し、経済発展と社会的課題の解決を両立する人間中心の社会</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>Society 5.0は、サイバー空間とフィジカル空間を融合させ、経済発展と課題解決を両立する人間中心の社会です。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>Trusted Webとはどのような仕組みですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">特定のサービスに過度に依存せず、データ自体やデータのやり取りを検証できるようにして信頼を高める仕組み</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">すべてのサイトを1つの会社が管理する仕組み</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">パスワードを不要にする決済の仕組み</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">政府だけがホームページを作れる仕組み</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>Trusted Webは、特定のサービスに依存せず、データやそのやり取りを検証できる領域を広げて信頼を高める仕組みです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>サイバー・フィジカル・セキュリティ対策フレームワーク（CPSF）の目的はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">個人のパスワードを管理すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">Society 5.0などでつながるサプライチェーン全体のサイバーセキュリティを確保すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">電子メールだけを暗号化すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">病院のカルテを紙に戻すこと</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>CPSFは、新たなサプライチェーン全体のサイバーセキュリティ確保のため、産業に求められる対策の全体像を整理するものです。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w4">
+    <h3>第4回 個人情報保護とプライバシー</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>「個人情報」の説明として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">私生活上の事実で、まだ知られていないこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">本人が秘密にしたい気持ちのこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">特定の個人を識別できる情報</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">公開してもよい情報だけを指す言葉</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>個人情報は特定の個人を識別できる情報であり、私生活上の事実などを指すプライバシーとは区別されます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>プライバシー権に関わる情報の特徴として、資料で挙げられているものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">個人の私生活上の事実で、非公開が期待され、まだ広く知られていないこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">氏名と住所が書かれたすべての情報</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">会社が公開している商品情報</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">誰でも自由に使える統計情報</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>プライバシーは、個人の私生活上の事実で、非公開が期待され、非公知性が求められるものと説明されています。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>EUの一般データ保護規則（GDPR）について正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">1995年に廃止された日本の法律である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">日本国内だけに適用される規則である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">個人データの移転に条件は一切ない規則である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">EU域内の個人データ保護を規定し、2018年5月25日に施行された</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>GDPRはEU域内の個人データ保護を規定する規則で、2016年に制定され2018年5月25日に施行されました。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w5">
+    <h3>第5回 マイナンバーと特定個人情報</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>マイナンバーについて正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">希望した人だけに発行される8桁の番号</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">住民票を有するすべての人に付番される12桁の番号</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">会社ごとに決まる10桁の番号</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">クレジットカードの番号と同じもの</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>マイナンバーは、住民票を有するすべての人に付番され通知される12桁の番号です。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>マイナンバー制度の目的として挙げられている組み合わせはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">広告の配信・販売の促進・娯楽の提供</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">海外旅行の促進・観光の振興・輸出の拡大</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">公平・公正な社会の実現、行政の効率化、国民の利便性の向上</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">学校の成績管理・部活動の管理・進路指導</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>制度の目的は、公平・公正な社会の実現、行政の効率化、国民の利便性の向上の3つです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>マイナンバーの利用範囲は、大きくどの分野に限定されていますか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">社会保障・税・災害対策の3分野</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">買い物・娯楽・旅行の3分野</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">教育・スポーツ・文化の3分野</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">どんな事務でも自由に使える</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>マイナンバーの利用は、社会保障、税、災害対策の3分野に限定されています。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w7">
+    <h3>第7回 本人確認と匿名性</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>法律で人を特定する「基本4情報」とはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">電話番号、メールアドレス、職業、年収</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">マイナンバー、免許証番号、旅券番号、年金番号</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">顔、指紋、声紋、歩き方</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">氏名、住所、性別、生年月日</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>基本4情報は、氏名（漢字）、住所、性別、生年月日の4つです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>仮名加工情報の特徴として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">誰の情報か完全に分かり、自由に第三者へ渡せる</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">個人を区別はできるが、他の情報と照合しない限り特定はできないよう加工した情報</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">氏名をそのまま残した個人情報</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">一度作ると利用目的を公表しなくてよい情報</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>仮名加工情報は、他の情報と照合しない限り特定の個人を識別できないように加工した情報です。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>SIM乗っ取り事件を踏まえた本人確認の教訓として、資料で示されたものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">カード表面の印刷だけで確認すれば十分である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">電話番号だけで本人確認を行うべきである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">マイナンバーカードのICチップで本人確認を行うべきである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">本人確認は省略すべきである</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>券面の偽造が問題となったため、ICチップを使って本人確認を行うべきだと示されています。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w8">
+    <h3>第8回 セキュリティ関連の法制度</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>不正アクセス禁止法でいう「なりすまし行為」とはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">他人のIDやパスワードを無断で入力して、制限されたコンピュータを利用する行為</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">自分のパスワードを忘れて再発行する行為</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">ウイルス対策ソフトを更新する行為</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">迷惑メールを削除する行為</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>なりすまし行為は、正規利用者である他人の識別符号を無断で入力してコンピュータを利用する行為です。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>不正アクセス行為を助長する行為とはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">自分のパスワードを強くすること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">ファイアウォールを設置すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">セキュリティ研修を受けること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">他人のIDやパスワードを無断で第三者に提供すること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>他人の識別符号を無断で第三者に教える行為は、不正アクセス行為を助長する行為として規制されます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>特定電子メール法における広告宣伝メールの原則はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">誰にでも自由に送れるオプトアウト方式が原則</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">あらかじめ同意した人にだけ送るオプトイン方式</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">同意がなくても表示をすれば送れる方式</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">電話で確認すれば同意は不要な方式</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>広告宣伝メールは、原則としてあらかじめ同意した者に対してのみ送信が認められるオプトイン方式です。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w9">
+    <h3>第9回 電子契約に関する法制度</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>電子署名に必要な2つの要件はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">文字が大きいことと、色が付いていること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">印影の画像があることと、紙に印刷できること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">作成者を示すこと（本人性）と、改ざんされていないことを確認できること（非改ざん性）</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">送信が速いことと、無料であること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>電子署名は、文書の作成者を示す本人性と、改ざんされていないことを確認できる非改ざん性を満たすものです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>民事訴訟法第228条第4項で、私文書が真正に成立したものと推定される場合はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">誰かがパソコンで作ったとき</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">本人または代理人の署名または押印があるとき</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">メールで送られたとき</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">金額が書かれているとき</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>私文書は、本人または代理人の署名または押印があるとき、真正に成立したものと推定されます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>ハッシュ関数について正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">同じ入力からは必ず同じハッシュ値が出力され、出力から元の内容は推測できない</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">入力のたびに違う値が出る</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">出力は入力より必ず長くなる決まりである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">ハッシュ値から元のパスワードを簡単に復元できる</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ハッシュ関数は同じ入力から必ず同じ値を出力し、その値から元の内容を推測できない一方向性を持ちます。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w10">
+    <h3>第10回 企業の情報倫理と法制度</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>内部統制の説明として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">経営者だけが秘密に行う検査のこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">外部の会社にすべて任せる仕組み</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">利益を絶対に保証する仕組み</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">取締役会、経営者、その他の構成員によって実行され、目的達成について合理的な保証を提供するためのプロセス</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>内部統制は組織の人々によって実行されるプロセスで、目的達成について合理的な保証を提供するものです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>COSOフレームワークが示す3つの目的のカテゴリーはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">業務、報告、コンプライアンス</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">販売、広告、採用</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">開発、運用、廃棄</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">国内、海外、オンライン</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>COSOでは、業務目的、報告目的、コンプライアンス目的の3つのカテゴリーが示されています。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>ITガバナンスとは何ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">パソコンの修理手順を決めること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">社員全員に同じパスワードを使わせること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">取締役会等が、組織の価値と信頼を高めるため、ITの利活用のあるべき姿を示す戦略や方針を定め、その実現に向けた活動を行うこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">IT部門だけが予算を決めること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ITガバナンスは、取締役会等がステークホルダーのニーズに基づきIT戦略と方針を示し、その実現に向けた活動を行うことです。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w11">
+    <h3>第11回 知的所有権とコンテンツ</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>産業財産権に含まれる4つの権利はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">特許権、実用新案権、意匠権、商標権</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">著作権、複製権、上映権、展示権</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">肖像権、プライバシー権、人格権、所有権</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">特許権、著作権、商標権、肖像権</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>産業財産権は特許権、実用新案権、意匠権、商標権で、特許庁が管理しています。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>デジタル著作権管理（DRM）が行う管理はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">本の価格を決める管理</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">作者の住所を公開する管理</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">コピーの管理と、閲覧・再生の管理</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">紙の本を配送する管理</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>DRMはデジタル技術により、コピーの制限や再生期間の制限など、コピーと閲覧・再生の管理を行います。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>非代替性トークン（NFT）について、資料のまとめで述べられていることはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">誰でも自由にコピーできることを証明するもの</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">デジタルコンテンツの所有者であることを確認できるもの</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">著作権をなくすための仕組み</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">音楽を再生できないようにする技術</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>NFTは、デジタルコンテンツの所有者であることを確認できるものとして説明されています。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w12">
+    <h3>第12回 デジタルデバイドとユニバーサルデザイン</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>デジタルデバイドとは何ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">パソコンとスマホの価格の差</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">ITの恩恵を受けられる人と受けられない人の間に生じる格差（情報格差）</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">都市と地方の人口の差</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">若者と高齢者の身長の差</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>デジタルデバイドは、ITの恩恵を受けられる人と受けられない人の間に生じる格差で、情報格差とも訳されます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>ウェブアクセシビリティとは何ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">ホームページの表示速度のこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">ホームページを有料にすること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">検索で上位に表示されること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">障害の有無や年齢、利用環境にかかわらず、誰もがウェブサイトの情報やサービスを利用できること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ウェブアクセシビリティは、あらゆる人がウェブサイトで提供される情報やサービスを利用できること、またその到達度を意味します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>ユニバーサルデザインの考え方として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">あらかじめ、障害の有無や年齢などにかかわらず多様な人が利用しやすいようにデザインすること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">障害のある人だけのために後から直すこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">若い人だけが使いやすいようにすること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">専門家だけが使えるようにすること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ユニバーサルデザインは、あらかじめ多様な人々が利用しやすいように都市や生活環境をデザインすることです。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w13">
+    <h3>第13回 情報セキュリティ人材育成（IT人材）</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>ITスキル標準（ITSS）とは何ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">パソコンの価格を決める基準</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">プログラミング言語の名前</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">IT人材に必要なスキルを体系化した客観的な「ものさし」で、IPAが策定したもの</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">会社員の給料を決める法律</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ITSSはIT人材に必要なスキルを体系化したものさしで、企業の人材育成や個人のキャリア設計に使われます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>デジタルスキル標準（DSS）の2階建ての構成はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">全員が学ぶDXリテラシー標準と、推進人材のためのDX推進スキル標準（5類型）</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">小学生向けと大学生向けの標準</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">国内向けと海外向けの標準</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">初心者向けの試験と上級者向けの試験だけ</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>DSSは、全員向けのDXリテラシー標準と、推進人材の5類型を示すDX推進スキル標準から構成されます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>情報処理技術者試験のレベルの並びとして正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">レベル1が高度試験、レベル4がITパスポート</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">レベルはなく、すべて同じ難しさである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">レベル1が情報処理安全確保支援士である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">レベル1 ITパスポート、レベル2 基本情報技術者、レベル3 応用情報技術者、レベル4 高度試験・支援士</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>試験はレベル1のITパスポートからレベル4の高度試験・支援士まで、段階的に体系化されています。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w14">
+    <h3>第14回 ビッグデータとAIにおける倫理</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>データマネジメントの知識体系DMBOKについて正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">DAMAがまとめたもので、中心にデータガバナンスを置き11の知識領域を扱う</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">日本の1つの会社だけが作った社内マニュアルである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">AIのプログラム言語の名前である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">データを削除するためだけの手順書である</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>DMBOKはDAMAがまとめたデータ管理の知識体系で、データガバナンスを中心に11の知識領域をカバーします。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>OECDプライバシーガイドラインの8原則に含まれるものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">広告を増やす原則</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">収集制限の原則や利用制限の原則など</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">データを自由に売る原則</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">同意を不要にする原則</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>OECD8原則には収集制限、データ内容、目的明確化、利用制限、安全保護措置、公開、個人参加、責任が含まれます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>セキュアなAIシステム開発で考える4つの段階はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">企画、販売、広告、廃止</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">収集、削除、公開、販売</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">入力、出力、印刷、保管だけ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">設計、開発、導入、運用・保守</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>セキュアAI開発では、設計、開発、導入、運用・保守というライフサイクル全体の4段階でセキュリティを考えます。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="rinri-w15">
+    <h3>第15回 医療分野における個人情報の取扱いやセキュリティ対策</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>ヘルシンキ宣言について正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">病院の建物の設計基準である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">医療費の計算方法を定めた宣言である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">新しい知識を得ることが参加者の権利より優先される</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">世界医師会が定める、人間を対象とする医学研究の倫理的原則で、研究参加者の権利が新しい知識より優先される</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ヘルシンキ宣言は医学研究の倫理原則で、個々の参加者の権利・利益が新しい知識より常に優先されます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>2022年の大阪の病院ランサムウェア事例で、侵入の入口となったものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">病院職員の私物スマホ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">紙カルテの紛失</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">給食事業者のVPN機器の脆弱性を経由したサプライチェーン攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">病院のホームページの誤字</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>入口は取引先である給食事業者のVPN機器の脆弱性で、取引先経由で侵入するサプライチェーン攻撃でした。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>医療情報システムの安全管理に関するガイドラインについて正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">患者だけが読むためのガイドラインである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">厚生労働省が策定し、医療情報システムの導入・運用・保守・廃棄に関わるすべての人が対象である</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">紙カルテだけを対象にしたガイドラインである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">一度作られたら改定されないガイドラインである</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>このガイドラインは厚生労働省が策定し、医療情報システムに関わるすべての人を対象に、改定を重ねて運用されています。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <h2 id="sec">情報セキュリティI</h2>
+  <p class="lead">情報セキュリティIの講義資料にもとづくチェックテストです（全9回・27問）。</p>
+  <section class="quiz-session" id="sec-w1">
+    <h3>第1回 情報セキュリティの基礎概念とリスクマネジメント</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>情報セキュリティの3要素（CIA）のうち、「機密性」とはどのような性質ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">必要なときにいつでも情報を使える性質</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">許可されていない人に情報を使わせたり見せたりしない性質</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">情報が正確で完全である性質</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">情報が壊れてもすぐ復元できる性質</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>機密性とは、許可されていない個人などに対して情報を使用させず、開示しない特性のことです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>資料では、リスクの大きさはどのように表されると説明されていますか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">情報資産の数 × 脅威の数</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">発生確率 ＋ 脆弱性の数</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">情報資産の重要度（影響） × 発生確率</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">対策の費用 × 対策の数</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>リスクの大きさは「情報資産の重要度（組織や個人に与える影響）× 発生確率」で表されます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>リスク対応のうち、クラウドのサーバを利用してサーバの破壊や盗難のリスクを他者に引き受けさせる方法を何と呼びますか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">リスク移転</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">リスク回避</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">リスク受容</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">リスク低減</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>リスク移転は、リスクを他者に移し、自分の責任範囲外にしたり損失を他者に引き受けさせたりする方法です。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="sec-w2">
+    <h3>第2回 情報セキュリティマネジメントシステム（ISMS）の概要</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>ISMSの要求事項をまとめた国際規格はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">ISO/IEC 27002</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">JIS Q 15001</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">ISO/IEC 27001</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">ISO 9001</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ISMSのための要求事項をまとめた国際規格がISO/IEC 27001で、JIS Q 27001はその日本語訳です。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>ISO/IEC 27001の要求事項のうち、PDCAサイクルの「Check（評価）」に当たるのはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">パフォーマンス評価</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">計画</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">運用</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">改善</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>要求事項9「パフォーマンス評価」が、適切に構築・運用できているかを評価するCheckに当たります。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>ISMSの管理策は4つのカテゴリに分かれます。技術的管理策の例として資料に挙げられているのはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">従業員の採用</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">オフィスの入退室管理</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">情報セキュリティの方針</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">データの暗号化やバックアップ</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>技術的管理策には、ネットワークのセキュリティ、データの暗号化、バックアップ、ログ管理などが含まれます。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="sec-w3">
+    <h3>第3回 組織的・人的・物理的な情報セキュリティ対策の概要</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>組織的管理策の「職務の分離」とは、どのような考え方ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">申請者（作業者）と承認者を分けて組織を設計すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">部門ごとに建物を分けること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">仕事を細かく分けて一人で完結させること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">在宅勤務と出社を分けること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>職務の分離では、申請者または作業者と承認者を分離するように組織設計します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>ソーシャルエンジニアリングの説明として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">ウイルス対策ソフトでマルウェアを検出する方法</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">暗号を使って通信を守る方法</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">ファイアウォールで通信を制限する方法</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">情報通信技術を使わず、人間の心理的な隙につけ込んでパスワードなどの情報を盗み出す方法</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ソーシャルエンジニアリングは、技術を使わず人の心理的な隙や行動のミスにつけ込んで重要な情報を盗み出す方法です。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>人的管理策で扱われる「秘密保持契約（NDA）」についての説明として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">契約が終われば、すぐに機密情報を公開してよい</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">契約の終了後も一定期間、秘密保持の義務が課せられる条項を含むことがある</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">従業員とは結ばず、委託先とだけ結ぶ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">口頭で約束すれば契約書は不要である</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>秘密保持契約には、原契約の終了後も一定期間、秘密保持の義務が課せられる旨の条項を含めます。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="sec-w4">
+    <h3>第4回 技術的セキュリティ対策</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>DMZとはどのような場所ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">社内ネットワークの中だけで使うファイル置き場</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">利用者のパソコンの中の暗号化された領域</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">パスワードを保管するための専用サーバ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">インターネットなどの外部ネットワークと社内ネットワークの中間に作られるネットワーク上の区域</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>DMZは外部ネットワークと社内ネットワークの中間に作られるネットワーク上のセグメント（区域）です。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>利用者エンドポイント機器の使い方として、資料で望ましいとされているのはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">普段から管理者権限（Administrator）で使う</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">管理者権限を使わず、標準ユーザーで使う</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">セキュリティパッチは当てずに使い続ける</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">USBポートは常に有効にしておく</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>端末では管理者権限を使わないことが挙げられており、特権は最小限に制限して管理します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>IDSとIPSの説明として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">どちらもデータを暗号化するための仕組みである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">ファイアウォールより外側に置き、メールを振り分ける仕組みである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">ファイアウォールよりも内部に設置し、不正アクセスのパターンを検知したり自動で遮断したりする仕組みである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">パスワードの強さを判定する仕組みである</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>IDS/IPSはファイアウォールよりも内部に設置し、不正アクセスのパターンを検知したり自動遮断したりします。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="sec-w5">
+    <h3>第5回 利用者認証技術</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>法律で自然人を特定する「基本4情報」に含まれる組み合わせはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">氏名、電話番号、メールアドレス、職業</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">氏名（漢字）、住所、性別、生年月日</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">マイナンバー、免許証番号、旅券番号、年金番号</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">顔、指紋、声紋、歩行の様子</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>基本4情報とは、氏名（漢字）、住所、性別、生年月日の4つを指します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>2要素認証と2段階認証の違いとして正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">2要素認証は異なる2つの認証要素を使い、2段階認証は1つの要素の中で2種類の情報を使う</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">2要素認証はパスワードを2回入力することである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">2段階認証の方が必ず保証レベルが高い</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">どちらも同じ意味で違いはない</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>2要素認証は3要素の中の異なる2つを使うのに対し、2段階認証は1つの要素の中で2種類の情報を使うものです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>パスワードを強くする方法として、資料で特に効果が大きいとされているのはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">記号を1つだけ加えること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">定期的に似たパスワードへ変えること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">文字の種類を増やすより、長さを伸ばすこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">短く覚えやすい単語にすること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>組み合わせの数は文字種の文字数乗で増えるため、文字種を増やすより長さを伸ばす方が桁違いに効きます。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="sec-w6">
+    <h3>第6回 暗号・電子署名を活用したセキュリティ対策</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>共通鍵暗号の特徴と課題として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">暗号化と復号で別々の鍵を使い、鍵配送の問題はない</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">公開鍵を公開するので鍵を秘密にする必要がない</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">暗号化と復号で同じ鍵を使い、鍵を安全に届ける「鍵配送問題」がある</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">鍵が1つも必要ない方式である</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>共通鍵暗号は暗号化と復号で同じ鍵を使うため、その鍵をどう安全に受信者へ届けるかが問題になります。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>ハッシュ関数の性質として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">出力から元の入力を簡単に復元できる</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">入力の大きさによって出力の長さが毎回変わる</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">同じ入力でも実行するたびに出力が変わる</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">どんな大きさの入力でも決まった長さの値が出力され、出力から元の情報は推測できない</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ハッシュ関数は入力の大きさによらず決まった長さの値を出力し、その値から元の情報は推測できません。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>認証局（CA）の役割として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">公開鍵の所有者を証明する電子証明書を発行し、公開鍵が本物であることを保証する</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">共通鍵をすべての利用者に同じものとして配る</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">暗号文を解読して平文に戻す</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">パスワードを代わりに考えて利用者に伝える</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>認証局は公開鍵の所有者情報を紐づけた電子証明書を発行し、受信者がその公開鍵を信用できるようにします。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="sec-w7">
+    <h3>第7回 マルウェアとその対策</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>マルウェアの「動的解析」とはどのような解析ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">解析環境（Sandbox）内でマルウェアを実際に実行し、通信や内部の挙動を観察する解析</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">コードを読むだけで実行はしない解析</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">マルウェアの名前を一覧表で調べる解析</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">利用者にアンケートを取って調べる解析</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>動的解析はSandbox内で検体を実際に実行し、通信挙動や内部挙動を把握する解析です。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>ボット（Bot）の特徴として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">ファイルを暗号化して身代金を要求することだけを行う</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">画面に広告を表示するだけである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">感染した端末を攻撃者が遠隔操作でき、集まった端末群で大規模な攻撃を行うことがある</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">キーボードの入力だけを記録する</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ボットは感染した端末を攻撃者が遠隔操作できるマルウェアで、端末群によるボットネットで大規模な攻撃が可能になります。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>ランサムウェアの説明として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">気付かれないように情報を盗み見るマルウェア</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">被害者のファイルを暗号化し、復元と引き換えに身代金を要求するマルウェア</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">自分自身を繰り返し起動して資源を枯渇させるだけのプログラム</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">正規のソフトに見せかけて広告を表示するプログラム</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ランサムウェアはファイルを暗号化して使えなくし、データ復元のための身代金を要求します。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="sec-w8">
+    <h3>第8回 Webアプリケーションの構築におけるセキュリティ対策</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>クロスサイト・スクリプティング（XSS）への主な対策はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">パスワードを長くすること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">ファイルをバックアップすること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">サーバの電源を二重化すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">出力する要素にエスケープ処理を行い、特別な文字をHTMLエンティティに置き換えること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>XSS対策では、出力する要素にエスケープ処理を行い、&lt;や&gt;などの特別な文字を実行できない形に置き換えます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>SQLインジェクションへの対策として資料で示されている方法はどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">入力値をそのまま連結してSQL文を作ること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">プレースホルダー（?）を使い、後から値を機械的に割り当てる（バインドする）方法でSQL文を組み立てること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">データベースを公開すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">利用者にSQL文を直接入力させること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>プレースホルダーによる組み立てでは、パラメータ部分を?で示し値を後から割り当てるため、入力がSQL文として実行されません。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>ディレクトリ・トラバーサルとはどのような攻撃ですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">パラメータに「../」を付けて親ディレクトリをさかのぼり、本来公開していないファイルを閲覧する攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">大量のデータを送ってサーバを停止させる攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">偽のサイトへ誘導してパスワードを入力させる攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">辞書にある単語でパスワードを試す攻撃</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ディレクトリ・トラバーサルは「../」で親ディレクトリをさかのぼり、/etc/passwdなどの非公開ファイルを閲覧する攻撃です。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="sec-w9">
+    <h3>第9回 サイバーセキュリティ攻撃と対策</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>サプライチェーン攻撃の説明として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">特定の個人にだけ偽のメールを送る攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">製造工程やサービス提供の流れ（サプライチェーン）の中にある設備やプロセスの脆弱性を狙う攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">パスワードを総当たりで試す攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">無線LANの通信を盗み見るだけの攻撃</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>サプライチェーン攻撃は、守りの固い本当の標的を狙うため、サプライチェーン上に存在する設備やプロセスの脆弱性を狙います。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>標的型攻撃の特徴として正しいものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">不特定多数に同じ広告メールを送ること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">偶然見つけたUSBメモリを使うこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">特定の組織や個人を調べた上で、開封しそうな内容のマルウェア付きメールなどを送って内部に侵入すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">機器の故障によって情報が漏れること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>標的型攻撃は特定の組織や個人を狙い、事前に調べた情報をもとにマルウェア付きメールなどで侵入し、情報を窃取します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>資料で挙げられているランサムウェア対策として適切なものはどれですか？</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">身代金をすぐに支払う準備をしておくこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">バックアップを取らずに運用すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">OSやソフトは古いまま使い続けること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">ファイルやシステムの定期的なバックアップを行い、OSやアプリケーションを最新の状態に保つこと</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ランサムウェア対策として、定期的なバックアップやOS・アプリケーションの最新化などが挙げられています。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <h2 id="net">コンピュータネットワーク</h2>
+  <p class="lead">コンピュータネットワークの講義資料にもとづくチェックテストです（全8回・24問）。</p>
+  <section class="quiz-session" id="net-w1">
+    <h3>第1回 ネットワークの基礎と階層・IPアドレス</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>ネットワークの階層で、IPが属する層はどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">アプリケーション層</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">トランスポート層</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">ネットワーク層</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">物理層</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>IPは複数のネットワーク間でデータを伝えるネットワーク層のプロトコルです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>IPv4アドレスは何ビットの数値ですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">32ビット</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">48ビット</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">64ビット</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">128ビット</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>IPv4アドレスは32ビットで、8ビットずつ4つに分けて10進数で表します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>DNSの役割はどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">IPアドレスを自動で割り当てる</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">ドメイン名やホスト名とIPアドレスを対応付ける</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">プライベートIPアドレスをグローバルIPアドレスに変換する</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">メールを転送する</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>DNSはホスト名からIPアドレスを取得できるように対応付けを行うサービスです。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="net-w2">
+    <h3>第2回 物理層とデータリンク層</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>より対線（ツイストペア）がノイズに強い理由はどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">銅線が太いから</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">2本の線をねじることでノイズが相殺されるから</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">シールドで完全に覆われているから</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">光で信号を送るから</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>2本をねじると外部ノイズが両方の線に均等にかかり、互いに打ち消し合います。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>光ファイバの中で、光が主に伝わる中心部分を何と呼びますか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">クラッド</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">シールド</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">被覆</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">コア</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>光は中心部のコアの中を全反射しながら進み、周りのクラッドに閉じ込められます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>MACアドレスは何ビットの識別子ですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">48ビット</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">32ビット</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">16ビット</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">128ビット</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>MACアドレスは48ビットで、ネットワークインターフェイスごとに割り当てられます。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="net-w3">
+    <h3>第3回 ICMP・ARP・DHCPなどのプロトコル</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>pingコマンドが疎通確認に使うプロトコルはどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">ARP</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">DHCP</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">ICMP</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">FTP</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>pingはICMPのEcho RequestとEcho Replyを使って相手に届くか確認します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>ARPの説明として正しいものはどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">IPアドレスからMACアドレスを得るためのプロトコル</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">MACアドレスからIPアドレスを得るためのプロトコル</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">ホスト名からIPアドレスを得るためのプロトコル</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">IPアドレスからホスト名を得るためのプロトコル</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ARPはデータリンク層の転送に必要なMACアドレスをIPアドレスから調べます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>DHCPの役割はどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">メールを転送すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">端末にIPアドレスなどを動的に割り当てること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">名前とIPアドレスを対応付けること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">プライベートIPアドレスをグローバルIPアドレスに変換すること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>DHCPはネットワークに接続した端末へIPアドレスなどを自動で割り当てます。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="net-w4">
+    <h3>第4回 電子メールの仕組み</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>メールの転送（中継）に用いられるプロトコルはどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">POP3</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">SMTP</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">IMAP</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">MIME</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>SMTPはメールサーバ間でメールを転送するために使われます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>MIMEの役割はどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">メールサーバへログインすること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">時刻を同期すること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">メールでテキスト以外のデータも扱えるようにすること</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">送信者を認証すること</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>MIMEはデータの型とエンコード方法を定め、画像などのマルチメディアも扱えるようにします。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>IMAPの特徴として正しいものはどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">メールをサーバ上に保存し、サーバ上で操作する</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">メールは必ずダウンロードしてサーバから消す</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">メールを転送するためだけのプロトコルである</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">パスワードを平文で送ることだけが目的である</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>IMAPではメールをサーバ上に保存するため、複数の端末から同じメールを見られます。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="net-w5">
+    <h3>第5回 WWWの仕組みとHTTP</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>HTTPメソッドのGETの意味はどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">リソースを削除する</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">データを送信する</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">ヘッダのみを取得する</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">リソースを取得する</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>GETはサーバにあるリソースを取得するためのメソッドです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>HTTPステータスコード404の意味はどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">OK（成功）</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">Not Found（見つからない）</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">Forbidden（禁止）</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">Internal Server Error（サーバエラー）</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>404は要求されたリソースが見つからないことを表すクライアントエラーです。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>HTTPSで通信を暗号化するレイヤを何と呼びますか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">IP</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">TCP</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">TLS</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">DNS</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>HTTPSはHTTPの下にTLSを挟んで通信内容を暗号化し、サーバ認証も行います。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="net-w7">
+    <h3>第7回 SocketプログラミングとEchoサーバ</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>サーバ側でacceptが返すものはどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">実際に通信に使う通信用のソケット</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">サーバソケットそのもののコピーの設定ファイル</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">クライアントのIPアドレスだけ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">受信キューの長さ</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>acceptは接続を受け付けると、その接続専用の通信用ソケットを返します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>Echoサーバとはどのようなサーバですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">2つの数を足して返すサーバ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">ファイルを保存するサーバ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">送られてきたデータをそのまま返信するサーバ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">時刻を返すサーバ</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>Echoサーバはクライアントから受け取ったバイト列をそのまま送り返します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>受信したバイト列の長さが0になったとき、それは何を意味しますか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">データが暗号化されたこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">相手が接続を切ったこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">次のデータが大きいこと</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">エラーコードが送られたこと</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>長さ0の受信は相手が接続を閉じた合図なので、ループを抜けて処理を終えます。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="net-w9">
+    <h3>第9回 計算サーバとHTTPクライアント</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>クライアントがサーバへ接続するときに使う操作はどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">bind</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">connect</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">listen</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">accept</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>クライアントはサーバのホストとポートを指定してconnectで接続します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>HTTPリクエストの1行目（リクエストライン）の構成はどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="0">バージョン、ステータスコード、メッセージ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="1">ホスト名、ポート番号、IPアドレス</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="2">ヘッダ、空行、ボディ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="3" data-index="3">メソッド、リソースパス、バージョン</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>リクエストラインはメソッド名、リソースパス、HTTPバージョンの順で書きます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>PKIにおける証明書発行機関（CA）の役割はどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">ある公開鍵が特定の主体のものであることを証明する証明書を発行する</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">IPアドレスを割り当てる</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">メールを中継する</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">時刻を同期する</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>CAは身元を確認したうえで公開鍵の真正を証明する証明書を発行します。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+  <section class="quiz-session" id="net-w10">
+    <h3>第10回 HTTPサーバの実装</h3>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q1</span>同じポートで何度もacceptできるサーバにするにはどうしますか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="0">acceptを一度だけ呼ぶ</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="1">ポート番号を毎回変える</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="2">acceptと処理をループで繰り返す</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="2" data-index="3">クライアント側で接続を繰り返す</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>acceptと処理をwhileループで囲むことで、複数のクライアントに継続して応答できます。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q2</span>要求されたファイルが存在しないとき、HTTPサーバが返すステータスコードはどれですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="0">404</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="1">200</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="2">301</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="0" data-index="3">500</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>ファイルがなければNot Foundを表す404を返します。</p>
+    </div>
+    <div class="quiz-q">
+      <p class="quiz-q-text"><span class="quiz-q-no">Q3</span>パストラバーサル攻撃とはどのような攻撃ですか。</p>
+      <ul class="quiz-choices">
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="0">パスワードを何度も試す攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="1">パスに../を含めて公開範囲外のファイルを見ようとする攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="2">大量のリクエストを送る攻撃</button></li>
+        <li><button type="button" class="quiz-choice" data-answer="1" data-index="3">偽のDNS情報を流す攻撃</button></li>
+      </ul>
+      <p class="quiz-explain"><span class="quiz-result"></span>パストラバーサルは../で上位ディレクトリをたどり、本来公開しないファイルを取得する攻撃です。</p>
+    </div>
+    <p class="quiz-score">この回のスコア：<span class="quiz-score-num">0</span> / 3 問正解</p>
+  </section>
+
+  <div class="sources">
+    <h2>資料の出典</h2>
+    <p>問題は、情報倫理（第1〜5回・第7〜15回）、情報セキュリティI（第1〜9回）、コンピュータネットワーク（第1〜5回・第7回・第9回・第10回）の講義資料にもとづいて作成しました。資料のない回（情報倫理 第6回、コンピュータネットワーク 第6回・第8回）は対象外です。</p>
+  </div>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p>コンピュータの仕組み入門 — 大学の講義資料（情報倫理・情報セキュリティI・コンピュータネットワーク）をもとに作成した学習ノートのWeb版です。</p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.quiz-q').forEach(function (q) {
+  var buttons = q.querySelectorAll('.quiz-choice');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (q.classList.contains('answered')) return;
+      q.classList.add('answered');
+      var answer = parseInt(btn.dataset.answer, 10);
+      var index = parseInt(btn.dataset.index, 10);
+      var correct = index === answer;
+      buttons.forEach(function (b) {
+        b.disabled = true;
+        if (parseInt(b.dataset.index, 10) === answer) b.classList.add('is-correct');
+      });
+      if (!correct) btn.classList.add('is-wrong');
+      var result = q.querySelector('.quiz-result');
+      result.textContent = correct ? '正解！' : '残念、不正解です。';
+      result.classList.add(correct ? 'ok' : 'ng');
+      if (correct) q.dataset.wasCorrect = '1';
+      var session = q.closest('.quiz-session');
+      var correctCount = 0;
+      session.querySelectorAll('.quiz-q.answered').forEach(function (aq) {
+        if (aq.dataset.wasCorrect === '1') correctCount++;
+      });
+      session.querySelector('.quiz-score-num').textContent = correctCount;
+      var totalCorrect = 0;
+      document.querySelectorAll('.quiz-q.answered').forEach(function (aq) {
+        if (aq.dataset.wasCorrect === '1') totalCorrect++;
+      });
+      document.getElementById('quiz-total-num').textContent = totalCorrect;
+    });
+  });
+});
+</script>
+</body>
+</html>
