@@ -10,19 +10,29 @@
 <header>
   <div class="header-inner">
     <p class="site-title"><a href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>コンピュータの仕組み入門</a></p>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="メニューを開閉する">
+    <label class="nav-burger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
     <nav aria-label="サイト内ナビゲーション">
-      <ul>
+      <ul class="nav-list">
         <li><a href="index.html">トップ</a></li>
-        <li class="nav-label">基礎編</li>
-        <li><a href="network.html">ネットワークの仕組み</a></li>
-        <li><a href="crypto.html">暗号と認証</a></li>
-        <li><a href="threats.html" class="current" aria-current="page">脅威と攻撃手法</a></li>
-        <li><a href="defense.html">防御の考え方</a></li>
-        <li><a href="privacy.html">プライバシーと倫理・法制度</a></li>
-        <li><a href="glossary.html">用語集</a></li>
-        <li class="nav-label">演習編</li>
-        <li><a href="quiz.html">チェックテスト</a></li>
-        <li><a href="exercises.html">コード演習</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="nav-trigger has-current" aria-haspopup="true">基礎編<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="dropdown">
+            <li><a href="network.html">ネットワークの仕組み</a></li>
+            <li><a href="crypto.html">暗号と認証</a></li>
+            <li><a href="threats.html" class="current" aria-current="page">脅威と攻撃手法</a></li>
+            <li><a href="defense.html">防御の考え方</a></li>
+            <li><a href="privacy.html">プライバシーと倫理・法制度</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="nav-trigger" aria-haspopup="true">演習編<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="dropdown">
+            <li><a href="quiz.html">チェックテスト</a></li>
+            <li><a href="exercises.html">コード演習</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </div>
