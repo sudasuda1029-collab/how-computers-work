@@ -49,6 +49,11 @@
     <li>脆弱性は開発段階で作り込まれることが多く、IPAの「安全なウェブサイトの作り方」など開発時の対策資料がある。運用開始後も、脆弱性が見つかればパッチ適用などで対応し続ける必要がある。<span class="cite">〔情報倫理 第2回〕</span></li>
   </ul>
 
+  <div class="note-box">
+    <h3>補足：IPA「情報セキュリティ10大脅威」</h3>
+    <p>IPAは毎年、前年に起きた事案の中から脅威の候補を選び、専門家による選考会の投票で「情報セキュリティ10大脅威」を決めています。組織向けと個人向けがあり、「世の中で今どの脅威が大きいか」を知ることで、この章で学ぶ攻撃手法の優先順位を付けられます。<span class="cite">〔出典：IPA「情報セキュリティ10大脅威」〕</span></p>
+  </div>
+
   <h2 id="s2">3.2 Webアプリケーションへの攻撃</h2>
   <ul>
     <li><strong>SQLインジェクション</strong>：入力欄に不正なSQL文を送り込み、データベースを不正に操作（情報の閲覧・改ざん）する攻撃。原因は、入力データをSQL文の一部として組み立ててしまうこと。対策の基本はプレースホルダ（バインド機構）でデータと命令を分離すること。<span class="cite">〔情報倫理 第2回／情報セキュリティI 第8回〕</span></li>
@@ -68,6 +73,50 @@
     <li>最近の傾向として、OS標準の正規ツールを悪用して検知を逃れる<strong>Living Off The Land（環境寄生型）攻撃</strong>がある。<span class="cite">〔情報セキュリティI 第7回〕</span></li>
   </ul>
 
+  <figure class="figure">
+    <svg viewBox="0 0 720 218" role="img" aria-label="攻撃の流れ（サイバーキルチェーン）の図">
+      <defs>
+        <marker id="ah-t1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+      <g font-size="12.5">
+        <rect x="10" y="34" width="128" height="104" rx="10" class="svg-layer"/>
+        <text x="74" y="66" text-anchor="middle" font-size="14.5" class="svg-title">① 偵察</text>
+        <text x="74" y="92" text-anchor="middle" class="svg-muted">標的の組織・人・</text>
+        <text x="74" y="110" text-anchor="middle" class="svg-muted">システムを調べる</text>
+        <rect x="152" y="34" width="128" height="104" rx="10" class="svg-layer-main"/>
+        <text x="216" y="66" text-anchor="middle" font-size="14.5" class="svg-title">② 侵入</text>
+        <text x="216" y="92" text-anchor="middle" class="svg-muted">フィッシングや</text>
+        <text x="216" y="110" text-anchor="middle" class="svg-muted">脆弱性の悪用</text>
+        <rect x="294" y="34" width="128" height="104" rx="10" class="svg-layer"/>
+        <text x="358" y="66" text-anchor="middle" font-size="14.5" class="svg-title">③ 感染・潜伏</text>
+        <text x="358" y="92" text-anchor="middle" class="svg-muted">マルウェアを設置し</text>
+        <text x="358" y="110" text-anchor="middle" class="svg-muted">外部と通信（C&amp;C）</text>
+        <rect x="436" y="34" width="128" height="104" rx="10" class="svg-layer"/>
+        <text x="500" y="66" text-anchor="middle" font-size="14.5" class="svg-title">④ 拡散</text>
+        <text x="500" y="92" text-anchor="middle" class="svg-muted">権限を奪い、他の</text>
+        <text x="500" y="110" text-anchor="middle" class="svg-muted">機器へ横展開</text>
+        <rect x="578" y="34" width="128" height="104" rx="10" class="svg-layer-main"/>
+        <text x="642" y="66" text-anchor="middle" font-size="14.5" class="svg-title">⑤ 目的遂行</text>
+        <text x="642" y="92" text-anchor="middle" class="svg-muted">情報の窃取・暗号化</text>
+        <text x="642" y="110" text-anchor="middle" class="svg-muted">サービスの妨害</text>
+      </g>
+      <g class="svg-arrow-line">
+        <line x1="138" y1="86" x2="150" y2="86" marker-end="url(#ah-t1)"/>
+        <line x1="280" y1="86" x2="292" y2="86" marker-end="url(#ah-t1)"/>
+        <line x1="422" y1="86" x2="434" y2="86" marker-end="url(#ah-t1)"/>
+        <line x1="564" y1="86" x2="576" y2="86" marker-end="url(#ah-t1)"/>
+      </g>
+      <text x="360" y="176" text-anchor="middle" font-size="13" class="svg-muted">攻撃は一度で完結せず、段階を踏んで進む。逆に言えば、どの段階で断ち切っても被害は防げる</text>
+      <text x="360" y="198" text-anchor="middle" font-size="13" class="svg-muted">（この考え方が第4章「多層防御」につながる）</text>
+    </svg>
+    <figcaption>図：攻撃の一般的な流れ（サイバーキルチェーン）。マルウェア感染は「侵入→潜伏→拡散→目的遂行」の途中経過として起きる。</figcaption>
+  </figure>
+
+  <div class="note-box">
+    <h3>補足：マルウェアは「完全には防げない」前提で考える</h3>
+    <p>新しいマルウェアが次々に生まれるため、感染を100%防ぐことはできません。現実的な対策は、対策ソフトの定期スキャン、脆弱性の解消、WAFの利用などで「侵入されにくく、侵入されても広がらない」状態を作ることです。<span class="cite">〔出典：Cloudflare「マルウェアとは？」〕</span></p>
+  </div>
+
   <h2 id="s4">3.4 人を狙う攻撃</h2>
   <ul>
     <li><strong>標的型メール攻撃</strong>：特定の組織・個人を狙い、業務メールを装ってマルウェア付きファイルや偽サイトへ誘導する。感染後はC&amp;Cサーバと通信し、情報窃取へ進む。組織側では「標的型訓練メール」で従業員の対応力を測る。<span class="cite">〔情報倫理 第2回／情報セキュリティI 第9回〕</span></li>
@@ -86,6 +135,15 @@
   <div class="sources">
     <h2>出典</h2>
     <p>情報倫理 第2回・第3回／情報セキュリティI 第1回・第3回・第5回・第7回・第8回・第9回</p>
+  </div>
+
+  <div class="resources">
+    <h2>もっと詳しく（外部リソース）</h2>
+    <ul>
+      <li><a href="https://www.ipa.go.jp/security/10threats/" target="_blank" rel="noopener">IPA「情報セキュリティ10大脅威」</a><span class="res-desc">毎年更新される代表的な脅威のランキング。各脅威の手口と対策の解説資料への入口。</span></li>
+      <li><a href="https://www.cloudflare.com/ja-jp/learning/ddos/glossary/malware/" target="_blank" rel="noopener">Cloudflare ラーニングセンター「マルウェアとは？」</a><span class="res-desc">ウイルス、ワーム、トロイの木馬、ランサムウェアなどマルウェアの種類と防ぎ方を解説。</span></li>
+      <li><a href="https://www.soumu.go.jp/main_sosiki/cybersecurity/kokumin/" target="_blank" rel="noopener">総務省「国民のためのサイバーセキュリティサイト」</a><span class="res-desc">家庭・職場での実際の被害事例と、その対処法・予防策をまとめた公式サイト。</span></li>
+    </ul>
   </div>
 
   <nav class="pager" aria-label="章の前後ナビゲーション">

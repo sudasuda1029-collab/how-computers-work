@@ -57,6 +57,57 @@
     <li>データは送られる過程で各層のヘッダが付けられていく。ネットワーク層ではIPヘッダ（IPアドレスを含む）が付与され、データリンク層ではフレームとして送られる。受け手側では逆順にヘッダを外して中身を取り出す。<span class="cite">〔コンピュータネットワーク 第2回〕</span></li>
   </ul>
 
+  <figure class="figure">
+    <svg viewBox="0 0 720 268" role="img" aria-label="TCP/IP階層モデルの図">
+      <defs>
+        <marker id="ah-n1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+      <line x1="64" y1="18" x2="64" y2="238" class="svg-arrow-line" marker-end="url(#ah-n1)"/>
+      <text x="64" y="262" text-anchor="middle" font-size="13" class="svg-title">送信</text>
+      <text x="64" y="252" text-anchor="middle" font-size="11" class="svg-muted"></text>
+      <line x1="656" y1="238" x2="656" y2="18" class="svg-arrow-line" marker-end="url(#ah-n1)"/>
+      <text x="656" y="262" text-anchor="middle" font-size="13" class="svg-title">受信</text>
+      <g>
+        <rect x="110" y="10" width="500" height="50" rx="10" class="svg-layer"/>
+        <text x="128" y="41" font-size="15" class="svg-title">アプリケーション層</text>
+        <text x="330" y="41" font-size="13" class="svg-muted">HTTP / DNS / SMTP / DHCP</text>
+        <rect x="516" y="22" width="80" height="26" rx="13" class="svg-layer-main"/>
+        <text x="556" y="39" text-anchor="middle" font-size="12">データ</text>
+      </g>
+      <g>
+        <rect x="110" y="68" width="500" height="50" rx="10" class="svg-layer"/>
+        <text x="128" y="99" font-size="15" class="svg-title">トランスポート層</text>
+        <text x="330" y="99" font-size="13" class="svg-muted">TCP / UDP</text>
+        <rect x="516" y="80" width="80" height="26" rx="13" class="svg-layer-main"/>
+        <text x="556" y="97" text-anchor="middle" font-size="12">セグメント</text>
+      </g>
+      <g>
+        <rect x="110" y="126" width="500" height="50" rx="10" class="svg-layer-main"/>
+        <text x="128" y="157" font-size="15" class="svg-title">インターネット層</text>
+        <text x="330" y="157" font-size="13" class="svg-muted">IP / ICMP</text>
+        <rect x="516" y="138" width="80" height="26" rx="13" class="svg-layer"/>
+        <text x="556" y="155" text-anchor="middle" font-size="12">パケット</text>
+      </g>
+      <g>
+        <rect x="110" y="184" width="500" height="50" rx="10" class="svg-layer"/>
+        <text x="128" y="215" font-size="15" class="svg-title">ネットワークアクセス層</text>
+        <text x="330" y="215" font-size="13" class="svg-muted">Ethernet / Wi-Fi</text>
+        <rect x="516" y="196" width="80" height="26" rx="13" class="svg-layer-main"/>
+        <text x="556" y="213" text-anchor="middle" font-size="12">フレーム</text>
+      </g>
+      <text x="30" y="140" font-size="11.5" class="svg-muted">ヘッダ</text>
+      <text x="30" y="156" font-size="11.5" class="svg-muted">付加</text>
+      <text x="668" y="140" font-size="11.5" class="svg-muted">ヘッダ</text>
+      <text x="668" y="156" font-size="11.5" class="svg-muted">除去</text>
+    </svg>
+    <figcaption>図：TCP/IPの4階層モデル。送信時は上から下へ進みながら各層のヘッダが付き、データの呼び名もデータ→セグメント→パケット→フレームと変わる。真ん中のIPが「砂時計のくびれ」にあたる。</figcaption>
+  </figure>
+
+  <div class="note-box">
+    <h3>補足：OSI参照モデルとの関係</h3>
+    <p>教科書でよく出るOSI参照モデルは7層（物理／データリンク／ネットワーク／トランスポート／セッション／プレゼンテーション／アプリケーション）で、TCP/IPモデルはそれを4層にまとめた実用寄りのモデルです。TCP/IPのアプリケーション層がOSIの上位3層に、インターネット層がOSIのネットワーク層におおむね対応します。<span class="cite">〔出典：Cloudflare「ネットワーク層とは？」〕</span></p>
+  </div>
+
   <h2 id="s3">1.3 物理層・データリンク層</h2>
   <ul>
     <li>物理層は信号そのものを運ぶ層。より対線（ツイストペア）ケーブル、光ファイバ、無線など媒体ごとに特性が違う。無線では搬送波を変調（振幅・周波数・位相を変える）して情報を載せる。帯域幅が広いほど高速に通信できる。<span class="cite">〔コンピュータネットワーク 第2回〕</span></li>
@@ -73,6 +124,29 @@
     <li><strong>NAPT</strong>は、1つのグローバルIPアドレスを複数の端末で共有する技術。ポート番号を変換することで、どの端末の通信かを区別する。家庭のルータで使われている。<span class="cite">〔コンピュータネットワーク 第1回〕</span></li>
   </ul>
 
+  <figure class="figure">
+    <svg viewBox="0 0 720 262" role="img" aria-label="TCP 3ウェイハンドシェイクのシーケンス図">
+      <defs>
+        <marker id="ah-n2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+      <rect x="70" y="8" width="170" height="36" rx="9" class="svg-layer-main"/>
+      <text x="155" y="31" text-anchor="middle" font-size="14.5" class="svg-title">クライアント</text>
+      <rect x="480" y="8" width="170" height="36" rx="9" class="svg-layer-main"/>
+      <text x="565" y="31" text-anchor="middle" font-size="14.5" class="svg-title">サーバ</text>
+      <line x1="155" y1="44" x2="155" y2="212" class="svg-arrow-muted svg-dash"/>
+      <line x1="565" y1="44" x2="565" y2="212" class="svg-arrow-muted svg-dash"/>
+      <line x1="155" y1="78" x2="565" y2="78" class="svg-arrow-line" marker-end="url(#ah-n2)"/>
+      <text x="360" y="68" text-anchor="middle" font-size="13.5">① SYN（接続したい）</text>
+      <line x1="565" y1="124" x2="155" y2="124" class="svg-arrow-line" marker-end="url(#ah-n2)"/>
+      <text x="360" y="114" text-anchor="middle" font-size="13.5">② SYN＋ACK（いいよ／届いたよ）</text>
+      <line x1="155" y1="170" x2="565" y2="170" class="svg-arrow-line" marker-end="url(#ah-n2)"/>
+      <text x="360" y="160" text-anchor="middle" font-size="13.5">③ ACK（そちらも届いたよ）</text>
+      <rect x="245" y="216" width="230" height="36" rx="9" class="svg-accent"/>
+      <text x="360" y="239" text-anchor="middle" font-size="14" class="svg-on-accent svg-title">接続確立（通信開始）</text>
+    </svg>
+    <figcaption>図：TCPの3ウェイハンドシェイク。3回のやり取りで双方向の到達を確認してから通信を始めるのが、TCPが「信頼性のある」プロトコルと呼ばれる理由のひとつ。</figcaption>
+  </figure>
+
   <h2 id="s5">1.5 名前解決（DNS）とアドレス配布（DHCP）</h2>
   <ul>
     <li><strong>ドメイン名</strong>はIPアドレスに付ける人間向けの名前。階層構造を持ち、最上位がTLD（Top Level Domain）、その管理の起点にルートサーバーがある。<span class="cite">〔情報倫理 第1回〕</span></li>
@@ -80,6 +154,47 @@
     <li><strong>DHCP</strong>は、端末がネットワークにつながったときにIPアドレスなどを自動で割り当てる仕組み。L3レベルのブロードキャストを使って通信し、割り当てにはリース期間があり、期限が来ると更新（リニューアル）する。<span class="cite">〔コンピュータネットワーク 第3回〕</span></li>
     <li>その他の基本プロトコル：到達確認などに使うICMP（Echo Request/Replyがping）、時刻合わせのNTP、ファイル転送のFTP（サーバから接続するActive modeなど）。<span class="cite">〔コンピュータネットワーク 第3回〕</span></li>
   </ul>
+
+  <figure class="figure">
+    <svg viewBox="0 0 720 208" role="img" aria-label="DNS名前解決の流れ図">
+      <defs>
+        <marker id="ah-n3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+      <g font-size="13.5">
+        <rect x="8" y="26" width="118" height="56" rx="10" class="svg-layer-main"/>
+        <text x="67" y="51" text-anchor="middle" class="svg-title">クライアント</text>
+        <text x="67" y="70" text-anchor="middle" font-size="11.5" class="svg-muted">example.comは？</text>
+        <rect x="152" y="26" width="118" height="56" rx="10" class="svg-layer"/>
+        <text x="211" y="51" text-anchor="middle" class="svg-title">リゾルバ</text>
+        <text x="211" y="70" text-anchor="middle" font-size="11.5" class="svg-muted">代わりに調べる</text>
+        <rect x="296" y="26" width="118" height="56" rx="10" class="svg-layer"/>
+        <text x="355" y="51" text-anchor="middle" class="svg-title">ルートサーバ</text>
+        <text x="355" y="70" text-anchor="middle" font-size="11.5" class="svg-muted">「.comへ」と案内</text>
+        <rect x="440" y="26" width="118" height="56" rx="10" class="svg-layer"/>
+        <text x="499" y="51" text-anchor="middle" class="svg-title">TLDサーバ</text>
+        <text x="499" y="70" text-anchor="middle" font-size="11.5" class="svg-muted">権威サーバを案内</text>
+        <rect x="584" y="26" width="128" height="56" rx="10" class="svg-layer-main"/>
+        <text x="648" y="51" text-anchor="middle" class="svg-title">権威サーバ</text>
+        <text x="648" y="70" text-anchor="middle" font-size="11.5" class="svg-muted">IPアドレスを保持</text>
+      </g>
+      <g class="svg-arrow-line">
+        <line x1="126" y1="54" x2="150" y2="54" marker-end="url(#ah-n3)"/>
+        <line x1="270" y1="54" x2="294" y2="54" marker-end="url(#ah-n3)"/>
+        <line x1="414" y1="54" x2="438" y2="54" marker-end="url(#ah-n3)"/>
+        <line x1="558" y1="54" x2="582" y2="54" marker-end="url(#ah-n3)"/>
+      </g>
+      <path d="M648 96 L648 128 L67 128 L67 92" class="svg-arrow-line" marker-end="url(#ah-n3)"/>
+      <text x="360" y="120" text-anchor="middle" font-size="13">回答（IPアドレス）が逆向きに伝わって戻る</text>
+      <text x="360" y="168" text-anchor="middle" font-size="12.5" class="svg-muted">結果はリゾルバや端末にキャッシュされ、次回からは途中の問い合わせを省略できる</text>
+      <text x="360" y="192" text-anchor="middle" font-size="12.5" class="svg-muted">キャッシュの有効期間は TTL（Time to Live）で決まる</text>
+    </svg>
+    <figcaption>図：DNSの名前解決。リゾルバがルート→TLD→権威サーバの順に問い合わせをたどり、IPアドレスを持ち帰る。</figcaption>
+  </figure>
+
+  <div class="note-box">
+    <h3>補足：DNSルックアップの8ステップ</h3>
+    <p>キャッシュが何も無い場合、名前解決は「ブラウザ→リゾルバ→ルート→TLD→権威→（逆向きに回答）」という8つのステップで進みます。リゾルバはこの面倒な往復をクライアントの代わりに引き受ける係で、一度調べた結果はTTLの間キャッシュされます。<span class="cite">〔出典：Cloudflare「DNSとは？」〕</span></p>
+  </div>
 
   <h2 id="s6">1.6 電子メールの仕組み</h2>
   <ul>
@@ -100,6 +215,15 @@
   <div class="sources">
     <h2>出典</h2>
     <p>情報倫理 第1回・第2回／コンピュータネットワーク 第1回・第2回・第3回・第4回・第5回・第7回・第9回・第10回・中間テスト参考問題</p>
+  </div>
+
+  <div class="resources">
+    <h2>もっと詳しく（外部リソース）</h2>
+    <ul>
+      <li><a href="https://www.cloudflare.com/ja-jp/learning/network-layer/what-is-the-network-layer/" target="_blank" rel="noopener">Cloudflare ラーニングセンター「ネットワーク層とは？」</a><span class="res-desc">OSI参照モデルとTCP/IPモデルの対応関係を図解で説明している。</span></li>
+      <li><a href="https://www.cloudflare.com/ja-jp/learning/dns/what-is-dns/" target="_blank" rel="noopener">Cloudflare ラーニングセンター「DNSとは？」</a><span class="res-desc">名前解決の8ステップと、リゾルバ／ルート／TLD／権威サーバの役割を順を追って解説。</span></li>
+      <li><a href="https://developer.mozilla.org/ja/docs/Web/HTTP/Overview" target="_blank" rel="noopener">MDN「HTTP の概要」</a><span class="res-desc">リクエスト／レスポンスの構造、ステートレスの意味、Cookieによるセッション管理まで正確に学べる。</span></li>
+    </ul>
   </div>
 
   <nav class="pager" aria-label="章の前後ナビゲーション">

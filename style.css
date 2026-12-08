@@ -710,6 +710,101 @@ footer {
 
 .footer-inner p { margin: 0; }
 
+/* ---------- 図解（インラインSVG） ---------- */
+.figure {
+  margin: 22px 0 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 18px 14px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.figure svg { max-width: 100%; height: auto; }
+
+.figure figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.figure svg text {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  fill: var(--text);
+}
+
+.svg-layer { fill: var(--surface-2); stroke: var(--border); }
+.svg-layer-main { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.svg-panel { fill: var(--surface); stroke: var(--border); }
+.svg-accent { fill: var(--accent-grad-1); }
+.svg-on-accent { fill: #ffffff; }
+.svg-muted { fill: var(--muted); }
+.svg-accent-text { fill: var(--accent); }
+.svg-arrow-line { stroke: var(--accent); stroke-width: 2; fill: none; }
+.svg-arrow-muted { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+.svg-dash { stroke-dasharray: 5 4; }
+.svg-title { font-weight: 700; }
+
+/* ---------- 補足ボックス ---------- */
+.note-box {
+  margin: 20px 0 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+}
+
+.note-box h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.note-box p { margin: 6px 0; }
+.note-box .cite { white-space: normal; }
+
+/* ---------- 外部リソース ---------- */
+.resources {
+  margin-top: 20px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.95rem;
+}
+
+.resources h2 {
+  font-size: 1rem;
+  margin: 0 0 10px;
+  padding: 0;
+  background: none;
+  border-left: none;
+}
+
+.resources ul { gap: 8px; }
+
+.resources li {
+  padding: 10px 16px 10px 38px;
+  box-shadow: none;
+}
+
+.resources li::before { left: 16px; top: 1.3em; }
+.resources li:hover { transform: none; box-shadow: var(--shadow-sm); }
+.resources a { font-weight: 700; }
+
+.resources .res-desc {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 /* ---------- レスポンシブ ---------- */
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; gap: 22px; }

@@ -66,6 +66,11 @@
     <li><strong>WAF（Web Application Firewall）</strong>：Webアプリへの攻撃パターンを検知・遮断する。ただし誤検知や運用負荷など、導入すれば終わりではない留意点がある。<span class="cite">〔情報倫理 第2回／情報セキュリティI 第7回〕</span></li>
   </ul>
 
+  <div class="note-box">
+    <h3>補足：企業向けベストプラクティスの全体像</h3>
+    <p>防御技術を並べる前に、土台として「組織で使われているインフラ全体を可視化する」ことが挙げられます。そのうえでファイアウォールやWAFの導入、DDoS攻撃対策、データの暗号化とバックアップ、ゼロトラスト（何も信頼せず都度確認する）の考え方を組み合わせるのが、現在の標準的な姿です。<span class="cite">〔出典：Cloudflare「サイバーセキュリティとは？」〕</span></p>
+  </div>
+
   <h2 id="s4">4.4 多層防御（入口・内部・出口）</h2>
   <ul>
     <li>防御は1枚の壁ではなく多層で考える。<strong>入口対策</strong>（ファイアウォール等のSecurity Appliance、サンドボックスでのファイル検査、インターネット分離）、<strong>内部対策</strong>（アンチウイルス/NGAV、EDR、XDR）、<strong>出口対策</strong>（DLP：情報持ち出しの検知・防止）を組み合わせる。<span class="cite">〔情報セキュリティI 第7回〕</span></li>
@@ -75,14 +80,64 @@
     <li>脆弱性は「バグ」と地続きであり、セキュリティテスト（脆弱性診断）とその自動化で継続的に見つけて直す。<span class="cite">〔情報セキュリティI 第9回〕</span></li>
   </ul>
 
+  <figure class="figure">
+    <svg viewBox="0 0 720 268" role="img" aria-label="多層防御（入口・内部・出口）の概念図">
+      <defs>
+        <marker id="ah-d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+      <g font-size="12.5">
+        <rect x="8" y="36" width="130" height="88" rx="10" class="svg-layer"/>
+        <text x="73" y="74" text-anchor="middle" font-size="14.5" class="svg-title">攻撃者</text>
+        <text x="73" y="96" text-anchor="middle" class="svg-muted">インターネット</text>
+        <rect x="166" y="36" width="158" height="88" rx="10" class="svg-layer-main"/>
+        <text x="245" y="66" text-anchor="middle" font-size="14.5" class="svg-title">入口対策</text>
+        <text x="245" y="88" text-anchor="middle" class="svg-muted">ファイアウォール</text>
+        <text x="245" y="106" text-anchor="middle" class="svg-muted">WAF／メールフィルタ</text>
+        <rect x="352" y="36" width="158" height="88" rx="10" class="svg-layer-main"/>
+        <text x="431" y="66" text-anchor="middle" font-size="14.5" class="svg-title">内部対策</text>
+        <text x="431" y="88" text-anchor="middle" class="svg-muted">アクセス制御／暗号化</text>
+        <text x="431" y="106" text-anchor="middle" class="svg-muted">ログ監視／IDS・IPS</text>
+        <rect x="538" y="36" width="158" height="88" rx="10" class="svg-accent"/>
+        <text x="617" y="74" text-anchor="middle" font-size="14.5" class="svg-on-accent svg-title">情報資産</text>
+        <text x="617" y="96" text-anchor="middle" class="svg-on-accent">守るべきデータ</text>
+      </g>
+      <g class="svg-arrow-line">
+        <line x1="138" y1="80" x2="164" y2="80" marker-end="url(#ah-d1)"/>
+        <line x1="324" y1="80" x2="350" y2="80" marker-end="url(#ah-d1)"/>
+        <line x1="510" y1="80" x2="536" y2="80" marker-end="url(#ah-d1)"/>
+      </g>
+      <line x1="617" y1="124" x2="617" y2="158" class="svg-arrow-line" marker-end="url(#ah-d1)"/>
+      <text x="629" y="146" font-size="12" class="svg-accent-text">外部へ送られそうな通信を監視</text>
+      <rect x="352" y="162" width="344" height="62" rx="10" class="svg-layer-main"/>
+      <text x="524" y="188" text-anchor="middle" font-size="14.5" class="svg-title">出口対策</text>
+      <text x="524" y="210" text-anchor="middle" font-size="12.5" class="svg-muted">不審な送信の遮断／DLP／通信先の制限</text>
+      <text x="360" y="252" text-anchor="middle" font-size="13" class="svg-muted">1枚の壁に頼らず、侵入される前提で「入らせない・広げない・持ち出させない」を重ねる</text>
+    </svg>
+    <figcaption>図：多層防御の考え方。入口で侵入を防ぎ、内部で拡散と被害を抑え、出口で情報の持ち出しを止める。</figcaption>
+  </figure>
+
   <h2 id="s5">4.5 ガバナンスという視点</h2>
   <ul>
     <li>セキュリティは現場任せにせず、経営層が方針と責任を持つ<strong>ITガバナンス</strong>の問題でもある。内部統制の枠組み（COSOフレームワーク：統制環境・リスク評価・統制活動・情報と伝達・モニタリング）や、会社法・金融商品取引法上の要請ともつながる。<span class="cite">〔情報セキュリティI 第1回／情報倫理 第10回〕</span></li>
   </ul>
 
+  <div class="note-box">
+    <h3>補足：まず押さえる「三原則」</h3>
+    <p>総務省は、利用者がまず意識すべき対策として「ソフトウェアを最新に保つ」「強固なパスワードの設定と多要素認証を活用する」「不用意に開かない・インストールしない」の三原則を示しています。組織の防御策も、突き詰めればこの3つの延長線上にあります。<span class="cite">〔出典：総務省「国民のためのサイバーセキュリティサイト」〕</span></p>
+  </div>
+
   <div class="sources">
     <h2>出典</h2>
     <p>情報倫理 第2回・第10回／情報セキュリティI 第1回・第2回・第3回・第4回・第7回・第9回</p>
+  </div>
+
+  <div class="resources">
+    <h2>もっと詳しく（外部リソース）</h2>
+    <ul>
+      <li><a href="https://www.soumu.go.jp/main_sosiki/cybersecurity/kokumin/" target="_blank" rel="noopener">総務省「国民のためのサイバーセキュリティサイト」</a><span class="res-desc">職場での対策を、利用する人・管理する人・経営層向けに分けて整理した公式サイト。</span></li>
+      <li><a href="https://www.cloudflare.com/ja-jp/learning/security/what-is-cyber-security/" target="_blank" rel="noopener">Cloudflare ラーニングセンター「サイバーセキュリティとは？」</a><span class="res-desc">脅威の種類から、個人・企業向けベストプラクティスまで、防御の全体像を解説。</span></li>
+      <li><a href="https://www.ipa.go.jp/security/10threats/" target="_blank" rel="noopener">IPA「情報セキュリティ10大脅威」</a><span class="res-desc">どの脅威から優先的に対策すべきかを考える判断材料になる。</span></li>
+    </ul>
   </div>
 
   <nav class="pager" aria-label="章の前後ナビゲーション">

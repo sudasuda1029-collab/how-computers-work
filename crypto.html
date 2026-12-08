@@ -56,12 +56,93 @@
     <li>方式にはストリーム暗号（1ビット/1バイトずつ処理）とブロック暗号（一定長の塊ごとに処理）がある。代表例はDES、3DES、現在の標準である<strong>AES</strong>。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
   </ul>
 
+  <figure class="figure">
+    <svg viewBox="0 0 720 356" role="img" aria-label="共通鍵暗号と公開鍵暗号の対比図">
+      <defs>
+        <marker id="ah-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+      <rect x="8" y="8" width="344" height="340" rx="14" class="svg-panel"/>
+      <rect x="368" y="8" width="344" height="340" rx="14" class="svg-panel"/>
+      <text x="180" y="40" text-anchor="middle" font-size="16" class="svg-title">共通鍵暗号（AESなど）</text>
+      <text x="540" y="40" text-anchor="middle" font-size="16" class="svg-title">公開鍵暗号（RSAなど）</text>
+      <g>
+        <rect x="95" y="58" width="170" height="34" rx="9" class="svg-layer"/>
+        <text x="180" y="80" text-anchor="middle" font-size="13.5">送信者（平文）</text>
+        <line x1="180" y1="92" x2="180" y2="118" class="svg-arrow-line" marker-end="url(#ah-c1)"/>
+        <text x="192" y="110" font-size="12" class="svg-accent-text">共通鍵で暗号化</text>
+        <rect x="95" y="122" width="170" height="34" rx="9" class="svg-layer-main"/>
+        <text x="180" y="144" text-anchor="middle" font-size="13.5" class="svg-title">暗号文</text>
+        <line x1="180" y1="156" x2="180" y2="182" class="svg-arrow-line" marker-end="url(#ah-c1)"/>
+        <text x="192" y="174" font-size="12" class="svg-accent-text">共通鍵で復号</text>
+        <rect x="95" y="186" width="170" height="34" rx="9" class="svg-layer"/>
+        <text x="180" y="208" text-anchor="middle" font-size="13.5">受信者（平文）</text>
+        <text x="180" y="252" text-anchor="middle" font-size="12.5" class="svg-muted">使う鍵は1つだけ（同じ鍵）</text>
+        <text x="180" y="276" text-anchor="middle" font-size="12.5" class="svg-muted">高速だが、鍵を安全に</text>
+        <text x="180" y="296" text-anchor="middle" font-size="12.5" class="svg-muted">相手へ渡す方法が課題</text>
+      </g>
+      <g>
+        <rect x="455" y="58" width="170" height="34" rx="9" class="svg-layer"/>
+        <text x="540" y="80" text-anchor="middle" font-size="13.5">送信者（平文）</text>
+        <line x1="540" y1="92" x2="540" y2="118" class="svg-arrow-line" marker-end="url(#ah-c1)"/>
+        <text x="552" y="110" font-size="12" class="svg-accent-text">受信者の公開鍵で暗号化</text>
+        <rect x="455" y="122" width="170" height="34" rx="9" class="svg-layer-main"/>
+        <text x="540" y="144" text-anchor="middle" font-size="13.5" class="svg-title">暗号文</text>
+        <line x1="540" y1="156" x2="540" y2="182" class="svg-arrow-line" marker-end="url(#ah-c1)"/>
+        <text x="552" y="174" font-size="12" class="svg-accent-text">受信者の秘密鍵で復号</text>
+        <rect x="455" y="186" width="170" height="34" rx="9" class="svg-layer"/>
+        <text x="540" y="208" text-anchor="middle" font-size="13.5">受信者（平文）</text>
+        <text x="540" y="252" text-anchor="middle" font-size="12.5" class="svg-muted">使う鍵は公開鍵＋秘密鍵のペア</text>
+        <text x="540" y="276" text-anchor="middle" font-size="12.5" class="svg-muted">公開鍵は渡しても安全だが、</text>
+        <text x="540" y="296" text-anchor="middle" font-size="12.5" class="svg-muted">処理は共通鍵より重い</text>
+      </g>
+    </svg>
+    <figcaption>図：共通鍵暗号と公開鍵暗号の違い。暗号化と復号に同じ鍵を使うか、対になる別の鍵を使うかが本質的な差。</figcaption>
+  </figure>
+
+  <div class="note-box">
+    <h3>補足：「使ってよい暗号」はどう決まる？</h3>
+    <p>日本では、総務省・経済産業省所管のCRYPTRECが安全性を評価した「電子政府推奨暗号リスト」を公表しています。かつて広く使われたSHA-1やRC4のように安全性が下がった方式は「運用監視暗号リスト」に移され、互換性維持以外の目的での利用は推奨されません。暗号は「定番だから」ではなく、こうしたリストで現役かどうかを確認するのが実務の作法です。<span class="cite">〔出典：CRYPTREC〕</span></p>
+  </div>
+
   <h2 id="s3">2.3 公開鍵暗号とハイブリッド暗号</h2>
   <ul>
     <li>暗号化用の<strong>公開鍵</strong>と復号用の<strong>秘密鍵</strong>のペアを使う方式。公開鍵は誰に渡してもよいので鍵配送問題を解決できるが、処理は共通鍵暗号より重い。代表例はRSA暗号と楕円曲線暗号（ECC：短い鍵長で高い強度が得られる）。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
     <li><strong>ハイブリッド暗号</strong>は両者の組み合わせ：データ本体は高速な共通鍵暗号で暗号化し、その共通鍵だけを公開鍵暗号で暗号化して渡す。TLSなど実用システムの基本形。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
     <li>使ってよい暗号アルゴリズムと鍵長の目安はCRYPTREC暗号リストなどの公的な推奨を参照する。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
   </ul>
+
+  <figure class="figure">
+    <svg viewBox="0 0 720 196" role="img" aria-label="ハイブリッド暗号の流れ図">
+      <defs>
+        <marker id="ah-c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+      <g font-size="13">
+        <rect x="8" y="30" width="158" height="92" rx="10" class="svg-layer"/>
+        <text x="87" y="66" text-anchor="middle" class="svg-title">① 鍵の生成</text>
+        <text x="87" y="88" text-anchor="middle" font-size="12" class="svg-muted">使い捨ての共通鍵を</text>
+        <text x="87" y="105" text-anchor="middle" font-size="12" class="svg-muted">ランダムに作る</text>
+        <rect x="190" y="30" width="158" height="92" rx="10" class="svg-layer-main"/>
+        <text x="269" y="66" text-anchor="middle" class="svg-title">② 鍵を送る</text>
+        <text x="269" y="88" text-anchor="middle" font-size="12" class="svg-muted">共通鍵を受信者の</text>
+        <text x="269" y="105" text-anchor="middle" font-size="12" class="svg-muted">公開鍵で暗号化して送る</text>
+        <rect x="372" y="30" width="158" height="92" rx="10" class="svg-layer"/>
+        <text x="451" y="66" text-anchor="middle" class="svg-title">③ 本文を送る</text>
+        <text x="451" y="88" text-anchor="middle" font-size="12" class="svg-muted">本文は共通鍵で</text>
+        <text x="451" y="105" text-anchor="middle" font-size="12" class="svg-muted">暗号化して送る</text>
+        <rect x="554" y="30" width="158" height="92" rx="10" class="svg-layer-main"/>
+        <text x="633" y="66" text-anchor="middle" class="svg-title">④ 復号する</text>
+        <text x="633" y="88" text-anchor="middle" font-size="12" class="svg-muted">秘密鍵で共通鍵を</text>
+        <text x="633" y="105" text-anchor="middle" font-size="12" class="svg-muted">取り出し、本文を復号</text>
+      </g>
+      <g class="svg-arrow-line">
+        <line x1="166" y1="76" x2="188" y2="76" marker-end="url(#ah-c2)"/>
+        <line x1="348" y1="76" x2="370" y2="76" marker-end="url(#ah-c2)"/>
+        <line x1="530" y1="76" x2="552" y2="76" marker-end="url(#ah-c2)"/>
+      </g>
+      <text x="360" y="160" text-anchor="middle" font-size="13" class="svg-muted">「鍵の受け渡しは公開鍵暗号で安全に、本文の暗号化は共通鍵暗号で高速に」という役割分担</text>
+    </svg>
+    <figcaption>図：ハイブリッド暗号の流れ。HTTPS（TLS）の接続開始時にも、同じ考え方で共通鍵（セッション鍵）を安全に共有する。</figcaption>
+  </figure>
 
   <h2 id="s4">2.4 ハッシュ関数と電子署名</h2>
   <ul>
@@ -70,11 +151,62 @@
     <li>電子署名法により、一定の要件を満たす電子署名には手書き署名や押印と同様の法的効力（真正に成立したものと推定）が認められる。<span class="cite">〔情報倫理 第9回〕</span></li>
   </ul>
 
+  <figure class="figure">
+    <svg viewBox="0 0 720 336" role="img" aria-label="電子署名の仕組み図">
+      <defs>
+        <marker id="ah-c3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+      <text x="180" y="26" text-anchor="middle" font-size="15" class="svg-title">送信者</text>
+      <text x="540" y="26" text-anchor="middle" font-size="15" class="svg-title">受信者</text>
+      <g font-size="13">
+        <rect x="50" y="42" width="260" height="36" rx="9" class="svg-layer"/>
+        <text x="180" y="65" text-anchor="middle">文書</text>
+        <rect x="410" y="42" width="260" height="36" rx="9" class="svg-layer"/>
+        <text x="540" y="65" text-anchor="middle">文書（受信）</text>
+        <rect x="50" y="118" width="260" height="36" rx="9" class="svg-layer-main"/>
+        <text x="180" y="141" text-anchor="middle" class="svg-title">ハッシュ値</text>
+        <rect x="410" y="118" width="260" height="36" rx="9" class="svg-layer-main"/>
+        <text x="540" y="141" text-anchor="middle" class="svg-title">ハッシュ値 B</text>
+        <rect x="50" y="194" width="260" height="36" rx="9" class="svg-layer-main"/>
+        <text x="180" y="217" text-anchor="middle" class="svg-title">電子署名</text>
+        <rect x="410" y="194" width="260" height="36" rx="9" class="svg-layer"/>
+        <text x="540" y="217" text-anchor="middle">電子署名（受信）</text>
+        <rect x="410" y="262" width="260" height="36" rx="9" class="svg-layer-main"/>
+        <text x="540" y="285" text-anchor="middle" class="svg-title">ハッシュ値 A</text>
+      </g>
+      <g class="svg-arrow-line">
+        <line x1="180" y1="78" x2="180" y2="116" marker-end="url(#ah-c3)"/>
+        <line x1="180" y1="154" x2="180" y2="192" marker-end="url(#ah-c3)"/>
+        <line x1="540" y1="78" x2="540" y2="116" marker-end="url(#ah-c3)"/>
+        <line x1="540" y1="230" x2="540" y2="260" marker-end="url(#ah-c3)"/>
+        <line x1="310" y1="60" x2="408" y2="60" marker-end="url(#ah-c3)"/>
+        <line x1="310" y1="212" x2="408" y2="212" marker-end="url(#ah-c3)"/>
+      </g>
+      <g font-size="12" class="svg-accent-text">
+        <text x="192" y="102">ハッシュ関数</text>
+        <text x="192" y="178">秘密鍵で暗号化</text>
+        <text x="552" y="102">ハッシュ関数</text>
+        <text x="552" y="254">公開鍵で復号</text>
+        <text x="330" y="52">文書</text>
+        <text x="330" y="204">署名</text>
+      </g>
+      <text x="180" y="285" text-anchor="middle" font-size="13" class="svg-muted">A と B が一致すれば</text>
+      <text x="180" y="305" text-anchor="middle" font-size="13" class="svg-muted">「本人が作った」「改ざんされていない」</text>
+      <text x="180" y="324" text-anchor="middle" font-size="13" class="svg-muted">の両方を確認できる</text>
+    </svg>
+    <figcaption>図：電子署名の検証。署名を公開鍵で復号して得たハッシュ値Aと、受信した文書から計算したハッシュ値Bを比べる。</figcaption>
+  </figure>
+
   <h2 id="s5">2.5 PKIと認証局</h2>
   <ul>
     <li>公開鍵暗号の弱点は「その公開鍵が本当に相手本人のものか」をどう保証するか。そこで、信頼できる第三者である<strong>認証局（CA）</strong>が、公開鍵の持ち主を確認して<strong>電子証明書</strong>を発行する仕組みが<strong>PKI（公開鍵基盤）</strong>。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
     <li>WebのHTTPSではサーバ証明書として使われ、ブラウザは証明書のチェーンをたどってサーバの身元を確認する。証明書の確認を自作HTTPSクライアントで扱う演習もある。<span class="cite">〔情報セキュリティI 第6回／コンピュータネットワーク 第9回〕</span></li>
   </ul>
+
+  <div class="note-box">
+    <h3>補足：「SSL」はもう古い。今使われているのはTLS</h3>
+    <p>HTTPSの暗号化プロトコルは、もともとSSLと呼ばれていましたが、1999年に後継のTLSへ更新され、SSL自体は既知の脆弱性のため現在は使われていません。「SSL証明書」という呼び名は慣習として残っているだけで、実際に動いているのはTLSです。<span class="cite">〔出典：Cloudflare「SSL（Secure Sockets Layer）とは？」〕</span></p>
+  </div>
 
   <h2 id="s6">2.6 アクセス制御と認証の全体像</h2>
   <ul>
@@ -99,6 +231,15 @@
   <div class="sources">
     <h2>出典</h2>
     <p>情報倫理 第2回・第9回／情報セキュリティI 第5回・第6回／コンピュータネットワーク 第9回</p>
+  </div>
+
+  <div class="resources">
+    <h2>もっと詳しく（外部リソース）</h2>
+    <ul>
+      <li><a href="https://www.cloudflare.com/ja-jp/learning/ssl/what-is-ssl/" target="_blank" rel="noopener">Cloudflare ラーニングセンター「SSL（Secure Sockets Layer）とは？」</a><span class="res-desc">SSLからTLSへの進化、証明書と認証局（CA）の役割、ハンドシェイクの考え方を解説。</span></li>
+      <li><a href="https://www.cryptrec.go.jp/" target="_blank" rel="noopener">CRYPTREC 公式サイト</a><span class="res-desc">電子政府推奨暗号リストなど、日本で利用が推奨される暗号技術の最新情報。</span></li>
+      <li><a href="https://www.soumu.go.jp/main_sosiki/cybersecurity/kokumin/" target="_blank" rel="noopener">総務省「国民のためのサイバーセキュリティサイト」</a><span class="res-desc">強固なパスワードの設定や多要素認証など、利用者向けの基礎知識と対策をまとめた公式サイト。</span></li>
+    </ul>
   </div>
 
   <nav class="pager" aria-label="章の前後ナビゲーション">
