@@ -1,0 +1,237 @@
+/* コンピュータの仕組み入門 - 共通スタイル */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #1f2430;
+  --muted: #5b6472;
+  --accent: #2563eb;
+  --accent-dark: #1e40af;
+  --border: #dde2ea;
+  --cite: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+    "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* ヘッダー */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 20px 10px;
+}
+
+.site-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.site-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 8px 0 6px;
+  padding: 0;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a.current {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* 本文 */
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+h1 {
+  font-size: 1.7rem;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 36px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--border);
+}
+
+p {
+  margin: 10px 0;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+ul {
+  margin: 8px 0 8px 0;
+  padding-left: 1.4em;
+}
+
+li {
+  margin: 6px 0;
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* 出典表記 */
+.cite {
+  color: var(--cite);
+  font-size: 0.82em;
+  white-space: nowrap;
+}
+
+.sources {
+  margin-top: 40px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.sources h2 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+  border-bottom: none;
+  padding-bottom: 0;
+  color: var(--text);
+}
+
+/* トップページの章カード */
+.chapter-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.chapter-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.chapter-card h2 {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.chapter-card p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.chapter-card a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.chapter-card a:hover {
+  text-decoration: underline;
+}
+
+/* 用語集テーブル */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 0.94rem;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eef1f6;
+  white-space: nowrap;
+}
+
+td.term {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* フッター */
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.footer-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+}
+
+/* レスポンシブ */
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  .chapter-list {
+    grid-template-columns: 1fr;
+  }
+
+  td.term {
+    white-space: normal;
+  }
+
+  .cite {
+    white-space: normal;
+  }
+}

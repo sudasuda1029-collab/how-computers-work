@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用語集 | コンピュータの仕組み入門</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <p class="site-title"><a href="index.html">コンピュータの仕組み入門</a></p>
+    <nav>
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="network.html">ネットワークの仕組み</a></li>
+        <li><a href="crypto.html">暗号と認証</a></li>
+        <li><a href="threats.html">脅威と攻撃手法</a></li>
+        <li><a href="defense.html">防御の考え方</a></li>
+        <li><a href="privacy.html">プライバシーと倫理・法制度</a></li>
+        <li><a href="glossary.html" class="current">用語集</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>用語集</h1>
+  <p class="lead">各章に登場する基本用語を、簡潔な定義と出典付きでまとめました。</p>
+
+  <table>
+    <thead>
+      <tr><th>用語</th><th>意味</th><th>出典</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="term">プロトコル</td><td>通信の手順や約束事を定めた規約。相手と意味を共有するための決め事</td><td>情報倫理 第1回</td></tr>
+      <tr><td class="term">IPアドレス</td><td>ネットワーク上の機器を識別する住所。パケット配送の宛先になる</td><td>コンピュータネットワーク 第1回</td></tr>
+      <tr><td class="term">ポート番号</td><td>1台の機器の中で、どのプログラム（サービス）宛かを示す番号</td><td>コンピュータネットワーク 第1回</td></tr>
+      <tr><td class="term">NAPT</td><td>ポート番号の変換により1つのグローバルIPを複数端末で共有する技術</td><td>コンピュータネットワーク 第1回</td></tr>
+      <tr><td class="term">MACアドレス</td><td>ネットワーク機器に付けられた識別子。データリンク層で使う</td><td>コンピュータネットワーク 第2回</td></tr>
+      <tr><td class="term">DNS</td><td>ドメイン名とIPアドレスを対応づける名前解決の仕組み</td><td>コンピュータネットワーク 第1回</td></tr>
+      <tr><td class="term">DHCP</td><td>IPアドレス等を端末へ自動割り当てする仕組み。リース期間で管理する</td><td>コンピュータネットワーク 第3回</td></tr>
+      <tr><td class="term">SMTP / POP3</td><td>メールの送信／受信に使うプロトコル</td><td>コンピュータネットワーク 第4回</td></tr>
+      <tr><td class="term">SPF・DKIM・DMARC</td><td>送信元ドメインの正当性や改ざんの有無を検証する送信ドメイン認証</td><td>コンピュータネットワーク 第4回</td></tr>
+      <tr><td class="term">HTTP / HTTPS</td><td>Webの通信プロトコル。HTTPSはTLSで暗号化したHTTP</td><td>コンピュータネットワーク 第5回</td></tr>
+      <tr><td class="term">TLS</td><td>通信を暗号化するためのプロトコル（層）。ハンドシェイクで鍵交換などを行う</td><td>コンピュータネットワーク 第5回</td></tr>
+      <tr><td class="term">CIA</td><td>機密性・完全性・可用性。情報セキュリティの3要素</td><td>情報セキュリティI 第1回</td></tr>
+      <tr><td class="term">情報資産</td><td>組織が守るべき情報やシステムなどの価値ある対象</td><td>情報セキュリティI 第1回</td></tr>
+      <tr><td class="term">脅威</td><td>情報資産に損害を与える可能性のある要因（攻撃者、災害、ミスなど）</td><td>情報セキュリティI 第1回</td></tr>
+      <tr><td class="term">脆弱性</td><td>脅威に付け込まれる弱点。ソフトウェアの欠陥や運用の不備など</td><td>情報セキュリティI 第1回</td></tr>
+      <tr><td class="term">リスク</td><td>脅威が脆弱性を突いて損害が発生する可能性と影響の組み合わせ</td><td>情報セキュリティI 第1回</td></tr>
+      <tr><td class="term">残留リスク</td><td>対策を実施した後に残るリスク。受容基準と照らして判断する</td><td>情報セキュリティI 第2回</td></tr>
+      <tr><td class="term">ISMS</td><td>情報セキュリティを組織的に管理する仕組み。ISO/IEC 27001が規格</td><td>情報セキュリティI 第2回</td></tr>
+      <tr><td class="term">PDCA</td><td>計画・実施・点検・改善を繰り返す改善サイクル</td><td>情報セキュリティI 第2回</td></tr>
+      <tr><td class="term">共通鍵暗号</td><td>暗号化と復号に同じ鍵を使う方式。高速だが鍵の受け渡しが課題（例：AES）</td><td>情報セキュリティI 第6回</td></tr>
+      <tr><td class="term">公開鍵暗号</td><td>公開鍵と秘密鍵のペアを使う方式。鍵配送問題を解決（例：RSA、ECC）</td><td>情報セキュリティI 第6回</td></tr>
+      <tr><td class="term">ハイブリッド暗号</td><td>共通鍵暗号と公開鍵暗号の併用。本体は共通鍵、鍵だけ公開鍵で守る</td><td>情報セキュリティI 第6回</td></tr>
+      <tr><td class="term">ハッシュ関数</td><td>データから固定長の値を出す一方向の関数。改ざん検知に使う</td><td>情報セキュリティI 第6回</td></tr>
+      <tr><td class="term">電子署名</td><td>ハッシュ値を秘密鍵で暗号化したもの。本人性と非改ざん性を証明する</td><td>情報倫理 第9回</td></tr>
+      <tr><td class="term">PKI / 認証局（CA）</td><td>公開鍵の正当性を第三者（認証局）が証明書で保証する基盤</td><td>情報セキュリティI 第6回</td></tr>
+      <tr><td class="term">身元確認</td><td>「その人が誰か」を登録時に確認すること（基本4情報など）</td><td>情報セキュリティI 第5回</td></tr>
+      <tr><td class="term">当人認証</td><td>利用のたびに「本人であること」を確認すること。知識・所持・生体の要素を使う</td><td>情報セキュリティI 第5回</td></tr>
+      <tr><td class="term">認可</td><td>認証された利用者に、操作やアクセスの権限を与えること</td><td>情報セキュリティI 第5回</td></tr>
+      <tr><td class="term">多要素認証</td><td>知識・所持・生体など異なる要素を組み合わせた認証</td><td>情報セキュリティI 第5回</td></tr>
+      <tr><td class="term">チャレンジレスポンス</td><td>毎回変わる課題への応答で認証し、秘密情報そのものを送らない方式</td><td>情報セキュリティI 第5回</td></tr>
+      <tr><td class="term">OTP</td><td>ワンタイムパスワード。1回限り有効なパスワード</td><td>情報セキュリティI 第5回</td></tr>
+      <tr><td class="term">FIDO／パスキー</td><td>公開鍵暗号を用いたパスワードレス認証の標準とその実装</td><td>情報セキュリティI 第5回</td></tr>
+      <tr><td class="term">SQLインジェクション</td><td>入力にSQL文を混ぜてDBを不正操作する攻撃</td><td>情報セキュリティI 第8回</td></tr>
+      <tr><td class="term">XSS</td><td>悪意あるスクリプトをページに埋め込み閲覧者のブラウザで実行する攻撃</td><td>情報セキュリティI 第8回</td></tr>
+      <tr><td class="term">マルウェア</td><td>悪意あるソフトウェアの総称（ウイルス、ボット、ランサムウェア等）</td><td>情報セキュリティI 第7回</td></tr>
+      <tr><td class="term">ランサムウェア</td><td>データを暗号化して身代金を要求するマルウェア</td><td>情報セキュリティI 第9回</td></tr>
+      <tr><td class="term">ボット／C&amp;Cサーバ</td><td>感染端末を遠隔操作する仕組みと、その指令サーバ</td><td>情報セキュリティI 第7回</td></tr>
+      <tr><td class="term">標的型攻撃</td><td>特定の組織・個人を狙い、侵入して情報を盗む攻撃</td><td>情報セキュリティI 第9回</td></tr>
+      <tr><td class="term">サプライチェーン攻撃</td><td>取引先やソフトウェア供給経路を経由して標的を攻める攻撃</td><td>情報セキュリティI 第9回</td></tr>
+      <tr><td class="term">フィッシング</td><td>偽のサイトやメールで認証情報などを騙し取る手口</td><td>情報セキュリティI 第5回</td></tr>
+      <tr><td class="term">ソーシャルエンジニアリング</td><td>人の心理や行動の隙を突いて情報を得る手法</td><td>情報セキュリティI 第3回</td></tr>
+      <tr><td class="term">DoS／DDoS攻撃</td><td>大量の負荷でサービスを停止させる攻撃。分散型がDDoS</td><td>情報倫理 第2回</td></tr>
+      <tr><td class="term">DMZ</td><td>公開サーバを内部ネットワークから分離して置く領域</td><td>情報セキュリティI 第4回</td></tr>
+      <tr><td class="term">IDS／IPS</td><td>不正通信の検知システム／検知に加え遮断も行う防御システム</td><td>情報セキュリティI 第4回</td></tr>
+      <tr><td class="term">WAF</td><td>Webアプリケーションへの攻撃を検知・遮断するファイアウォール</td><td>情報倫理 第2回</td></tr>
+      <tr><td class="term">EDR</td><td>端末の挙動を監視し、感染後の検知・対応を行う仕組み</td><td>情報セキュリティI 第7回</td></tr>
+      <tr><td class="term">DLP</td><td>機密情報の外部持ち出しを検知・防止する仕組み（出口対策）</td><td>情報セキュリティI 第7回</td></tr>
+      <tr><td class="term">個人情報保護法</td><td>個人情報の取扱いに事業者の義務を定める法律</td><td>情報倫理 第4回</td></tr>
+      <tr><td class="term">GDPR</td><td>EUの一般データ保護規則。域外移転に条件を課す</td><td>情報倫理 第4回</td></tr>
+      <tr><td class="term">OECD8原則</td><td>プライバシー保護の国際原則。個人情報保護法の基礎</td><td>情報倫理 第14回</td></tr>
+      <tr><td class="term">仮名加工情報／匿名加工情報</td><td>特定できないよう加工した個人情報の制度上の区分</td><td>情報倫理 第7回</td></tr>
+      <tr><td class="term">不正アクセス禁止法</td><td>他人の認証情報を使った不正ログイン等を禁止する法律</td><td>情報倫理 第8回</td></tr>
+      <tr><td class="term">サイバーセキュリティ基本法</td><td>国全体のサイバーセキュリティ政策の基本法</td><td>情報倫理 第8回</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sources">
+    <h2>出典</h2>
+    <p>情報倫理 第1回・第2回・第4回・第7回・第8回・第9回・第14回／情報セキュリティI 第1回・第2回・第3回・第4回・第5回・第6回・第7回・第8回・第9回／コンピュータネットワーク 第1回・第2回・第3回・第4回・第5回</p>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p>コンピュータの仕組み入門 — 大学の講義資料（情報倫理・情報セキュリティI・コンピュータネットワーク）をもとに作成した学習ノートのWeb版です。</p>
+  </div>
+</footer>
+</body>
+</html>
