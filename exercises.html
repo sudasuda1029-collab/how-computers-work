@@ -88,9 +88,11 @@ HOST = &quot;127.0.0.1&quot;
 PORT = 9000
 
 <span class="todo"># TODO1: TCP（SOCK_STREAM）のソケットを作る</span>
+<span class="hint"># ヒント：アドレスの種類と通信の種類を表す2つの定数を入れる。クライアント側の雛形に書かれている組み合わせがそのまま使える</span>
 ss = socket.socket(_____, _____)
 ss.bind((HOST, PORT))
 <span class="todo"># TODO2: 接続の待ち受けを開始する（引数は待ち行列の長さ）</span>
+<span class="hint"># ヒント：「聞く・耳を澄ます」という意味の英単語が、そのままメソッド名になっている</span>
 ss._____(5)
 print(&quot;Echoサーバを起動しました&quot;)
 
@@ -98,10 +100,12 @@ conn, addr = ss.accept()
 with conn:
     while True:
 <span class="todo">        # TODO3: 最大1024バイトを受信する</span>
+<span class="hint">        # ヒント：「受け取る」という意味のメソッド。名前はこの演習の「目的と学ぶこと」にも出てくる</span>
         data = conn._____(1024)
         if not data:
             break
 <span class="todo">        # TODO4: 受け取ったデータをそのまま送り返す</span>
+<span class="hint">        # ヒント：途中で止まらず全部送り切ってくれる、「all」が付く版の送信メソッドを使う</span>
         conn._____(data)
 ss.close()</code></pre></div>
     <div class="code-wrap"><div class="code-title">echo_client.py（雛形）</div><pre class="code"><code>import socket
@@ -111,12 +115,15 @@ PORT = 9000
 
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 <span class="todo"># TODO1: サーバに接続する</span>
+<span class="hint"># ヒント：「接続する」という意味のメソッド。引数はサーバ側の bind と同じ (HOST, PORT) のタプル</span>
 s._____((HOST, PORT))
 
 msg = input(&quot;送信する文字列: &quot;)
 <span class="todo"># TODO2: 文字列をバイト列に変換して送信する</span>
+<span class="hint"># ヒント：まず文字列のメソッドでバイト列に変換し、サーバ側の TODO4 と同じ送信メソッドで送る</span>
 s._____(msg._____())
 <span class="todo"># TODO3: サーバからの返信を受信する</span>
+<span class="hint"># ヒント：サーバ側の受信と同じメソッド。返ってきたバイト列は decode() して表示する</span>
 data = s._____(1024)
 print(&quot;サーバからの返信:&quot;, data.decode())
 s.close()</code></pre></div>
@@ -139,39 +146,57 @@ Echoサーバを 127.0.0.1:9000 で起動しました
     <p>サーバ側で受信データが <code class="inline">b'hello'</code> と表示されるのがポイントです。ソケットを流れるのは文字列ではなく<strong>バイト列</strong>なので、送信前に <code class="inline">encode()</code>、受信後に <code class="inline">decode()</code> が必要になります。</p>
     <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">echo_server.py（模範解答）</div><pre class="code"><code>import socket
 
-HOST = &quot;127.0.0.1&quot;
-PORT = 9000
+HOST = &quot;127.0.0.1&quot;  # 自分のPC（localhost）。外部からは接続できない安全な範囲
+PORT = 9000          # サーバの「窓口番号」。クライアント側と揃える
 
+# with文でソケットを作る：ブロックを抜けると自動で close() される
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as ss:
-    ss.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    ss.bind((HOST, PORT))
-    ss.listen(5)
+    # AF_INET＝IPv4、SOCK_STREAM＝TCP を使う、という指定
+    ss.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)  # 再起動時の「アドレス使用中」を防ぐ
+    ss.bind((HOST, PORT))  # このアドレスとポートを自分の窓口として登録する
+    ss.listen(5)           # 接続の待ち受けを開始する（5は待ち行列の長さ）
     print(f&quot;Echoサーバを {HOST}:{PORT} で起動しました&quot;)
-    conn, addr = ss.accept()
+    conn, addr = ss.accept()  # 接続が来るまでここで待つ。conn が通信専用のソケット
     with conn:
         print(f&quot;{addr} から接続されました&quot;)
         while True:
-            data = conn.recv(1024)
-            if not data:
+            data = conn.recv(1024)  # 最大1024バイトを受信する。届くのはバイト列
+            if not data:            # 空のバイト列＝相手が切断した合図
                 break
             print(f&quot;受信: {data!r}&quot;)
-            conn.sendall(data)
-    print(&quot;接続が切れたので終了します&quot;)</code></pre></div><p>setsockopt の SO_REUSEADDR は、サーバを再起動したときに「アドレス使用中」エラーになりにくくするためのおまじないです。accept() は接続が来るまでその場で待ち続け（ブロッキング）、接続されると通信専用のソケットと相手のアドレスを返します。</p></div></details>
+            conn.sendall(data)      # 受け取ったバイト列をそのまま送り返す（Echo）
+    print(&quot;接続が切れたので終了します&quot;)</code></pre></div><p>setsockopt の SO_REUSEADDR は、サーバを再起動したときに「アドレス使用中」エラーになりにくくするためのおまじないです。accept() は接続が来るまでその場で待ち続け（ブロッキング）、接続されると通信専用のソケットと相手のアドレスを返します。</p>
+<h4 class="explain-title">コードの解説</h4>
+<ul class="explain">
+<li><strong>ソケットを作る（socket）</strong>：通信の出入り口を作る処理です。AF_INET（IPv4）と SOCK_STREAM（TCP）の組み合わせが、TCP通信の基本形になります</li>
+<li><strong>bind</strong>：IPアドレスとポート番号をソケットに割り当てます。「どの住所の、どの窓口で待つか」の登録です</li>
+<li><strong>listen</strong>：接続要求を受け付ける状態にします。引数は、受け付けを待てる接続要求の行列の長さです</li>
+<li><strong>accept</strong>：接続が来るまでその場で処理が止まります（ブロッキング）。接続されると、通信専用の新しいソケット conn と相手のアドレス addr が返ります。待ち受け用の ss と通信用の conn という役割分担がポイントです</li>
+<li><strong>with文</strong>：ブロックを抜けると自動で close() されます。閉じ忘れてポートが開きっぱなしになる事故を防げます</li>
+<li><strong>recv / sendall</strong>：流れるデータはバイト列です。recv は「最大で何バイトまで受け取るか」を指定し、空のバイト列が返ったら切断の合図です。sendall は指定したデータを全部送り切るまで送ってくれるので、送信漏れがありません</li>
+</ul></div></details>
     <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">echo_client.py（模範解答）</div><pre class="code"><code>import socket
 
-HOST = &quot;127.0.0.1&quot;
-PORT = 9000
+HOST = &quot;127.0.0.1&quot;  # 接続先サーバのアドレス（自分のPC）
+PORT = 9000          # サーバ側と揃える
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-    s.connect((HOST, PORT))
+    s.connect((HOST, PORT))  # サーバへ接続しにいく
     while True:
         msg = input(&quot;送信する文字列（終了は quit）: &quot;)
-        if msg == &quot;quit&quot;:
+        if msg == &quot;quit&quot;:  # quit は送らずに終了する（送信前に判定するのがポイント）
             break
-        s.sendall(msg.encode())
-        data = s.recv(1024)
-        print(f&quot;サーバからの返信: {data.decode()}&quot;)
-print(&quot;終了します&quot;)</code></pre></div><p>クライアント側は bind も listen も不要で、connect() でサーバに接続しにいく点がサーバと対照的です。</p></div></details>
+        s.sendall(msg.encode())  # 文字列のままでは送れないのでバイト列に変換して送信
+        data = s.recv(1024)      # サーバからの返信（バイト列）を受信
+        print(f&quot;サーバからの返信: {data.decode()}&quot;)  # 文字列に戻して表示
+print(&quot;終了します&quot;)</code></pre></div><p>クライアント側は bind も listen も不要で、connect() でサーバに接続しにいく点がサーバと対照的です。</p>
+<h4 class="explain-title">コードの解説</h4>
+<ul class="explain">
+<li><strong>connect</strong>：クライアントは「待ち受ける」のではなく「接続しにいく」側です。bind も listen も不要なのが、サーバ側との大きな違いです</li>
+<li><strong>encode / decode</strong>：ソケットに流せるのはバイト列だけなので、送信前に encode() で文字列→バイト列、受信後に decode() でバイト列→文字列に変換します。この変換が通信プログラムの至るところに出てくる基本作法です</li>
+<li><strong>quit の判定を送信前に置く</strong>：先に判定することで、quit という文字列自体はサーバに送られません。クライアントが終了して接続が切れると、サーバ側は recv で空のバイト列を受け取り、自分の終了処理に入ります</li>
+<li><strong>送受信をループにする</strong>：1回送って終わりではなく、入力→送信→受信→表示を繰り返すことで、対話形式の通信になります</li>
+</ul></div></details>
     <div class="note-box">
       <h3>発展課題</h3>
       <p>サーバを「受け取った文字列を大文字に変換して返す」ように改造してみましょう。さらに余裕があれば、1人のクライアントが終わっても次の接続を受け付け続けられるよう、accept をループで囲んでみましょう（講義第7回では複数クライアント対応も扱われています）。</p>
@@ -201,10 +226,12 @@ s.connect((HOST, PORT))
 <span class="todo"># TODO1: HTTPリクエストの文字列を組み立てる</span>
 #        1行目がリクエストライン「メソッド パス HTTPのバージョン」、
 #        最後は空行（\r\n が2つ続く）で終わる
+<span class="hint"># ヒント：メソッドは「取得する」という意味の3文字の英単語。リクエストの形は基礎編「1.7 WebとHTTP」で確認できる</span>
 request = &quot;_____ / HTTP/1.0\r\nHost: localhost\r\n\r\n&quot;
 s.sendall(request.encode())
 
 <span class="todo"># TODO2: レスポンスを、相手が切断するまで繰り返し受信して連結する</span>
+<span class="hint"># ヒント：受信メソッドの名前は演習1と同じ。受け取った data は response の末尾に += で連結していく</span>
 response = b&quot;&quot;
 while True:
     data = s._____(4096)
@@ -233,18 +260,26 @@ HOST = &quot;127.0.0.1&quot;
 PORT = 9001  # 接続先サーバのポート（python3 -m http.server 9001 など）
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-    s.connect((HOST, PORT))
+    s.connect((HOST, PORT))  # サーバへ接続しにいく
+    # HTTPリクエストはただの文字列。1行目がリクエストライン、最後は空行で終える
     request = &quot;GET / HTTP/1.0\r\nHost: localhost\r\n\r\n&quot;
-    s.sendall(request.encode())
+    s.sendall(request.encode())  # 文字列のままでは送れないのでバイト列に変換
     chunks = []
     while True:
-        data = s.recv(4096)
-        if not data:
+        data = s.recv(4096)  # 4096バイトずつ受け取る
+        if not data:         # 空＝サーバが接続を閉じた＝受信完了の合図
             break
-        chunks.append(data)
+        chunks.append(data)  # 受け取った断片をリストに貯めていく
 
-response = b&quot;&quot;.join(chunks).decode(errors=&quot;replace&quot;)
-print(response)</code></pre></div><p>recv() は1回でレスポンス全体を受け取れるとは限りません。相手が接続を閉じる（空のバイト列が返る）まで繰り返し受信して連結するのが、ストリーム型通信の基本パターンです。</p></div></details>
+response = b&quot;&quot;.join(chunks).decode(errors=&quot;replace&quot;)  # 断片を連結して文字列に戻す
+print(response)</code></pre></div><p>recv() は1回でレスポンス全体を受け取れるとは限りません。相手が接続を閉じる（空のバイト列が返る）まで繰り返し受信して連結するのが、ストリーム型通信の基本パターンです。</p>
+<h4 class="explain-title">コードの解説</h4>
+<ul class="explain">
+<li><strong>リクエストはただの文字列</strong>：1行目のリクエストライン（メソッド・パス・バージョン）、続くヘッダ、最後の空行、という決まった形を文字列として組み立てているだけです。行の区切りは通常の改行（\n）ではなく \r\n を使うのがHTTPの約束です</li>
+<li><strong>encode して送る</strong>：ソケットに流せるのはバイト列だけ、という原則は演習1と同じです</li>
+<li><strong>受信ループと chunks</strong>：レスポンスが何回に分かれて届くかは分からないので、空のバイト列が返る（＝相手が閉じた）まで recv を繰り返します。断片をリストに貯めて最後に b&quot;&quot;.join() で連結するのは、文字列の += を繰り返すより効率がよいためです</li>
+<li><strong>errors=&quot;replace&quot;</strong>：本文に画像のような文字列でないデータが混ざっていても、変換できない部分を置き換え文字にして、エラーで止まらないようにする指定です</li>
+</ul></div></details>
     <div class="note-box">
       <h3>発展課題</h3>
       <p>リクエストのパスを <code class="inline">/sonzai-shinai.html</code> のような存在しないものに変えて実行し、ステータスラインがどう変わるか（404 Not Found）を確認してみましょう。</p>
@@ -283,6 +318,7 @@ while True:
             continue
         print(request.decode(errors=&quot;replace&quot;))
 <span class="todo">        # TODO: ステータスライン・ヘッダ・本文を組み立てて送り返す</span>
+<span class="hint">        # ヒント：ステータスラインは「HTTP/1.0 200 OK」の形。Content-Length には文字数ではなく encode() したあとのバイト数を入れ、最後の送信でも encode() が必要になる</span>
         status_line = &quot;_____&quot;  # 例: プロトコル/バージョン ステータスコード
         headers = &quot;Content-Type: text/html; charset=utf-8\r\n&quot; \
                   f&quot;Content-Length: {_____}\r\n&quot;  # 本文のバイト数
@@ -302,32 +338,41 @@ Content-Length: 47
 
 HOST = &quot;127.0.0.1&quot;
 PORT = 9001
-BODY = &quot;&lt;html&gt;&lt;body&gt;&lt;h1&gt;Hello, HTTP!&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;&quot;
+BODY = &quot;&lt;html&gt;&lt;body&gt;&lt;h1&gt;Hello, HTTP!&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;&quot;  # 返すページの本文（今回は固定）
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as ss:
-    ss.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    ss.bind((HOST, PORT))
-    ss.listen(5)
+    ss.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)  # 再起動時の「アドレス使用中」を防ぐ
+    ss.bind((HOST, PORT))  # 窓口を登録する
+    ss.listen(5)           # 待ち受けを開始する
     print(f&quot;HTTPサーバを http://{HOST}:{PORT}/ で起動しました（Ctrl+Cで終了）&quot;)
     try:
-        while True:
+        while True:  # 1件処理したら次の接続を待つ、を繰り返す
             conn, addr = ss.accept()
             with conn:
-                request = conn.recv(4096)
-                if not request:
+                request = conn.recv(4096)  # リクエストを受け取る
+                if not request:            # 空のリクエストなら何もせず次の接続へ
                     continue
                 print(&quot;受信したリクエスト:&quot;)
                 print(request.decode(errors=&quot;replace&quot;))
+                # レスポンス＝ステータスライン＋ヘッダ＋空行＋本文。行の区切りは \r\n
                 response = (
                     &quot;HTTP/1.0 200 OK\r\n&quot;
                     &quot;Content-Type: text/html; charset=utf-8\r\n&quot;
-                    f&quot;Content-Length: {len(BODY.encode())}\r\n&quot;
+                    f&quot;Content-Length: {len(BODY.encode())}\r\n&quot;  # 本文の「バイト数」を入れる
                     &quot;\r\n&quot;
                     + BODY
                 )
-                conn.sendall(response.encode())
-    except KeyboardInterrupt:
-        print(&quot;\n終了します&quot;)</code></pre></div><p>Content-Length は文字数ではなくバイト数です。本文に日本語を含めるときは encode() したあとの長さを使う点に注意してください（len(BODY.encode())）。また HTTP/1.0 では、レスポンスを送り終えて接続を閉じるのが基本動作になります。</p></div></details>
+                conn.sendall(response.encode())  # バイト列に変換して送信する
+    except KeyboardInterrupt:  # Ctrl+C が押されたら綺麗に終わる
+        print(&quot;\n終了します&quot;)</code></pre></div><p>Content-Length は文字数ではなくバイト数です。本文に日本語を含めるときは encode() したあとの長さを使う点に注意してください（len(BODY.encode())）。また HTTP/1.0 では、レスポンスを送り終えて接続を閉じるのが基本動作になります。</p>
+<h4 class="explain-title">コードの解説</h4>
+<ul class="explain">
+<li><strong>待ち受けの流れは演習1と同じ</strong>：bind → listen → accept という手順は共通です。違うのは、accept を while True で囲んで、1件処理し終わっても次の接続を受け付け続ける点です。これで初めて「サーバらしい」動きになります</li>
+<li><strong>リクエストは今回は表示するだけ</strong>：パスを見ずに固定のページを返す、割り切った作りです。そのぶん、サーバの最小構成がよく分かります</li>
+<li><strong>レスポンスの組み立て</strong>：ステータスライン（結果の宣言）→ ヘッダ（本文の説明）→ 空行 → 本文、の順に文字列を連結しています。ヘッダと本文の境目は空行（\r\n が2つ続く部分）です</li>
+<li><strong>Content-Length はバイト数</strong>：len(BODY) の文字数ではなく len(BODY.encode()) を使うのが最大の注意点です。日本語は1文字が複数バイトになるため、文字数を書いてしまうとブラウザが本文を正しく受け取れません。受け取る側はこの数字を頼りに「どこまでが本文か」を判断します</li>
+<li><strong>except KeyboardInterrupt</strong>：Ctrl+C は Python では例外として発生します。それを捕まえることで、「エラーで落ちた」ではなくメッセージを出して終了する形にしています</li>
+</ul></div></details>
     <div class="note-box">
       <h3>発展課題</h3>
       <p>リクエストラインを解析してパスを取り出し、存在しないパスには <code class="inline">404 Not Found</code> を返すように改造してみましょう。さらに進めば、パスに対応するファイルを返す本格的なサーバになります（講義第10回の内容です）。</p>
@@ -351,6 +396,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as ss:
     for ch in text:
         if &quot;a&quot; &lt;= ch &lt;= &quot;z&quot;:
 <span class="todo">            # TODO: アルファベットを shift 分ずらす（z の次は a に戻るよう剰余を使う）</span>
+<span class="hint">            # ヒント：足す量は引数で受け取っている「ずらす数」、割る数はアルファベットの総数。下の大文字側の完成している行が、ほぼそのまま手本になる</span>
             result += chr((ord(ch) - ord(&quot;a&quot;) + _____) % _____ + ord(&quot;a&quot;))
         elif &quot;A&quot; &lt;= ch &lt;= &quot;Z&quot;:
             result += chr((ord(ch) - ord(&quot;A&quot;) + shift) % 26 + ord(&quot;A&quot;))
@@ -363,6 +409,7 @@ print(cipher)              # dwwdfn dw gdzq になるはず
 print(caesar(cipher, -3))  # 元の文に戻るはず
 
 # 総当たり解読：鍵を 0〜25 すべて試す
+<span class="hint"># ヒント：試す鍵の数は、アルファベットの総数と同じだけある</span>
 for shift in range(_____):
     print(shift, caesar(cipher, -shift))</code></pre></div>
     <h3>実行方法</h3>
@@ -380,24 +427,34 @@ for shift in range(_____):
 ...（以下略。人間が読んで意味の通るものが正解の鍵です）</pre>
     <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">caesar.py（模範解答）</div><pre class="code"><code>def caesar(text, shift):
     result = &quot;&quot;
-    for ch in text:
-        if &quot;a&quot; &lt;= ch &lt;= &quot;z&quot;:
+    for ch in text:  # 文字列を1文字ずつ処理する
+        if &quot;a&quot; &lt;= ch &lt;= &quot;z&quot;:  # 小文字なら
+            # a を 0 として数え直し、shift を足して 26 で割った余りで巻き戻す
             result += chr((ord(ch) - ord(&quot;a&quot;) + shift) % 26 + ord(&quot;a&quot;))
-        elif &quot;A&quot; &lt;= ch &lt;= &quot;Z&quot;:
+        elif &quot;A&quot; &lt;= ch &lt;= &quot;Z&quot;:  # 大文字も、基準が A なだけで同じ構造
             result += chr((ord(ch) - ord(&quot;A&quot;) + shift) % 26 + ord(&quot;A&quot;))
-        else:
+        else:  # 空白や記号は暗号化せずそのまま通す
             result += ch
     return result
 
 plain = &quot;attack at dawn&quot;
-cipher = caesar(plain, 3)
+cipher = caesar(plain, 3)  # 鍵3で暗号化する
 print(&quot;平文　:&quot;, plain)
 print(&quot;暗号文:&quot;, cipher)
-print(&quot;復号　:&quot;, caesar(cipher, -3))
+print(&quot;復号　:&quot;, caesar(cipher, -3))  # 復号は shift を負の数にするだけ
 
 print(&quot;\n--- 総当たり解読（鍵を0〜25すべて試す） ---&quot;)
-for shift in range(26):
-    print(f&quot;鍵 {shift:2d} で復号: {caesar(cipher, -shift)}&quot;)</code></pre></div><p>ずらす処理は「a を 0 として数え、shift を足して 26 で割った余りを取る」のが定石です。復号は shift を負の数にするだけ。総当たりが効くのは、鍵が 26 通りしかないからです。現代の暗号は鍵の候補が天文学的な数になるよう設計されています。</p></div></details>
+for shift in range(26):  # 鍵の候補は26通りしかない
+    print(f&quot;鍵 {shift:2d} で復号: {caesar(cipher, -shift)}&quot;)</code></pre></div><p>ずらす処理は「a を 0 として数え、shift を足して 26 で割った余りを取る」のが定石です。復号は shift を負の数にするだけ。総当たりが効くのは、鍵が 26 通りしかないからです。現代の暗号は鍵の候補が天文学的な数になるよう設計されています。</p>
+<h4 class="explain-title">コードの解説</h4>
+<ul class="explain">
+<li><strong>ord / chr</strong>：ord は文字を文字コード（番号）に、chr は番号を文字に戻す関数です。「文字をずらす」という処理は、番号の世界に変換してから計算します</li>
+<li><strong>(ord(ch) - ord(&quot;a&quot;))</strong>：a を 0 とする相対位置に直す部分がコツです。ここに shift を足し、% 26（26で割った余り）で「z の次は a に戻る」巻き戻しを実現し、最後に ord(&quot;a&quot;) を足して文字コードに戻します</li>
+<li><strong>大文字の分岐</strong>：基準にする文字が &quot;A&quot; なだけで、小文字とまったく同じ構造です。2つの分岐を並べると、処理の型が1つだと分かります</li>
+<li><strong>else で素通し</strong>：空白や記号までずらしてしまうと文の形が崩れるので、変換の対象はアルファベットだけに絞っています</li>
+<li><strong>復号は負の shift</strong>：暗号化が「足す」なら復号は「引く」。対になっているので、1つの関数で両方をまかなえます</li>
+<li><strong>range(26) の総当たり</strong>：鍵の候補の総数（鍵空間）が26しかないこと自体が、この暗号の弱点です。暗号の強さは「候補の数」で測れる、という考え方の出発点になります</li>
+</ul></div></details>
     <div class="note-box">
       <h3>発展課題</h3>
       <p>総当たりではなく「頻度分析」で解読してみましょう。英文で最もよく現れる文字は e です。暗号文の中で最も多く現れる文字を数え、それが e だと仮定すると鍵が推定できます。<code class="inline">collections.Counter</code> を使うと簡単です。</p>
@@ -420,6 +477,7 @@ for shift in range(26):
 
 def sha256(text):
 <span class="todo">    # TODO: text をバイト列に変換し、SHA-256 のハッシュ値を16進数文字列で返す</span>
+<span class="hint">    # ヒント：文字列をバイト列に変えるメソッドは演習1で使ったもの。text に対して呼び出す</span>
     return hashlib.sha256(_____).hexdigest()
 
 h1 = sha256(&quot;password&quot;)
@@ -428,6 +486,7 @@ print(h1)
 print(h2)
 
 <span class="todo"># TODO: 2つのハッシュ値が何文字異なるか数える</span>
+<span class="hint"># ヒント：数える条件は「ペアになった2文字が等しくないこと」。等しくないことを表す演算子を使う</span>
 diff = sum(1 for a, b in zip(h1, h2) if _____)
 print(f&quot;64文字中 {diff} 文字が異なります&quot;)</code></pre></div>
     <h3>実行方法</h3>
@@ -442,6 +501,7 @@ passwore のハッシュ: 983d1e2e97e2a7df780e6db431fb6c623663cd5e44ccae4dd68621
     <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">hash_demo.py（模範解答）</div><pre class="code"><code>import hashlib
 
 def sha256(text):
+    # hashlib はバイト列を受け取るので encode() し、結果は hexdigest() で16進数の文字列にする
     return hashlib.sha256(text.encode()).hexdigest()
 
 h1 = sha256(&quot;password&quot;)
@@ -450,9 +510,17 @@ h2 = sha256(&quot;passwore&quot;)  # 最後の1文字だけ変えたもの
 print(&quot;password のハッシュ:&quot;, h1)
 print(&quot;passwore のハッシュ:&quot;, h2)
 
+# zip で2つの文字列を1文字ずつペアにし、異なる文字の個数を数える
 diff = sum(1 for a, b in zip(h1, h2) if a != b)
 print(f&quot;\n64文字のうち {diff} 文字が異なります&quot;)
-print(&quot;入力が少しでも変わると、ハッシュ値は大きく変わります（雪崩効果）&quot;)</code></pre></div><p>hashlib の関数はバイト列を受け取るので、文字列は encode() が必要です。hexdigest() は結果を16進数64文字（=256ビット）の文字列にします。異なる文字数を数える処理は zip で並べて比べるのが簡潔です。</p></div></details>
+print(&quot;入力が少しでも変わると、ハッシュ値は大きく変わります（雪崩効果）&quot;)</code></pre></div><p>hashlib の関数はバイト列を受け取るので、文字列は encode() が必要です。hexdigest() は結果を16進数64文字（=256ビット）の文字列にします。異なる文字数を数える処理は zip で並べて比べるのが簡潔です。</p>
+<h4 class="explain-title">コードの解説</h4>
+<ul class="explain">
+<li><strong>encode() が必要な理由</strong>：hashlib の関数は、文字列ではなくバイト列を入力にする設計だからです。演習1・2で見た「データはバイト列で扱う」という原則が、暗号ライブラリでも同じように効いています</li>
+<li><strong>hexdigest()</strong>：256ビットの計算結果を、16進数64文字の文字列として取り出すメソッドです。16進数1文字が4ビットを表すので、64文字×4ビット＝256ビットになります</li>
+<li><strong>zip と内包表記</strong>：zip(h1, h2) で対応する位置の文字同士をペアにし、「a != b のときに 1」を合計すると、異なる文字の数が数えられます。ループを何行も書かずに集計できる書き方です</li>
+<li><strong>決定的という性質</strong>：同じ入力からは必ず同じハッシュ値が出ます。だからこそ「保存しておいたハッシュ値と、入力から計算したハッシュ値を比べる」という使い方ができます。この性質と雪崩効果の組み合わせが、ハッシュの実用性を支えています</li>
+</ul></div></details>
     <div class="note-box">
       <h3>発展課題</h3>
       <p>パスワードをそのまま SHA-256 で保存する方式には、同じパスワードが同じハッシュになるため「レインボーテーブル」で逆引きされる弱点があります。それを防ぐ「ソルト」とは何か、基礎編「2. 暗号と認証」2.7 とあわせて調べてみましょう。</p>
@@ -477,6 +545,7 @@ def charset_size(pw):
     size = 0
 <span class="todo">    # TODO: pw に含まれる文字種を判定し、そのサイズを加える</span>
     #        英小文字 26 / 英大文字 26 / 数字 10 / 記号 32
+<span class="hint">    # ヒント：足す数は上のコメントにある各文字種のサイズ。大文字・数字の判定メソッドは、小文字の islower() と同じ命名パターンで「is〜」の形をしている</span>
     if any(c.islower() for c in pw):
         size += _____
     if any(_____ for c in pw):  # 英大文字の判定
@@ -507,6 +576,7 @@ print(f&quot;組み合わせ総数: {combos:,}&quot;)</code></pre></div>
 def charset_size(pw):
     &quot;&quot;&quot;パスワードに含まれる文字種の合計サイズを返す&quot;&quot;&quot;
     size = 0
+    # any(...) は「条件を満たす文字が1つでもあるか」を True/False で返す
     if any(c.islower() for c in pw):
         size += 26  # 英小文字
     if any(c.isupper() for c in pw):
@@ -514,10 +584,11 @@ def charset_size(pw):
     if any(c.isdigit() for c in pw):
         size += 10  # 数字
     if any(c in string.punctuation for c in pw):
-        size += 32  # 記号
+        size += 32  # 記号（string.punctuation は記号を集めた文字列）
     return size
 
 def human_time(seconds):
+    # 秒のままでは桁が大きすぎて読めないので、大きさに応じて単位を切り替える
     if seconds &lt; 60:
         return f&quot;約 {seconds:,.1f} 秒&quot;
     if seconds &lt; 3600:
@@ -530,11 +601,11 @@ def human_time(seconds):
 
 def evaluate(pw):
     size = charset_size(pw)
-    combos = size ** len(pw)      # 組み合わせの総数
-    seconds = combos / 1e10       # 1秒に100億回試せると仮定
-    if seconds &lt; 86400:
+    combos = size ** len(pw)      # 組み合わせの総数＝文字種サイズの「長さ」乗
+    seconds = combos / 1e10       # 1秒に100億回試せると仮定して時間に換算
+    if seconds &lt; 86400:           # 1日未満なら「弱い」
         level = &quot;弱い&quot;
-    elif seconds &lt; 31557600 * 10000:
+    elif seconds &lt; 31557600 * 10000:  # 1万年未満なら「普通」
         level = &quot;普通&quot;
     else:
         level = &quot;強い&quot;
@@ -545,7 +616,16 @@ size, combos, seconds, level = evaluate(pw)
 print(f&quot;文字種のサイズ: {size}、長さ: {len(pw)} 文字&quot;)
 print(f&quot;組み合わせ総数: {combos:,}&quot;)
 print(f&quot;総当たりで破るまでの時間の目安: 最大 {human_time(seconds)}&quot;)
-print(f&quot;評価: {level}&quot;)</code></pre></div><p>評価は「解読時間の目安」で段階分けしています。実際の攻撃速度は環境やハッシュ方式で大きく変わるため、あくまで桁感をつかむための目安です。また、この計算はランダムなパスワードを前提にしています。人間が考えた単語ベースのパスワードは、辞書攻撃でずっと早く破られる点にも注意してください。</p></div></details>
+print(f&quot;評価: {level}&quot;)</code></pre></div><p>評価は「解読時間の目安」で段階分けしています。実際の攻撃速度は環境やハッシュ方式で大きく変わるため、あくまで桁感をつかむための目安です。また、この計算はランダムなパスワードを前提にしています。人間が考えた単語ベースのパスワードは、辞書攻撃でずっと早く破られる点にも注意してください。</p>
+<h4 class="explain-title">コードの解説</h4>
+<ul class="explain">
+<li><strong>any ＋ 生成器内包表記</strong>：any(c.islower() for c in pw) は「小文字が1つでも含まれているか」を判定します。charset_size は、文字種ごとに「含まれているか」を調べ、含まれている文字種のサイズだけを足し合わせる関数です</li>
+<li><strong>記号の判定</strong>：string.punctuation は記号を集めた文字列なので、c in string.punctuation で「その文字が記号のどれかか」を判定できます</li>
+<li><strong>combos = size ** len(pw)</strong>：この演習の核心です。長さが1増えるごとに組み合わせは size 倍に増えます（指数関数）。文字種を少し増やすより、長くするほうが効く理由が、この1行に表れています</li>
+<li><strong>seconds への換算</strong>：組み合わせ総数を「1秒あたりの試行回数」で割ると、破るまでの時間になります。1e10（100億回）は仮定した攻撃速度なので、結果はあくまで桁感をつかむための目安です</li>
+<li><strong>human_time</strong>：秒→分→時間→日→年と単位を上げて表示する、整形専用の関数です。計算する処理と表示する処理を分けておくと、それぞれを直す場所がはっきりします</li>
+<li><strong>evaluate に計算をまとめる</strong>：判定のしきい値（1日未満は「弱い」など）も含めて計算を1つの関数に寄せ、最後の4行は「入力→評価→表示」だけにしています。発展課題で機能を足すときも、この形だと書き換える場所が少なくて済みます</li>
+</ul></div></details>
     <div class="note-box">
       <h3>発展課題</h3>
       <p>よく使われるパスワードのリスト（例：<code class="inline">password</code>, <code class="inline">123456</code>, <code class="inline">qwerty</code> など）を用意し、入力がリストに含まれていたら「辞書攻撃ですぐ破られます」と警告する機能を追加してみましょう。強度計算だけでは捉えられない弱さを検出できます。</p>
@@ -606,9 +686,11 @@ for line in LOG.strip().splitlines():
     parts = line.split()
     ip = parts[0]
 <span class="todo">    # TODO: パスとステータスコードは、それぞれ何番目の要素か</span>
+<span class="hint">    # ヒント：要素の位置は、実際に parts を print して数えるのが確実。パスはリクエストの &quot;GET の直後、ステータスは HTTP/1.1&quot; の直後にある</span>
     path = parts[_____]
     status = parts[_____]
     status_count[status] += 1
+<span class="hint">    # ヒント（ステータスの空欄）：「ページが見つからない」を表す3桁のコードは、「期待される出力」の集計結果にも登場している</span>
     if status == &quot;_____&quot;:  # 「ページが見つからない」を表すコード
         ip_404[ip] += 1
     if path.startswith((&quot;/admin&quot;, &quot;/wp-&quot;, &quot;/.env&quot;)):
@@ -635,7 +717,7 @@ for line in LOG.strip().splitlines():
 203.0.113.99 -&gt; /wp-admin/ (404)
 203.0.113.99 -&gt; /.env.bak (404)</pre>
     <p><code class="inline">203.0.113.99</code> は1秒間隔で管理系のパスを次々に試しており、典型的なスキャンの痕跡です。すべて404（存在しない）で終わっているため、この試行自体は成功していません。一方 <code class="inline">192.168.1.11</code> の404は1件だけで、古いリンクを踏んだ通常の利用と考えるのが自然です。<strong>件数と間隔と対象パスをあわせて見る</strong>のがログ分析のコツです。</p>
-    <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">log_analyze.py（模範解答）</div><pre class="code"><code>from collections import Counter
+    <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">log_analyze.py（模範解答）</div><pre class="code"><code>from collections import Counter  # 「数えること」に特化した辞書
 
 # ダミーのアクセスログ（Apache形式）
 LOG = &quot;&quot;&quot;192.168.1.10 - - [08/Dec/2026:10:00:01 +0900] &quot;GET /index.html HTTP/1.1&quot; 200 1024
@@ -653,32 +735,40 @@ LOG = &quot;&quot;&quot;192.168.1.10 - - [08/Dec/2026:10:00:01 +0900] &quot;GET 
 192.168.1.10 - - [08/Dec/2026:10:06:27 +0900] &quot;POST /login HTTP/1.1&quot; 302 0
 198.51.100.23 - - [08/Dec/2026:10:07:03 +0900] &quot;GET /news.html HTTP/1.1&quot; 200 2210&quot;&quot;&quot;
 
-status_count = Counter()
-ip_404 = Counter()
-suspicious = []
+status_count = Counter()  # ステータスコード別の件数
+ip_404 = Counter()        # 404を返したIP別の件数
+suspicious = []           # 不審なパスへのアクセスの一覧
 
-for line in LOG.strip().splitlines():
-    parts = line.split()
-    ip = parts[0]
-    path = parts[6]
-    status = parts[8]
+for line in LOG.strip().splitlines():  # ログ全体を1行ずつに分解する
+    parts = line.split()               # 空白で分割して要素のリストにする
+    ip = parts[0]                      # 先頭の要素がIPアドレス
+    path = parts[6]                    # パスは7番目（インデックス6）
+    status = parts[8]                  # ステータスコードは9番目（インデックス8）
     status_count[status] += 1
-    if status == &quot;404&quot;:
+    if status == &quot;404&quot;:  # 「存在しないページ」へのアクセスだけを数える
         ip_404[ip] += 1
-    if path.startswith((&quot;/admin&quot;, &quot;/wp-&quot;, &quot;/.env&quot;)):
+    if path.startswith((&quot;/admin&quot;, &quot;/wp-&quot;, &quot;/.env&quot;)):  # タプルで「どれかで始まるか」を一括判定
         suspicious.append((ip, path, status))
 
 print(&quot;=== ステータスコード別の件数 ===&quot;)
-for status, count in sorted(status_count.items()):
+for status, count in sorted(status_count.items()):  # コード順に並べて表示する
     print(f&quot;{status}: {count} 件&quot;)
 
 print(&quot;\n=== 404 を返した IP（多い順） ===&quot;)
-for ip, count in ip_404.most_common():
+for ip, count in ip_404.most_common():  # 件数の多い順に取り出す
     print(f&quot;{ip}: {count} 件&quot;)
 
 print(&quot;\n=== 不審なパスへのアクセス ===&quot;)
 for ip, path, status in suspicious:
-    print(f&quot;{ip} -&gt; {path} ({status})&quot;)</code></pre></div><p>空白で分割すると、パスは7番目（インデックス6）、ステータスコードは9番目（インデックス8）にあります。集計には collections.Counter が便利です。実務では fail2ban のようなツールが、この検出と遮断を自動化しています。</p></div></details>
+    print(f&quot;{ip} -&gt; {path} ({status})&quot;)</code></pre></div><p>空白で分割すると、パスは7番目（インデックス6）、ステータスコードは9番目（インデックス8）にあります。集計には collections.Counter が便利です。実務では fail2ban のようなツールが、この検出と遮断を自動化しています。</p>
+<h4 class="explain-title">コードの解説</h4>
+<ul class="explain">
+<li><strong>split() とインデックス</strong>：Apache形式のログは項目の並びが固定されているので、空白で割って位置で取り出すのが一番単純な方法です。パスが7番目・ステータスが9番目になるのは、日時部分（[08/Dec/2026:10:00:01 と +0900]）が2つの要素を占めるためです。「なぜその位置なのか」まで分かると、別の形式のログにも応用できます</li>
+<li><strong>Counter</strong>：数えるための辞書です。キーがまだ無ければ自動で0から始まるので、「あれば+1、無ければ1で登録」という定番の処理を書かずに済みます</li>
+<li><strong>startswith にタプルを渡す</strong>：(&quot;/admin&quot;, &quot;/wp-&quot;, &quot;/.env&quot;) のどれかで始まれば True になります。条件をずらずら並べる代わりに、「狙われやすいパスのリスト」で判定しているのが、実務の検出ルールと同じ発想です</li>
+<li><strong>most_common()</strong>：件数の多い順に取り出すメソッドです。「まず多いものから見る」は、大量のログを前にしたときの基本動作になります</li>
+<li><strong>2つの集計を分けた理由</strong>：404が多いだけでは、古いリンクを踏んだ通常利用と区別できません。「404の件数」と「不審なパスへのアクセス」を組み合わせて初めて、スキャンらしいかどうかを判断できます</li>
+</ul></div></details>
     <div class="note-box">
       <h3>発展課題</h3>
       <p><code class="inline">POST /login</code> へのアクセスだけを抽出して数えてみましょう。短時間に大量のログイン試行があれば、パスワードへの総当たりやリスト攻撃の兆候かもしれません。時刻の情報も使って「1分あたりの件数」を集計できると、より実務的になります。</p>

@@ -1328,6 +1328,37 @@ pre.code .todo {
   font-weight: 700;
 }
 
+pre.code .hint {
+  color: #a9c6ee;
+}
+
+/* コードの解説（演習ページの模範解答内） */
+details.answer h4.explain-title {
+  font-size: 0.95rem;
+  margin: 16px 0 6px;
+  color: var(--accent);
+}
+
+details.answer ul.explain {
+  display: block;
+  margin: 6px 0 4px 1.3em;
+  padding: 0;
+  font-size: 0.93rem;
+}
+
+details.answer ul.explain li {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 5px 0;
+  list-style: disc;
+}
+
+details.answer ul.explain li::before { content: none; }
+details.answer ul.explain li:hover { transform: none; box-shadow: none; }
+
 pre.out {
   margin: 0 0 20px;
   background: var(--surface-2);
