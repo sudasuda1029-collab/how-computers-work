@@ -38,6 +38,7 @@
         <li><a href="#s2">1.2 階層モデルとデータの流れ</a></li>
         <li><a href="#s3">1.3 物理層・データリンク層</a></li>
         <li><a href="#s4">1.4 IPアドレスとポート番号</a></li>
+        <li><a href="#demo-hs">体験：ハンドシェイク再生デモ</a></li>
         <li><a href="#s5">1.5 名前解決（DNS）とアドレス配布（DHCP）</a></li>
         <li><a href="#s6">1.6 電子メールの仕組み</a></li>
         <li><a href="#s7">1.7 WebとHTTP</a></li>
@@ -147,6 +148,75 @@
     </svg>
     <figcaption>図：TCPの3ウェイハンドシェイク。3回のやり取りで双方向の到達を確認してから通信を始めるのが、TCPが「信頼性のある」プロトコルと呼ばれる理由のひとつ。</figcaption>
   </figure>
+
+  <div class="demo" id="demo-hs">
+    <div class="demo-head"><span class="demo-badge">体験デモ</span><h3>3ウェイハンドシェイクを再生してみよう</h3></div>
+    <p class="demo-desc">「次へ」ボタンを押すたびに、パケットのやり取りが1ステップずつ進みます。上の図を眺めるだけでなく、自分の手で流れを追ってみましょう。</p>
+    <svg class="hs-svg" viewBox="0 0 720 300" role="img" aria-label="TCP 3ウェイハンドシェイクのステップ再生デモ">
+      <defs>
+        <marker id="ah-hs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+      <rect x="70" y="8" width="170" height="36" rx="9" class="svg-layer-main"/>
+      <text x="155" y="31" text-anchor="middle" font-size="14.5" class="svg-title">クライアント</text>
+      <rect x="480" y="8" width="170" height="36" rx="9" class="svg-layer-main"/>
+      <text x="565" y="31" text-anchor="middle" font-size="14.5" class="svg-title">サーバ</text>
+      <line x1="155" y1="44" x2="155" y2="238" class="svg-arrow-muted svg-dash"/>
+      <line x1="565" y1="44" x2="565" y2="238" class="svg-arrow-muted svg-dash"/>
+      <g class="hs-arrow">
+        <line x1="155" y1="82" x2="565" y2="82" class="svg-arrow-line" marker-end="url(#ah-hs)"/>
+        <text x="360" y="72" text-anchor="middle" font-size="13.5">① SYN（接続したい）</text>
+        <circle class="hs-packet r svg-accent" cx="162" cy="82" r="7"/>
+      </g>
+      <g class="hs-arrow">
+        <line x1="565" y1="138" x2="155" y2="138" class="svg-arrow-line" marker-end="url(#ah-hs)"/>
+        <text x="360" y="128" text-anchor="middle" font-size="13.5">② SYN＋ACK（いいよ／届いたよ）</text>
+        <circle class="hs-packet l svg-accent" cx="558" cy="138" r="7"/>
+      </g>
+      <g class="hs-arrow">
+        <line x1="155" y1="194" x2="565" y2="194" class="svg-arrow-line" marker-end="url(#ah-hs)"/>
+        <text x="360" y="184" text-anchor="middle" font-size="13.5">③ ACK（そちらも届いたよ）</text>
+        <circle class="hs-packet r svg-accent" cx="162" cy="194" r="7"/>
+      </g>
+      <g class="hs-done" id="hs-done">
+        <rect x="245" y="248" width="230" height="36" rx="9" class="svg-accent"/>
+        <text x="360" y="271" text-anchor="middle" font-size="14" class="svg-on-accent svg-title">接続確立（通信開始）</text>
+      </g>
+    </svg>
+    <p class="demo-desc" id="hs-desc" aria-live="polite">まだ接続していません。「次へ」を押してハンドシェイクを始めましょう。</p>
+    <div class="demo-controls">
+      <button type="button" class="demo-btn" id="hs-next">次へ ▶</button>
+      <button type="button" class="demo-btn sub" id="hs-reset">最初から</button>
+      <span class="demo-step" id="hs-count">ステップ 0 / 3</span>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var texts = [
+      'まだ接続していません。「次へ」を押してハンドシェイクを始めましょう。',
+      'ステップ1：SYN ― クライアントがサーバへ「接続したい」と伝えるパケット（SYN）を送ります。',
+      'ステップ2：SYN＋ACK ― サーバが「接続してもいいよ（SYN）」と「SYNは届いたよ（ACK）」を1つのパケットにまとめて返します。',
+      'ステップ3：ACK ― クライアントが「そちらの返事も届いたよ（ACK）」と返すことで、双方向とも到達を確認できました。接続確立です。このあとデータの送受信が始まります。'
+    ];
+    var step = 0;
+    var next = document.getElementById('hs-next');
+    var reset = document.getElementById('hs-reset');
+    var desc = document.getElementById('hs-desc');
+    var count = document.getElementById('hs-count');
+    var done = document.getElementById('hs-done');
+    var arrows = document.querySelectorAll('#demo-hs .hs-arrow');
+    function render() {
+      arrows.forEach(function (g, i) { g.classList.toggle('on', i < step); });
+      done.classList.toggle('on', step >= 3);
+      desc.textContent = texts[step];
+      count.textContent = 'ステップ ' + step + ' / 3';
+      next.disabled = step >= 3;
+      next.textContent = step >= 3 ? '完了 ✓' : '次へ ▶';
+    }
+    next.addEventListener('click', function () { if (step < 3) { step++; render(); } });
+    reset.addEventListener('click', function () { step = 0; render(); });
+    render();
+  })();
+  </script>
 
   <h2 id="s5">1.5 名前解決（DNS）とアドレス配布（DHCP）</h2>
   <ul>

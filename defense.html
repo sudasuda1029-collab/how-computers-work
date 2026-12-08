@@ -39,6 +39,7 @@
         <li><a href="#s3">4.3 ネットワーク防御の技術</a></li>
         <li><a href="#s4">4.4 多層防御（入口・内部・出口）</a></li>
         <li><a href="#s5">4.5 ガバナンスという視点</a></li>
+        <li><a href="#s6">体験：シナリオ演習</a></li>
       </ol>
     </aside>
 
@@ -126,6 +127,57 @@
     <h3>補足：まず押さえる「三原則」</h3>
     <p>総務省は、利用者がまず意識すべき対策として「ソフトウェアを最新に保つ」「強固なパスワードの設定と多要素認証を活用する」「不用意に開かない・インストールしない」の三原則を示しています。組織の防御策も、突き詰めればこの3つの延長線上にあります。<span class="cite">〔出典：総務省「国民のためのサイバーセキュリティサイト」〕</span></p>
   </div>
+
+  <h2 id="s6">4.6 シナリオ演習：この状況ならどう守る？</h2>
+  <p class="lead">学んだ対策を「判断」に変えるミニ演習です。状況を読んで、最も適切だと思う対応を選んでください。クリックすると、その場で解説が出ます。</p>
+
+  <div class="scenario">
+    <span class="scn-label">シナリオ 1 ― ランサムウェアの初動</span>
+    <p class="scn-text">月曜の朝、出社した社員のPC画面に「データを暗号化した。元に戻したければ金銭を支払え」という表示が出ていました。今のところ他のPCに異常はありません。最初の一手として正しいのは？</p>
+    <div class="scn-choices">
+      <button type="button" class="scn-choice"><span class="scn-letter">A</span><span>業務を止めないため、画面の連絡先に連絡して支払いの手続きを進める</span></button>
+      <button type="button" class="scn-choice" data-correct="1"><span class="scn-letter">B</span><span>そのPCをネットワークから切り離し、情報システム部門へすぐ報告する</span></button>
+      <button type="button" class="scn-choice"><span class="scn-letter">C</span><span>とりあえず再起動して、表示が消えるか様子を見る</span></button>
+    </div>
+    <div class="scn-explain"><span class="scn-result"></span>正解はB。ランサムウェア対策の初動は「隔離・報告」です。身代金を払っても復旧できる保証はなく、講義でも「万が一被害にあったら」の手順（隔離・報告・身代金を払わない判断）を事前に決めておくことが基本とされます。再起動は調査に必要な痕跡を消してしまい、他のPCへの拡散も防げません。影響範囲の確認やバックアップからの復旧は、組織として決めた手順で進めます。<span class="cite">〔情報セキュリティI 第9回〕</span></div>
+  </div>
+
+  <div class="scenario">
+    <span class="scn-label">シナリオ 2 ― Webサイトへの攻撃の痕跡</span>
+    <p class="scn-text">自社の公開Webサイトのログに、SQLインジェクションを試みた形跡が見つかりました。アプリは利用者の入力をそのままSQL文に組み立てており、WAFは未導入です。優先すべき対応は？</p>
+    <div class="scn-choices">
+      <button type="button" class="scn-choice"><span class="scn-letter">A</span><span>WAFを導入すれば、アプリ側は直さなくてよい</span></button>
+      <button type="button" class="scn-choice" data-correct="1"><span class="scn-letter">B</span><span>アプリ側をプレースホルダ（バインド機構）で根本対策し、WAFは多層防御の一つとして併用する</span></button>
+      <button type="button" class="scn-choice"><span class="scn-letter">C</span><span>まだ実害は出ていないので、このまま様子を見る</span></button>
+    </div>
+    <div class="scn-explain"><span class="scn-result"></span>正解はB。SQLインジェクションの根本原因は「入力を命令（SQL）の一部として組み立ててしまう」ことです。WAFは攻撃パターンの検知・遮断に有効ですが、誤検知や運用負荷もあり「導入すれば終わり」ではありません。本丸はアプリ側で命令とデータを分離すること。そのうえでWAFを重ねるのが多層防御の考え方です。<span class="cite">〔情報倫理 第2回／情報セキュリティI 第4回・第7回・第8回〕</span></div>
+  </div>
+  <script>
+  (function () {
+    document.querySelectorAll('.scenario').forEach(function (sc) {
+      var choices = sc.querySelectorAll('.scn-choice');
+      var result = sc.querySelector('.scn-result');
+      choices.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (sc.classList.contains('answered')) return;
+          sc.classList.add('answered');
+          choices.forEach(function (b) {
+            b.disabled = true;
+            if (b.hasAttribute('data-correct')) b.classList.add('is-correct');
+          });
+          if (btn.hasAttribute('data-correct')) {
+            result.textContent = '◎ 正解！';
+            result.classList.add('ok');
+          } else {
+            btn.classList.add('is-wrong');
+            result.textContent = '× 残念…';
+            result.classList.add('ng');
+          }
+        });
+      });
+    });
+  })();
+  </script>
 
   <div class="sources">
     <h2>出典</h2>

@@ -41,6 +41,7 @@
         <li><a href="#s5">2.5 PKIと認証局</a></li>
         <li><a href="#s6">2.6 アクセス制御と認証の全体像</a></li>
         <li><a href="#s7">2.7 パスワードへの攻撃と保管</a></li>
+        <li><a href="#demo-pw">体験：パスワード強度チェッカー</a></li>
       </ol>
     </aside>
 
@@ -228,6 +229,111 @@
     <li>サーバ側でパスワードをそのまま保存してはいけない。ハッシュ化して保存し、漏洩しても元のパスワードが分からないようにする（さらにソルト等で強化するのが前提）。<span class="cite">〔情報セキュリティI 第5回〕</span></li>
     <li>「難しすぎるパスワード問題」への答えとして、パスワードマネージャやパスキーによるパスワードレス化が進んでいる。<span class="cite">〔情報倫理 第2回〕</span></li>
   </ul>
+
+  <div class="demo" id="demo-pw">
+    <div class="demo-head"><span class="demo-badge">体験デモ</span><h3>パスワード強度チェッカー</h3></div>
+    <p class="demo-desc">試しにパスワードを入力すると、文字種と長さから強さの目安を表示します。入力した文字はこのページの中だけで処理され、どこにも送信されません（普段使っている本物のパスワードは入力しないでください）。</p>
+    <input class="pw-input" id="pw-input" type="text" autocomplete="off" spellcheck="false" placeholder="例：password123">
+    <div class="pw-meter" aria-hidden="true"><div class="pw-meter-fill" id="pw-fill"></div></div>
+    <p class="pw-verdict" id="pw-verdict">まだ入力がありません</p>
+    <p class="demo-desc" id="pw-advice">文字を入力すると、ここに改善のヒントが出ます。</p>
+    <div class="pw-facts">
+      <div class="pw-fact"><span class="pw-fact-label">長さ</span><br><span class="pw-fact-value" id="pw-len">0 文字</span></div>
+      <div class="pw-fact"><span class="pw-fact-label">推定エントロピー</span><br><span class="pw-fact-value" id="pw-ent">0 bit</span></div>
+      <div class="pw-fact"><span class="pw-fact-label">組み合わせ総数</span><br><span class="pw-fact-value" id="pw-comb">―</span></div>
+      <div class="pw-fact"><span class="pw-fact-label">総当たり解読の目安</span><br><span class="pw-fact-value" id="pw-time">―</span></div>
+    </div>
+    <p class="pw-note">※ このチェッカーは、2.7節の「パスワードの強さは文字種と長さから計算できる（組み合わせの総数＝試行回数の上限）」という考え方に基づく<strong>簡易な指標</strong>です。解読時間は「オフライン攻撃で毎秒100億回試せる」と仮定し、平均（総数の半分）で計算しています。辞書にある単語や名前・誕生日などは、実際にはこの目安よりはるかに早く破られる点に注意してください。<span class="cite">〔情報セキュリティI 第5回〕</span></p>
+  </div>
+  <script>
+  (function () {
+    var input = document.getElementById('pw-input');
+    var fill = document.getElementById('pw-fill');
+    var verdict = document.getElementById('pw-verdict');
+    var advice = document.getElementById('pw-advice');
+    var lenEl = document.getElementById('pw-len');
+    var entEl = document.getElementById('pw-ent');
+    var combEl = document.getElementById('pw-comb');
+    var timeEl = document.getElementById('pw-time');
+
+    function fmtComb(pool, len) {
+      var exp = len * Math.log10(pool);
+      if (exp < 4) return Math.round(Math.pow(pool, len)).toLocaleString('ja-JP') + ' 通り';
+      return '約10の' + Math.floor(exp) + '乗 通り';
+    }
+
+    function fmtTime(seconds) {
+      if (!isFinite(seconds)) return '事実上不可能';
+      if (seconds < 1) return '1秒未満';
+      if (seconds < 60) return '約' + Math.round(seconds) + '秒';
+      if (seconds < 3600) return '約' + Math.round(seconds / 60) + '分';
+      if (seconds < 86400) return '約' + Math.round(seconds / 3600) + '時間';
+      if (seconds < 31557600) return '約' + Math.round(seconds / 86400) + '日';
+      var years = seconds / 31557600;
+      if (years < 100000) return '約' + Math.round(years).toLocaleString('ja-JP') + '年';
+      return '約10の' + Math.floor(Math.log10(years)) + '乗 年';
+    }
+
+    function update() {
+      var v = input.value;
+      var len = v.length;
+      var hasLower = /[a-z]/.test(v);
+      var hasUpper = /[A-Z]/.test(v);
+      var hasDigit = /[0-9]/.test(v);
+      var hasSymbol = false;
+      var hasOther = false;
+      for (var i = 0; i < v.length; i++) {
+        var c = v.charCodeAt(i);
+        if (c < 128) {
+          if (!/[a-zA-Z0-9]/.test(v[i])) hasSymbol = true;
+        } else {
+          hasOther = true;
+        }
+      }
+      var pool = (hasLower ? 26 : 0) + (hasUpper ? 26 : 0) + (hasDigit ? 10 : 0) + (hasSymbol ? 33 : 0) + (hasOther ? 100 : 0);
+      var classes = (hasLower ? 1 : 0) + (hasUpper ? 1 : 0) + (hasDigit ? 1 : 0) + (hasSymbol ? 1 : 0) + (hasOther ? 1 : 0);
+
+      lenEl.textContent = len + ' 文字';
+      if (len === 0 || pool === 0) {
+        fill.style.width = '0%';
+        verdict.textContent = 'まだ入力がありません';
+        advice.textContent = '文字を入力すると、ここに改善のヒントが出ます。';
+        entEl.textContent = '0 bit';
+        combEl.textContent = '―';
+        timeEl.textContent = '―';
+        return;
+      }
+      var entropy = len * Math.log2(pool);
+      entEl.textContent = '約' + Math.round(entropy) + ' bit';
+      combEl.textContent = fmtComb(pool, len);
+      timeEl.textContent = fmtTime(Math.pow(pool, len) / 2 / 1e10);
+      fill.style.width = Math.min(100, Math.max(4, entropy / 120 * 100)) + '%';
+
+      var label, color, tip;
+      if (entropy < 28) {
+        label = '弱い'; color = '#dc2626';
+      } else if (entropy < 50) {
+        label = '普通'; color = '#d97706';
+      } else if (entropy < 75) {
+        label = '強い'; color = '#65a30d';
+      } else {
+        label = '非常に強い'; color = '#15803d';
+      }
+      if (len < 12) {
+        tip = 'いちばん効くのは「長くする」ことです。1文字増えるごとに組み合わせが文字種の数だけ倍増します。短い単語＋数字よりも、長めのフレーズが有効です。';
+      } else if (classes <= 2) {
+        tip = '長さは十分です。次は大文字・数字・記号など文字種を混ぜると、1文字あたりの組み合わせがさらに増えます。';
+      } else {
+        tip = '長さも文字種も十分です。あとは「使い回さない」ことが大切。パスワードマネージャやパスキーの活用も検討しましょう。';
+      }
+      fill.style.background = color;
+      verdict.textContent = '判定：' + label + '（推定 ' + Math.round(entropy) + ' bit）';
+      advice.textContent = tip;
+    }
+    input.addEventListener('input', update);
+    update();
+  })();
+  </script>
 
   <div class="sources">
     <h2>出典</h2>

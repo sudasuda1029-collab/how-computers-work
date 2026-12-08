@@ -39,6 +39,7 @@
         <li><a href="#s3">3.3 マルウェア</a></li>
         <li><a href="#s4">3.4 人を狙う攻撃</a></li>
         <li><a href="#s5">3.5 サービス妨害攻撃</a></li>
+        <li><a href="#timeline">代表的な攻撃・事件のタイムライン</a></li>
       </ol>
     </aside>
 
@@ -132,6 +133,21 @@
     <li><strong>DoS攻撃</strong>は、大量のリクエストやリソース消費でサービスを使えなくする（可用性を損なう）攻撃。多数の端末から一斉に行うものが<strong>DDoS攻撃</strong>で、ボットネットが使われる。<span class="cite">〔情報倫理 第2回・第3回〕</span></li>
     <li>対策は、WAFでの遮断、CDNの活用（アクセスを分散・吸収）、上位回線でのフィルタリングなどを組み合わせる。<span class="cite">〔情報倫理 第2回・第3回〕</span></li>
   </ul>
+
+  <h2 id="timeline">代表的な攻撃・事件のタイムライン</h2>
+  <p class="lead">この章で学んだ攻撃手法が、現実にはどんな事件として現れてきたのか。講義資料で扱われた事例を年代順に並べると、被害がITシステムの中だけにとどまらず、工場・病院・港湾・燃料輸送といった社会インフラへ広がっていく流れが見えてきます。</p>
+  <ol class="timeline">
+    <li><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2010</span><div class="tl-body"><h3>Stuxnet ― 制御システムを狙った初のマルウェア</h3><p>産業制御システムの異常動作を引き起こした標的型攻撃の事例。「マルウェアが物理世界に影響する」ことが示された。</p></div></li>
+    <li><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2015</span><div class="tl-body"><h3>標的型攻撃による情報漏洩</h3><p>特定の組織を狙う標的型攻撃で大規模な情報漏洩が発生。偵察→侵入→C&amp;C通信→情報窃取という段階型の攻撃が広く知られるきっかけになった。</p></div></li>
+    <li><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2018</span><div class="tl-body"><h3>ランサムウェアで製造ラインが停止</h3><p>工場がランサムウェアに感染し、製造ラインの停止に追い込まれた。被害がオフィスのPCではなく生産現場に及んだ事例。</p></div></li>
+    <li><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2020</span><div class="tl-body"><h3>病院へのランサムウェア攻撃（ドイツ）</h3><p>病院のコンピュータが感染して患者を受け入れられなくなり、死亡例との関連が報じられた（なお因果関係は警察が否定している）。命に関わる現場が狙われる時代になった。</p></div></li>
+    <li><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2021</span><div class="tl-body"><h3>ランサムウェアで燃料輸送が停止</h3><p>パイプライン事業者への攻撃で燃料輸送が止まり、サイバー攻撃が社会インフラの機能そのものを止めうることが表面化した。</p></div></li>
+    <li><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2021</span><div class="tl-body"><h3>システム管理ソフト経由の情報漏洩</h3><p>管理ソフトの更新経路を悪用したサプライチェーン攻撃。「信頼している正規の経路」そのものが侵入口になった。</p></div></li>
+    <li><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2022</span><div class="tl-body"><h3>病院の診療業務が困難に</h3><p>国内の病院がランサムウェアの被害を受け、診療業務の継続が困難になった。医療機関の安全管理が改めて問われた。</p></div></li>
+    <li><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2023</span><div class="tl-body"><h3>名古屋港のシステム障害</h3><p>港湾の統一ターミナルシステムがランサムウェアで障害を起こし、コンテナ物流に影響が出た。</p></div></li>
+    <li><span class="tl-dot" aria-hidden="true"></span><span class="tl-year">2024</span><div class="tl-body"><h3>JAXAへの攻撃</h3><p>宇宙航空研究開発機構（JAXA）がサイバー攻撃を受けた事例。研究機関もまた標的型攻撃の対象であることが示された。</p></div></li>
+  </ol>
+  <p>※ いずれも講義資料（情報セキュリティI 第9回）で事例として扱われたもの。攻撃手法の進化とともに、狙われる対象が「情報」から「社会の機能そのもの」へ広がっている点が読み取れます。<span class="cite">〔情報セキュリティI 第9回〕</span></p>
 
   <div class="sources">
     <h2>出典</h2>
