@@ -6,15 +6,15 @@
 <title>2. 暗号と認証 | コンピュータの仕組み入門</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-crypto">
 <header>
   <div class="header-inner">
-    <p class="site-title"><a href="index.html">コンピュータの仕組み入門</a></p>
-    <nav>
+    <p class="site-title"><a href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>コンピュータの仕組み入門</a></p>
+    <nav aria-label="サイト内ナビゲーション">
       <ul>
         <li><a href="index.html">トップ</a></li>
         <li><a href="network.html">ネットワークの仕組み</a></li>
-        <li><a href="crypto.html" class="current">暗号と認証</a></li>
+        <li><a href="crypto.html" class="current" aria-current="page">暗号と認証</a></li>
         <li><a href="threats.html">脅威と攻撃手法</a></li>
         <li><a href="defense.html">防御の考え方</a></li>
         <li><a href="privacy.html">プライバシーと倫理・法制度</a></li>
@@ -24,41 +24,59 @@
   </div>
 </header>
 <main>
-  <h1>2. 暗号と認証</h1>
+  <div class="chapter-hero">
+    <p class="chapter-no">CHAPTER 2</p>
+    <h1>2. 暗号と認証</h1>
+  </div>
 
-  <h2>2.1 暗号化の基礎</h2>
+  <div class="layout">
+    <aside class="toc">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6H21M8.5 12H21M8.5 18H21"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>目次</h2>
+      <ol>
+        <li><a href="#s1">2.1 暗号化の基礎</a></li>
+        <li><a href="#s2">2.2 共通鍵暗号</a></li>
+        <li><a href="#s3">2.3 公開鍵暗号とハイブリッド暗号</a></li>
+        <li><a href="#s4">2.4 ハッシュ関数と電子署名</a></li>
+        <li><a href="#s5">2.5 PKIと認証局</a></li>
+        <li><a href="#s6">2.6 アクセス制御と認証の全体像</a></li>
+        <li><a href="#s7">2.7 パスワードへの攻撃と保管</a></li>
+      </ol>
+    </aside>
+
+    <article>
+  <h2 id="s1">2.1 暗号化の基礎</h2>
   <ul>
     <li>暗号化の目的は、通信やデータを第三者に読めない形に変え、機密性を守ること。古典的なシーザー暗号（文字をずらす）から現代の暗号まで、「鍵」を知る者だけが元に戻せる（復号できる）点が本質。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
     <li>暗号化はOSやアプリの随所で使われている（ディスク暗号化など）。一方で、ランサムウェアも暗号化を悪用してデータを人質にする。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
   </ul>
 
-  <h2>2.2 共通鍵暗号</h2>
+  <h2 id="s2">2.2 共通鍵暗号</h2>
   <ul>
     <li>暗号化と復号に<strong>同じ鍵</strong>を使う方式。高速だが、鍵を相手に安全に渡す方法（鍵配送問題）が課題。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
     <li>方式にはストリーム暗号（1ビット/1バイトずつ処理）とブロック暗号（一定長の塊ごとに処理）がある。代表例はDES、3DES、現在の標準である<strong>AES</strong>。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
   </ul>
 
-  <h2>2.3 公開鍵暗号とハイブリッド暗号</h2>
+  <h2 id="s3">2.3 公開鍵暗号とハイブリッド暗号</h2>
   <ul>
     <li>暗号化用の<strong>公開鍵</strong>と復号用の<strong>秘密鍵</strong>のペアを使う方式。公開鍵は誰に渡してもよいので鍵配送問題を解決できるが、処理は共通鍵暗号より重い。代表例はRSA暗号と楕円曲線暗号（ECC：短い鍵長で高い強度が得られる）。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
     <li><strong>ハイブリッド暗号</strong>は両者の組み合わせ：データ本体は高速な共通鍵暗号で暗号化し、その共通鍵だけを公開鍵暗号で暗号化して渡す。TLSなど実用システムの基本形。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
     <li>使ってよい暗号アルゴリズムと鍵長の目安はCRYPTREC暗号リストなどの公的な推奨を参照する。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
   </ul>
 
-  <h2>2.4 ハッシュ関数と電子署名</h2>
+  <h2 id="s4">2.4 ハッシュ関数と電子署名</h2>
   <ul>
     <li><strong>ハッシュ関数</strong>は、任意のデータから固定長の値（ハッシュ値）を計算する関数。同じ入力からは必ず同じ値になり、少しでも入力が変われば値が大きく変わる。元のデータは復元できない（一方向性）。改ざん検知やパスワードの保管に使う。<span class="cite">〔情報倫理 第9回／情報セキュリティI 第6回〕</span></li>
     <li><strong>電子署名</strong>の構造：①文書のハッシュ値を計算する、②そのハッシュ値を署名者の秘密鍵で暗号化する（＝署名）、③受け手は公開鍵で署名を検証し、ハッシュ値が一致すれば「本人が作った」「改ざんされていない」ことを確認できる。<span class="cite">〔情報倫理 第9回／情報セキュリティI 第6回〕</span></li>
     <li>電子署名法により、一定の要件を満たす電子署名には手書き署名や押印と同様の法的効力（真正に成立したものと推定）が認められる。<span class="cite">〔情報倫理 第9回〕</span></li>
   </ul>
 
-  <h2>2.5 PKIと認証局</h2>
+  <h2 id="s5">2.5 PKIと認証局</h2>
   <ul>
     <li>公開鍵暗号の弱点は「その公開鍵が本当に相手本人のものか」をどう保証するか。そこで、信頼できる第三者である<strong>認証局（CA）</strong>が、公開鍵の持ち主を確認して<strong>電子証明書</strong>を発行する仕組みが<strong>PKI（公開鍵基盤）</strong>。<span class="cite">〔情報セキュリティI 第6回〕</span></li>
     <li>WebのHTTPSではサーバ証明書として使われ、ブラウザは証明書のチェーンをたどってサーバの身元を確認する。証明書の確認を自作HTTPSクライアントで扱う演習もある。<span class="cite">〔情報セキュリティI 第6回／コンピュータネットワーク 第9回〕</span></li>
   </ul>
 
-  <h2>2.6 アクセス制御と認証の全体像</h2>
+  <h2 id="s6">2.6 アクセス制御と認証の全体像</h2>
   <ul>
     <li>アクセス制御は大きく「身元確認（誰であるかの登録）」「当人認証（今いるのが本人かの確認）」「認可（何をしてよいか）」の段階からなる。認証（Authentication）と認可（Authorization）は別物。<span class="cite">〔情報セキュリティI 第5回〕</span></li>
     <li><strong>身元確認</strong>では、氏名・生年月日・住所・性別の「基本4情報」や属性情報を公的書類で確認する。NIST SP800-63では身元確認の保証レベル（IAL）が定められている。<span class="cite">〔情報セキュリティI 第5回〕</span></li>
@@ -69,7 +87,7 @@
     <li>現代のWeb認証：IDプロバイダーに認証を任せる<strong>OpenID Connect</strong>、公開鍵暗号を使いパスワードレスを実現する<strong>FIDO／パスキー</strong>が主流になりつつある。<span class="cite">〔情報セキュリティI 第5回〕</span></li>
   </ul>
 
-  <h2>2.7 パスワードへの攻撃と保管</h2>
+  <h2 id="s7">2.7 パスワードへの攻撃と保管</h2>
   <ul>
     <li>パスワード攻撃の代表例：総当たり（ブルートフォース）、辞書攻撃、パスワードリスト攻撃（他サービスから漏れたID・パスワードの使い回し）、フィッシング。<span class="cite">〔情報倫理 第2回／情報セキュリティI 第5回〕</span></li>
     <li>パスワードの強さは「文字種と長さ」から計算できる（組み合わせの総数＝試行回数の上限）。長くすることが最も効く。<span class="cite">〔情報セキュリティI 第5回〕</span></li>
@@ -81,6 +99,13 @@
   <div class="sources">
     <h2>出典</h2>
     <p>情報倫理 第2回・第9回／情報セキュリティI 第5回・第6回／コンピュータネットワーク 第9回</p>
+  </div>
+
+  <nav class="pager" aria-label="章の前後ナビゲーション">
+    <a href="network.html" class="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span><span class="pager-label">前へ</span><span class="pager-title">1. ネットワークの仕組み</span></span></a>
+    <a href="threats.html" class="next"><span><span class="pager-label">次へ</span><span class="pager-title">3. 脅威と攻撃手法</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+  </nav>
+    </article>
   </div>
 </main>
 <footer>

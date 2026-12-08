@@ -6,14 +6,14 @@
 <title>1. ネットワークの仕組み | コンピュータの仕組み入門</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-network">
 <header>
   <div class="header-inner">
-    <p class="site-title"><a href="index.html">コンピュータの仕組み入門</a></p>
-    <nav>
+    <p class="site-title"><a href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>コンピュータの仕組み入門</a></p>
+    <nav aria-label="サイト内ナビゲーション">
       <ul>
         <li><a href="index.html">トップ</a></li>
-        <li><a href="network.html" class="current">ネットワークの仕組み</a></li>
+        <li><a href="network.html" class="current" aria-current="page">ネットワークの仕組み</a></li>
         <li><a href="crypto.html">暗号と認証</a></li>
         <li><a href="threats.html">脅威と攻撃手法</a></li>
         <li><a href="defense.html">防御の考え方</a></li>
@@ -24,22 +24,40 @@
   </div>
 </header>
 <main>
-  <h1>1. ネットワークの仕組み</h1>
+  <div class="chapter-hero">
+    <p class="chapter-no">CHAPTER 1</p>
+    <h1>1. ネットワークの仕組み</h1>
+  </div>
 
-  <h2>1.1 インターネットの成り立ちと考え方</h2>
+  <div class="layout">
+    <aside class="toc">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6H21M8.5 12H21M8.5 18H21"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>目次</h2>
+      <ol>
+        <li><a href="#s1">1.1 インターネットの成り立ちと考え方</a></li>
+        <li><a href="#s2">1.2 階層モデルとデータの流れ</a></li>
+        <li><a href="#s3">1.3 物理層・データリンク層</a></li>
+        <li><a href="#s4">1.4 IPアドレスとポート番号</a></li>
+        <li><a href="#s5">1.5 名前解決（DNS）とアドレス配布（DHCP）</a></li>
+        <li><a href="#s6">1.6 電子メールの仕組み</a></li>
+        <li><a href="#s7">1.7 WebとHTTP</a></li>
+      </ol>
+    </aside>
+
+    <article>
+  <h2 id="s1">1.1 インターネットの成り立ちと考え方</h2>
   <ul>
     <li>インターネットの原型ARPANETは、中心となるコンピュータが壊れても通信が続くよう、機能を1か所に集中させない「分散型」の設計を目指した。スター型（中心依存）は中心が止まると全体が止まる弱点がある。<span class="cite">〔情報倫理 第1回〕</span></li>
     <li>通信では、送り手と受け手が意味を共有するために<strong>プロトコル（通信規約）</strong>を決めておく。人間のコミュニケーションで言語や作法を共有するのと同じ発想。<span class="cite">〔情報倫理 第1回〕</span></li>
     <li>日本ではWIDEプロジェクトなど民間の草の根的な活動からインターネットが広がった。<span class="cite">〔情報倫理 第1回〕</span></li>
   </ul>
 
-  <h2>1.2 階層モデルとデータの流れ</h2>
+  <h2 id="s2">1.2 階層モデルとデータの流れ</h2>
   <ul>
     <li>ネットワークは役割ごとに階層化されている。下位から物理層→データリンク層→ネットワーク層→トランスポート層→アプリケーション層と積み上がり、各層が下の層のサービスを使って自分の仕事をする（砂時計モデル：真ん中のIPが細く絞られ、その上下に多様な技術が乗る）。<span class="cite">〔コンピュータネットワーク 第1回・第2回〕</span></li>
     <li>データは送られる過程で各層のヘッダが付けられていく。ネットワーク層ではIPヘッダ（IPアドレスを含む）が付与され、データリンク層ではフレームとして送られる。受け手側では逆順にヘッダを外して中身を取り出す。<span class="cite">〔コンピュータネットワーク 第2回〕</span></li>
   </ul>
 
-  <h2>1.3 物理層・データリンク層</h2>
+  <h2 id="s3">1.3 物理層・データリンク層</h2>
   <ul>
     <li>物理層は信号そのものを運ぶ層。より対線（ツイストペア）ケーブル、光ファイバ、無線など媒体ごとに特性が違う。無線では搬送波を変調（振幅・周波数・位相を変える）して情報を載せる。帯域幅が広いほど高速に通信できる。<span class="cite">〔コンピュータネットワーク 第2回〕</span></li>
     <li>データリンク層は隣接する機器同士の通信を担い、機器の識別には<strong>MACアドレス</strong>を使う。複数機器が同じ媒体を共有すると衝突が起きるため、CSMA/CDのように「空いていたら送り、衝突したらランダムな時間待って再送」する仕組みがある。<span class="cite">〔コンピュータネットワーク 第2回〕</span></li>
@@ -47,7 +65,7 @@
     <li>無線LANでは認証と暗号化が重要で、暗号化方式の規格としてWPA2などがある。<span class="cite">〔コンピュータネットワーク 第2回／情報倫理 第2回〕</span></li>
   </ul>
 
-  <h2>1.4 IPアドレスとポート番号</h2>
+  <h2 id="s4">1.4 IPアドレスとポート番号</h2>
   <ul>
     <li><strong>IPアドレス</strong>はネットワーク上の住所。広域ネットワーク上でパケットを配送するのがIPの役割で、途中のルータが宛先IPアドレスを見て次に渡す相手を決める（ルーティング）。<span class="cite">〔コンピュータネットワーク 第1回／中間テスト参考問題〕</span></li>
     <li>IPv4アドレスは枯渇が問題となり、IPv6への移行が進められている。プライベートアドレスなど「特殊なIPアドレス」も使い分ける。<span class="cite">〔情報倫理 第1回／コンピュータネットワーク 第1回〕</span></li>
@@ -55,7 +73,7 @@
     <li><strong>NAPT</strong>は、1つのグローバルIPアドレスを複数の端末で共有する技術。ポート番号を変換することで、どの端末の通信かを区別する。家庭のルータで使われている。<span class="cite">〔コンピュータネットワーク 第1回〕</span></li>
   </ul>
 
-  <h2>1.5 名前解決（DNS）とアドレス配布（DHCP）</h2>
+  <h2 id="s5">1.5 名前解決（DNS）とアドレス配布（DHCP）</h2>
   <ul>
     <li><strong>ドメイン名</strong>はIPアドレスに付ける人間向けの名前。階層構造を持ち、最上位がTLD（Top Level Domain）、その管理の起点にルートサーバーがある。<span class="cite">〔情報倫理 第1回〕</span></li>
     <li><strong>DNS</strong>はドメイン名からIPアドレスを調べる（問い合わせる）仕組み。担当サーバに問い合わせ、必要に応じて上位のサーバへ順に聞いていく。<span class="cite">〔コンピュータネットワーク 第1回〕</span></li>
@@ -63,7 +81,7 @@
     <li>その他の基本プロトコル：到達確認などに使うICMP（Echo Request/Replyがping）、時刻合わせのNTP、ファイル転送のFTP（サーバから接続するActive modeなど）。<span class="cite">〔コンピュータネットワーク 第3回〕</span></li>
   </ul>
 
-  <h2>1.6 電子メールの仕組み</h2>
+  <h2 id="s6">1.6 電子メールの仕組み</h2>
   <ul>
     <li>メール送信には<strong>SMTP</strong>、受信（取り出し）にはPOP3などを使う。SMTPはもともと接続者の認証を行わないテキストベースの単純なプロトコルで、そこが迷惑メールやなりすましの温床になった。<span class="cite">〔コンピュータネットワーク 第4回／情報倫理 第1回〕</span></li>
     <li>本文や添付ファイルはBASE64やquoted-printableで符号化され、マルチパートメールでテキストと添付を1通にまとめる。<span class="cite">〔コンピュータネットワーク 第4回〕</span></li>
@@ -71,7 +89,7 @@
     <li>メールの送受信はベストエフォートで、届くことが保証される仕組みではない点も押さえる。<span class="cite">〔情報倫理 第1回〕</span></li>
   </ul>
 
-  <h2>1.7 WebとHTTP</h2>
+  <h2 id="s7">1.7 WebとHTTP</h2>
   <ul>
     <li>Webはブラウザとサーバが<strong>HTTP</strong>でやり取りする仕組み。ブラウザ側はHTML/CSS/JavaScriptで画面を作り、サーバ側とはHTTP APIとしても通信する。<span class="cite">〔コンピュータネットワーク 第5回〕</span></li>
     <li>HTTPリクエストはメソッド（GET/POSTなど）とヘッダとボディからなる。HTTP自体は状態を持たない（stateless）ため、ログイン状態などはアプリ側の仕組み（Cookieや独自認証）で保持する。<span class="cite">〔コンピュータネットワーク 第5回〕</span></li>
@@ -82,6 +100,13 @@
   <div class="sources">
     <h2>出典</h2>
     <p>情報倫理 第1回・第2回／コンピュータネットワーク 第1回・第2回・第3回・第4回・第5回・第7回・第9回・第10回・中間テスト参考問題</p>
+  </div>
+
+  <nav class="pager" aria-label="章の前後ナビゲーション">
+    <a href="index.html" class="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span><span class="pager-label">前へ</span><span class="pager-title">トップ</span></span></a>
+    <a href="crypto.html" class="next"><span><span class="pager-label">次へ</span><span class="pager-title">2. 暗号と認証</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+  </nav>
+    </article>
   </div>
 </main>
 <footer>

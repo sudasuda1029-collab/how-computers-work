@@ -6,46 +6,63 @@
 <title>5. プライバシーと倫理・法制度 | コンピュータの仕組み入門</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-privacy">
 <header>
   <div class="header-inner">
-    <p class="site-title"><a href="index.html">コンピュータの仕組み入門</a></p>
-    <nav>
+    <p class="site-title"><a href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>コンピュータの仕組み入門</a></p>
+    <nav aria-label="サイト内ナビゲーション">
       <ul>
         <li><a href="index.html">トップ</a></li>
         <li><a href="network.html">ネットワークの仕組み</a></li>
         <li><a href="crypto.html">暗号と認証</a></li>
         <li><a href="threats.html">脅威と攻撃手法</a></li>
         <li><a href="defense.html">防御の考え方</a></li>
-        <li><a href="privacy.html" class="current">プライバシーと倫理・法制度</a></li>
+        <li><a href="privacy.html" class="current" aria-current="page">プライバシーと倫理・法制度</a></li>
         <li><a href="glossary.html">用語集</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main>
-  <h1>5. プライバシーと倫理・法制度</h1>
+  <div class="chapter-hero">
+    <p class="chapter-no">CHAPTER 5</p>
+    <h1>5. プライバシーと倫理・法制度</h1>
+  </div>
 
-  <h2>5.1 個人情報保護</h2>
+  <div class="layout">
+    <aside class="toc">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6H21M8.5 12H21M8.5 18H21"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>目次</h2>
+      <ol>
+        <li><a href="#s1">5.1 個人情報保護</a></li>
+        <li><a href="#s2">5.2 マイナンバー制度と安全管理</a></li>
+        <li><a href="#s3">5.3 本人確認と匿名化</a></li>
+        <li><a href="#s4">5.4 セキュリティ関連の法制度</a></li>
+        <li><a href="#s5">5.5 知的財産とコンテンツ</a></li>
+        <li><a href="#s6">5.6 社会と倫理の広がり</a></li>
+      </ol>
+    </aside>
+
+    <article>
+  <h2 id="s1">5.1 個人情報保護</h2>
   <ul>
     <li><strong>個人情報保護法</strong>は、個人情報取扱事業者に利用目的の特定・通知、安全管理、第三者提供の制限などを課す法律。令和8年度改正の動向や、医療分野など特定分野のガイドラインも扱う。<span class="cite">〔情報倫理 第4回〕</span></li>
     <li>EUの<strong>GDPR（一般データ保護規則）</strong>は世界で最も厳しい部類の規制で、EU域外へのデータ移転には条件がある。日本とEUの間では相互に十分性認定があり、一定の枠組みで移転できる。<span class="cite">〔情報倫理 第4回〕</span></li>
     <li>プライバシー保護の国際的な原点は<strong>OECDプライバシーガイドラインの8原則</strong>（収集制限、データ内容、目的明確化、利用制限、安全保護、公開、個人参加、責任）。個人情報保護法もこの原則の上に成り立っている。<span class="cite">〔情報倫理 第14回〕</span></li>
   </ul>
 
-  <h2>5.2 マイナンバー制度と安全管理</h2>
+  <h2 id="s2">5.2 マイナンバー制度と安全管理</h2>
   <ul>
     <li>マイナンバーは「特定個人情報」として通常の個人情報より厳しい取扱いが求められる。番号にはチェックデジット（検査数字）が含まれ、入力ミスを検出できる。<span class="cite">〔情報倫理 第5回〕</span></li>
     <li>安全対策は、特定個人情報保護評価（PIA）による事前のリスク評価、ガイドラインに基づく組織的・人的・物理的・技術的安全管理措置が柱。<span class="cite">〔情報倫理 第5回〕</span></li>
   </ul>
 
-  <h2>5.3 本人確認と匿名化</h2>
+  <h2 id="s3">5.3 本人確認と匿名化</h2>
   <ul>
     <li>本人確認の法的基盤として、犯罪収益移転防止法（金融機関等）や携帯電話不正利用防止法がある。SIM乗っ取り事件のように、本人確認の甘さが犯罪に直結する。<span class="cite">〔情報倫理 第7回〕</span></li>
     <li><strong>仮名加工情報</strong>は、他の情報と照合しなければ個人を特定できないよう加工した情報（区別はできるが特定はできない）。<strong>匿名加工情報</strong>は、復元できないように加工し、特定の個人を識別できないようにした情報。データ利活用とプライバシー保護の両立のための制度。<span class="cite">〔情報倫理 第7回〕</span></li>
   </ul>
 
-  <h2>5.4 セキュリティ関連の法制度</h2>
+  <h2 id="s4">5.4 セキュリティ関連の法制度</h2>
   <ul>
     <li><strong>サイバーセキュリティ基本法</strong>：国・自治体・事業者・国民の責務と、サイバーセキュリティ戦略の枠組みを定める基本法。<span class="cite">〔情報倫理 第8回〕</span></li>
     <li><strong>不正アクセス禁止法</strong>：他人のID・パスワードを使った不正ログイン行為と、その助長行為（パスワードの不正な提供など）を禁止する。被害時は公安委員会の援助制度もある。<span class="cite">〔情報倫理 第8回／情報セキュリティI 第8回〕</span></li>
@@ -53,13 +70,13 @@
     <li>その他：電気通信事業法（通信の秘密）、特定電子メール法（迷惑メール規制、オプトイン方式）、セキュリティクリアランス制度（経済安全保障上の適性評価）、サイバー対処能力強化法。<span class="cite">〔情報倫理 第8回〕</span></li>
   </ul>
 
-  <h2>5.5 知的財産とコンテンツ</h2>
+  <h2 id="s5">5.5 知的財産とコンテンツ</h2>
   <ul>
     <li>知的財産権は、著作権（著作物）と産業財産権（特許・商標など）からなる。著作権には著作者人格権と財産権としての著作権、著作隣接権がある。<span class="cite">〔情報倫理 第11回〕</span></li>
     <li>デジタル著作権管理（DRM）はコピー制御などの技術的保護手段で、電子透かしのような技術も使われる。NFTはデジタルデータの所有証明の仕組みとして登場した。<span class="cite">〔情報倫理 第11回〕</span></li>
   </ul>
 
-  <h2>5.6 社会と倫理の広がり</h2>
+  <h2 id="s6">5.6 社会と倫理の広がり</h2>
   <ul>
     <li><strong>デジタルデバイド</strong>（情報格差）と<strong>ウェブアクセシビリティ</strong>（JIS X 8341-3など）：誰もが情報にアクセスできる設計は、セキュリティと並ぶ情報社会の基盤。<span class="cite">〔情報倫理 第12回〕</span></li>
     <li>セキュリティ人材の育成と資格：DXリテラシー標準・DX推進スキル標準、人材類型、CISSP・CISMなどの国際資格やベンダー資格の位置づけ。<span class="cite">〔情報倫理 第13回〕</span></li>
@@ -71,6 +88,13 @@
   <div class="sources">
     <h2>出典</h2>
     <p>情報倫理 第3回・第4回・第5回・第7回・第8回・第11回・第12回・第13回・第14回・第15回／情報セキュリティI 第7回・第8回</p>
+  </div>
+
+  <nav class="pager" aria-label="章の前後ナビゲーション">
+    <a href="defense.html" class="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span><span class="pager-label">前へ</span><span class="pager-title">4. 防御の考え方</span></span></a>
+    <a href="glossary.html" class="next"><span><span class="pager-label">次へ</span><span class="pager-title">用語集</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+  </nav>
+    </article>
   </div>
 </main>
 <footer>

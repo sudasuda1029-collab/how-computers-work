@@ -6,17 +6,17 @@
 <title>4. 防御の考え方 | コンピュータの仕組み入門</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-defense">
 <header>
   <div class="header-inner">
-    <p class="site-title"><a href="index.html">コンピュータの仕組み入門</a></p>
-    <nav>
+    <p class="site-title"><a href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>コンピュータの仕組み入門</a></p>
+    <nav aria-label="サイト内ナビゲーション">
       <ul>
         <li><a href="index.html">トップ</a></li>
         <li><a href="network.html">ネットワークの仕組み</a></li>
         <li><a href="crypto.html">暗号と認証</a></li>
         <li><a href="threats.html">脅威と攻撃手法</a></li>
-        <li><a href="defense.html" class="current">防御の考え方</a></li>
+        <li><a href="defense.html" class="current" aria-current="page">防御の考え方</a></li>
         <li><a href="privacy.html">プライバシーと倫理・法制度</a></li>
         <li><a href="glossary.html">用語集</a></li>
       </ul>
@@ -24,9 +24,25 @@
   </div>
 </header>
 <main>
-  <h1>4. 防御の考え方</h1>
+  <div class="chapter-hero">
+    <p class="chapter-no">CHAPTER 4</p>
+    <h1>4. 防御の考え方</h1>
+  </div>
 
-  <h2>4.1 リスクマネジメントとISMS</h2>
+  <div class="layout">
+    <aside class="toc">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6H21M8.5 12H21M8.5 18H21"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>目次</h2>
+      <ol>
+        <li><a href="#s1">4.1 リスクマネジメントとISMS</a></li>
+        <li><a href="#s2">4.2 管理策の4分類</a></li>
+        <li><a href="#s3">4.3 ネットワーク防御の技術</a></li>
+        <li><a href="#s4">4.4 多層防御（入口・内部・出口）</a></li>
+        <li><a href="#s5">4.5 ガバナンスという視点</a></li>
+      </ol>
+    </aside>
+
+    <article>
+  <h2 id="s1">4.1 リスクマネジメントとISMS</h2>
   <ul>
     <li>セキュリティ対策は「リスクアセスメント→リスク対応」の繰り返し。リスクの大きさは<strong>重要度（影響の大きさ）×発生可能性</strong>で見積もる。<span class="cite">〔情報セキュリティI 第2回〕</span></li>
     <li>リスク対応の選択肢は、低減（対策を打つ）、回避（やめる）、移転（保険・委託）、保有（受容する）。対策しても残る<strong>残留リスク</strong>は、受容基準と照らして組織として受け入れるかどうか判断する。<span class="cite">〔情報セキュリティI 第1回・第2回〕</span></li>
@@ -34,7 +50,7 @@
     <li>具体的な対策のカタログがJIS Q 27002の管理策で、「組織的」「人的」「物理的」「技術的」の4分類で整理されている。<span class="cite">〔情報セキュリティI 第3回・第4回〕</span></li>
   </ul>
 
-  <h2>4.2 管理策の4分類</h2>
+  <h2 id="s2">4.2 管理策の4分類</h2>
   <ul>
     <li><strong>組織的管理策</strong>：方針の策定、役割と責任の明確化、職務の分離（担当を分けて不正やミスを防ぐ）など。<span class="cite">〔情報セキュリティI 第3回〕</span></li>
     <li><strong>人的管理策</strong>：雇用時の審査、教育・訓練、ソーシャルエンジニアリングへの備えなど、「人」が弱点にも防御壁にもなるという前提の対策。<span class="cite">〔情報セキュリティI 第3回〕</span></li>
@@ -42,7 +58,7 @@
     <li><strong>技術的管理策</strong>：アクセス権の管理（特権的アクセス権は特に厳しく）、データのマスキングや削除、特権ユーティリティの制限など。<span class="cite">〔情報セキュリティI 第4回〕</span></li>
   </ul>
 
-  <h2>4.3 ネットワーク防御の技術</h2>
+  <h2 id="s3">4.3 ネットワーク防御の技術</h2>
   <ul>
     <li><strong>DMZ</strong>：公開サーバを内部ネットワークから切り離して置く緩衝地帯。外部からの攻撃が内部に直接届かないようにする。<span class="cite">〔情報セキュリティI 第4回〕</span></li>
     <li><strong>IDS/IPS</strong>：IDSは不正な通信を検知して知らせる、IPSは検知に加えて遮断まで行う。<span class="cite">〔情報セキュリティI 第4回〕</span></li>
@@ -50,7 +66,7 @@
     <li><strong>WAF（Web Application Firewall）</strong>：Webアプリへの攻撃パターンを検知・遮断する。ただし誤検知や運用負荷など、導入すれば終わりではない留意点がある。<span class="cite">〔情報倫理 第2回／情報セキュリティI 第7回〕</span></li>
   </ul>
 
-  <h2>4.4 多層防御（入口・内部・出口）</h2>
+  <h2 id="s4">4.4 多層防御（入口・内部・出口）</h2>
   <ul>
     <li>防御は1枚の壁ではなく多層で考える。<strong>入口対策</strong>（ファイアウォール等のSecurity Appliance、サンドボックスでのファイル検査、インターネット分離）、<strong>内部対策</strong>（アンチウイルス/NGAV、EDR、XDR）、<strong>出口対策</strong>（DLP：情報持ち出しの検知・防止）を組み合わせる。<span class="cite">〔情報セキュリティI 第7回〕</span></li>
     <li><strong>EDR</strong>は端末の挙動を記録・監視し、感染後の検知と対応を担う。「侵入を前提とする」考え方への転換が背景にある。XDRはEDRをネットワークやクラウドまで拡張したもの。<span class="cite">〔情報セキュリティI 第7回〕</span></li>
@@ -59,7 +75,7 @@
     <li>脆弱性は「バグ」と地続きであり、セキュリティテスト（脆弱性診断）とその自動化で継続的に見つけて直す。<span class="cite">〔情報セキュリティI 第9回〕</span></li>
   </ul>
 
-  <h2>4.5 ガバナンスという視点</h2>
+  <h2 id="s5">4.5 ガバナンスという視点</h2>
   <ul>
     <li>セキュリティは現場任せにせず、経営層が方針と責任を持つ<strong>ITガバナンス</strong>の問題でもある。内部統制の枠組み（COSOフレームワーク：統制環境・リスク評価・統制活動・情報と伝達・モニタリング）や、会社法・金融商品取引法上の要請ともつながる。<span class="cite">〔情報セキュリティI 第1回／情報倫理 第10回〕</span></li>
   </ul>
@@ -67,6 +83,13 @@
   <div class="sources">
     <h2>出典</h2>
     <p>情報倫理 第2回・第10回／情報セキュリティI 第1回・第2回・第3回・第4回・第7回・第9回</p>
+  </div>
+
+  <nav class="pager" aria-label="章の前後ナビゲーション">
+    <a href="threats.html" class="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span><span class="pager-label">前へ</span><span class="pager-title">3. 脅威と攻撃手法</span></span></a>
+    <a href="privacy.html" class="next"><span><span class="pager-label">次へ</span><span class="pager-title">5. プライバシーと倫理・法制度</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+  </nav>
+    </article>
   </div>
 </main>
 <footer>

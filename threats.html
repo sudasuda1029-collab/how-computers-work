@@ -6,16 +6,16 @@
 <title>3. 脅威と攻撃手法 | コンピュータの仕組み入門</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-threats">
 <header>
   <div class="header-inner">
-    <p class="site-title"><a href="index.html">コンピュータの仕組み入門</a></p>
-    <nav>
+    <p class="site-title"><a href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>コンピュータの仕組み入門</a></p>
+    <nav aria-label="サイト内ナビゲーション">
       <ul>
         <li><a href="index.html">トップ</a></li>
         <li><a href="network.html">ネットワークの仕組み</a></li>
         <li><a href="crypto.html">暗号と認証</a></li>
-        <li><a href="threats.html" class="current">脅威と攻撃手法</a></li>
+        <li><a href="threats.html" class="current" aria-current="page">脅威と攻撃手法</a></li>
         <li><a href="defense.html">防御の考え方</a></li>
         <li><a href="privacy.html">プライバシーと倫理・法制度</a></li>
         <li><a href="glossary.html">用語集</a></li>
@@ -24,16 +24,32 @@
   </div>
 </header>
 <main>
-  <h1>3. 脅威と攻撃手法</h1>
+  <div class="chapter-hero">
+    <p class="chapter-no">CHAPTER 3</p>
+    <h1>3. 脅威と攻撃手法</h1>
+  </div>
 
-  <h2>3.1 基本の枠組み：資産・脅威・脆弱性・リスク</h2>
+  <div class="layout">
+    <aside class="toc">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6H21M8.5 12H21M8.5 18H21"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>目次</h2>
+      <ol>
+        <li><a href="#s1">3.1 基本の枠組み：資産・脅威・脆弱性・リスク</a></li>
+        <li><a href="#s2">3.2 Webアプリケーションへの攻撃</a></li>
+        <li><a href="#s3">3.3 マルウェア</a></li>
+        <li><a href="#s4">3.4 人を狙う攻撃</a></li>
+        <li><a href="#s5">3.5 サービス妨害攻撃</a></li>
+      </ol>
+    </aside>
+
+    <article>
+  <h2 id="s1">3.1 基本の枠組み：資産・脅威・脆弱性・リスク</h2>
   <ul>
     <li><strong>情報資産</strong>（守るべきもの）に対し、危害を与える可能性が<strong>脅威</strong>、攻撃に付け込まれる弱点が<strong>脆弱性</strong>。脅威が脆弱性を突いて資産に損害を与える可能性が<strong>リスク</strong>。<span class="cite">〔情報セキュリティI 第1回〕</span></li>
     <li>情報セキュリティの3要素は<strong>機密性（Confidentiality）・完全性（Integrity）・可用性（Availability）</strong>＝CIA。これに真正性・責任追跡性などを加えた拡張要素もある。<span class="cite">〔情報セキュリティI 第1回〕</span></li>
     <li>脆弱性は開発段階で作り込まれることが多く、IPAの「安全なウェブサイトの作り方」など開発時の対策資料がある。運用開始後も、脆弱性が見つかればパッチ適用などで対応し続ける必要がある。<span class="cite">〔情報倫理 第2回〕</span></li>
   </ul>
 
-  <h2>3.2 Webアプリケーションへの攻撃</h2>
+  <h2 id="s2">3.2 Webアプリケーションへの攻撃</h2>
   <ul>
     <li><strong>SQLインジェクション</strong>：入力欄に不正なSQL文を送り込み、データベースを不正に操作（情報の閲覧・改ざん）する攻撃。原因は、入力データをSQL文の一部として組み立ててしまうこと。対策の基本はプレースホルダ（バインド機構）でデータと命令を分離すること。<span class="cite">〔情報倫理 第2回／情報セキュリティI 第8回〕</span></li>
     <li><strong>クロスサイト・スクリプティング（XSS）</strong>：悪意あるスクリプトをWebページに埋め込み、閲覧した利用者のブラウザで実行させる攻撃。原因は入力値の無害化（エスケープ）不足。<span class="cite">〔情報セキュリティI 第8回〕</span></li>
@@ -42,7 +58,7 @@
     <li>共通する教訓：どの攻撃も「利用者の入力を信頼して命令やコードとして扱ってしまう」ことが原因。入力の検証と、命令とデータの分離が基本対策になる。<span class="cite">〔情報セキュリティI 第8回〕</span></li>
   </ul>
 
-  <h2>3.3 マルウェア</h2>
+  <h2 id="s3">3.3 マルウェア</h2>
   <ul>
     <li><strong>マルウェア</strong>は悪意あるソフトウェアの総称。ウイルス、ワーム、トロイの木馬、ボット、スパイウェア、ランサムウェアなどの類型がある。1日に発見される新種は膨大な数に上る。<span class="cite">〔情報セキュリティI 第7回〕</span></li>
     <li><strong>ボット</strong>に感染した端末は、攻撃者のCommand &amp; Control（C&amp;C）サーバからの命令で遠隔操作され、スパム送信やDDoS攻撃の踏み台にされる。<span class="cite">〔情報倫理 第2回／情報セキュリティI 第7回〕</span></li>
@@ -52,7 +68,7 @@
     <li>最近の傾向として、OS標準の正規ツールを悪用して検知を逃れる<strong>Living Off The Land（環境寄生型）攻撃</strong>がある。<span class="cite">〔情報セキュリティI 第7回〕</span></li>
   </ul>
 
-  <h2>3.4 人を狙う攻撃</h2>
+  <h2 id="s4">3.4 人を狙う攻撃</h2>
   <ul>
     <li><strong>標的型メール攻撃</strong>：特定の組織・個人を狙い、業務メールを装ってマルウェア付きファイルや偽サイトへ誘導する。感染後はC&amp;Cサーバと通信し、情報窃取へ進む。組織側では「標的型訓練メール」で従業員の対応力を測る。<span class="cite">〔情報倫理 第2回／情報セキュリティI 第9回〕</span></li>
     <li><strong>フィッシング</strong>：本物そっくりのサイトやメールでID・パスワードを入力させる詐欺。認証情報への攻撃の代表格。<span class="cite">〔情報セキュリティI 第5回〕</span></li>
@@ -61,7 +77,7 @@
     <li><strong>標的型攻撃</strong>の流れは、偵察→侵入→C&amp;C通信→情報窃取と段階を踏む。Stuxnet（産業制御システムを狙ったマルウェア）やJAXAへの攻撃事例が扱われる。<span class="cite">〔情報セキュリティI 第9回〕</span></li>
   </ul>
 
-  <h2>3.5 サービス妨害攻撃</h2>
+  <h2 id="s5">3.5 サービス妨害攻撃</h2>
   <ul>
     <li><strong>DoS攻撃</strong>は、大量のリクエストやリソース消費でサービスを使えなくする（可用性を損なう）攻撃。多数の端末から一斉に行うものが<strong>DDoS攻撃</strong>で、ボットネットが使われる。<span class="cite">〔情報倫理 第2回・第3回〕</span></li>
     <li>対策は、WAFでの遮断、CDNの活用（アクセスを分散・吸収）、上位回線でのフィルタリングなどを組み合わせる。<span class="cite">〔情報倫理 第2回・第3回〕</span></li>
@@ -70,6 +86,13 @@
   <div class="sources">
     <h2>出典</h2>
     <p>情報倫理 第2回・第3回／情報セキュリティI 第1回・第3回・第5回・第7回・第8回・第9回</p>
+  </div>
+
+  <nav class="pager" aria-label="章の前後ナビゲーション">
+    <a href="crypto.html" class="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span><span class="pager-label">前へ</span><span class="pager-title">2. 暗号と認証</span></span></a>
+    <a href="defense.html" class="next"><span><span class="pager-label">次へ</span><span class="pager-title">4. 防御の考え方</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+  </nav>
+    </article>
   </div>
 </main>
 <footer>
