@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コード演習 | コンピュータの仕組み入門</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-exercises">
+<header>
+  <div class="header-inner">
+    <p class="site-title"><a href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>コンピュータの仕組み入門</a></p>
+    <nav aria-label="サイト内ナビゲーション">
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li class="nav-label">基礎編</li>
+        <li><a href="network.html">ネットワークの仕組み</a></li>
+        <li><a href="crypto.html">暗号と認証</a></li>
+        <li><a href="threats.html">脅威と攻撃手法</a></li>
+        <li><a href="defense.html">防御の考え方</a></li>
+        <li><a href="privacy.html">プライバシーと倫理・法制度</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li class="nav-label">演習編</li>
+        <li><a href="quiz.html">チェックテスト</a></li>
+        <li><a href="exercises.html" class="current" aria-current="page">コード演習</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="chapter-hero">
+    <p class="chapter-no">EXERCISES</p>
+    <h1>コード演習</h1>
+  </div>
+
+  <div class="layout">
+    <aside class="toc">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6H21M8.5 12H21M8.5 18H21"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>目次</h2>
+      <ol>
+        <li><a href="#howto">演習の進め方</a></li>
+        <li><a href="#ex1">演習1 Echoサーバとクライアント</a></li>
+        <li><a href="#ex2">演習2 HTTPクライアント</a></li>
+        <li><a href="#ex3">演習3 簡易HTTPサーバ</a></li>
+        <li><a href="#ex4">演習4 シーザー暗号と総当たり解読</a></li>
+        <li><a href="#ex5">演習5 ハッシュと雪崩効果</a></li>
+        <li><a href="#ex6">演習6 パスワード強度チェッカー</a></li>
+        <li><a href="#ex7">演習7 アクセスログ解析</a></li>
+      </ol>
+    </aside>
+
+    <article>
+  <h2 id="howto">演習の進め方</h2>
+  <p>基礎編で読んだ仕組みを、Pythonのコードを書いて体感するための演習です。すべての演習は<strong>自分のPCの中（localhost）だけで完結</strong>し、外部のサーバへ接続したり攻撃したりすることはありません。</p>
+  <ol>
+    <li>雛形コードをコピーしてファイルに保存し、<code class="inline">TODO</code> や <code class="inline">_____</code> の部分を自分で埋める</li>
+    <li>ターミナルで <code class="inline">python3 ファイル名.py</code> と実行する</li>
+    <li>「期待される出力」と見比べる。詰まったら模範解答を開く</li>
+    <li>余裕があれば発展課題に挑戦する</li>
+  </ol>
+  <p>必要なものは Python 3 だけです（追加ライブラリは使いません）。サーバを使う演習では、ターミナルを2つ開いて「サーバ側」と「クライアント側」を同時に動かします。</p>
+
+
+  <section class="ex" id="ex1">
+    <h2><span class="ex-no">演習 1</span>Echoサーバとクライアント</h2>
+    <p class="ex-meta">関連：コンピュータネットワーク 第7回（Socketプログラミング）／基礎編「1. ネットワークの仕組み」</p>
+    <h3>目的と学ぶこと</h3>
+    <p>TCP通信の基本形である「サーバが接続を待ち受け、クライアントが接続する」という流れを、Pythonの <code class="inline">socket</code> で実装します。<code class="inline">bind</code> → <code class="inline">listen</code> → <code class="inline">accept</code> → <code class="inline">recv</code> / <code class="inline">sendall</code> というサーバの一連の手順と、データがバイト列として流れることを確認します。Echoサーバとは、受け取ったデータをそのまま送り返すサーバのことです。</p>
+    <h3>課題</h3>
+    <ol>
+      <li><code class="inline">echo_server.py</code> の雛形の TODO1〜4 を埋めて、Echoサーバを完成させる</li>
+      <li><code class="inline">echo_client.py</code> の雛形の TODO1〜3 を埋めて、サーバに文字列を送り、返信を表示するクライアントを完成させる</li>
+      <li>サーバを起動したまま、クライアントから <code class="inline">hello</code> と送り、同じ文字列が返ってくることを確認する</li>
+    </ol>
+    <h3>雛形コード</h3>
+    <div class="code-wrap"><div class="code-title">echo_server.py（雛形）</div><pre class="code"><code>import socket
+
+HOST = &quot;127.0.0.1&quot;
+PORT = 9000
+
+<span class="todo"># TODO1: TCP（SOCK_STREAM）のソケットを作る</span>
+ss = socket.socket(_____, _____)
+ss.bind((HOST, PORT))
+<span class="todo"># TODO2: 接続の待ち受けを開始する（引数は待ち行列の長さ）</span>
+ss._____(5)
+print(&quot;Echoサーバを起動しました&quot;)
+
+conn, addr = ss.accept()
+with conn:
+    while True:
+<span class="todo">        # TODO3: 最大1024バイトを受信する</span>
+        data = conn._____(1024)
+        if not data:
+            break
+<span class="todo">        # TODO4: 受け取ったデータをそのまま送り返す</span>
+        conn._____(data)
+ss.close()</code></pre></div>
+    <div class="code-wrap"><div class="code-title">echo_client.py（雛形）</div><pre class="code"><code>import socket
+
+HOST = &quot;127.0.0.1&quot;
+PORT = 9000
+
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+<span class="todo"># TODO1: サーバに接続する</span>
+s._____((HOST, PORT))
+
+msg = input(&quot;送信する文字列: &quot;)
+<span class="todo"># TODO2: 文字列をバイト列に変換して送信する</span>
+s._____(msg._____())
+<span class="todo"># TODO3: サーバからの返信を受信する</span>
+data = s._____(1024)
+print(&quot;サーバからの返信:&quot;, data.decode())
+s.close()</code></pre></div>
+    <h3>実行方法</h3>
+    <p>ターミナルを2つ開きます。ターミナル1でサーバを起動し（起動したままにします）、ターミナル2でクライアントを実行します。</p>
+    <div class="code-wrap"><div class="code-title">ターミナル1（サーバ側）</div><pre class="code"><code>python3 echo_server.py</code></pre></div>
+    <div class="code-wrap"><div class="code-title">ターミナル2（クライアント側）</div><pre class="code"><code>python3 echo_client.py</code></pre></div>
+    <h3>期待される出力</h3>
+    <pre class="out">（クライアント側）
+送信する文字列（終了は quit）: hello
+サーバからの返信: hello
+送信する文字列（終了は quit）: quit
+終了します
+
+（サーバ側）
+Echoサーバを 127.0.0.1:9000 で起動しました
+('127.0.0.1', xxxxx) から接続されました
+受信: b'hello'
+接続が切れたので終了します</pre>
+    <p>サーバ側で受信データが <code class="inline">b'hello'</code> と表示されるのがポイントです。ソケットを流れるのは文字列ではなく<strong>バイト列</strong>なので、送信前に <code class="inline">encode()</code>、受信後に <code class="inline">decode()</code> が必要になります。</p>
+    <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">echo_server.py（模範解答）</div><pre class="code"><code>import socket
+
+HOST = &quot;127.0.0.1&quot;
+PORT = 9000
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as ss:
+    ss.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    ss.bind((HOST, PORT))
+    ss.listen(5)
+    print(f&quot;Echoサーバを {HOST}:{PORT} で起動しました&quot;)
+    conn, addr = ss.accept()
+    with conn:
+        print(f&quot;{addr} から接続されました&quot;)
+        while True:
+            data = conn.recv(1024)
+            if not data:
+                break
+            print(f&quot;受信: {data!r}&quot;)
+            conn.sendall(data)
+    print(&quot;接続が切れたので終了します&quot;)</code></pre></div><p>setsockopt の SO_REUSEADDR は、サーバを再起動したときに「アドレス使用中」エラーになりにくくするためのおまじないです。accept() は接続が来るまでその場で待ち続け（ブロッキング）、接続されると通信専用のソケットと相手のアドレスを返します。</p></div></details>
+    <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">echo_client.py（模範解答）</div><pre class="code"><code>import socket
+
+HOST = &quot;127.0.0.1&quot;
+PORT = 9000
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+    s.connect((HOST, PORT))
+    while True:
+        msg = input(&quot;送信する文字列（終了は quit）: &quot;)
+        if msg == &quot;quit&quot;:
+            break
+        s.sendall(msg.encode())
+        data = s.recv(1024)
+        print(f&quot;サーバからの返信: {data.decode()}&quot;)
+print(&quot;終了します&quot;)</code></pre></div><p>クライアント側は bind も listen も不要で、connect() でサーバに接続しにいく点がサーバと対照的です。</p></div></details>
+    <div class="note-box">
+      <h3>発展課題</h3>
+      <p>サーバを「受け取った文字列を大文字に変換して返す」ように改造してみましょう。さらに余裕があれば、1人のクライアントが終わっても次の接続を受け付け続けられるよう、accept をループで囲んでみましょう（講義第7回では複数クライアント対応も扱われています）。</p>
+    </div>
+  </section>
+
+  <section class="ex" id="ex2">
+    <h2><span class="ex-no">演習 2</span>HTTPクライアント</h2>
+    <p class="ex-meta">関連：コンピュータネットワーク 第9回／基礎編「1. ネットワークの仕組み」1.7 WebとHTTP</p>
+    <h3>目的と学ぶこと</h3>
+    <p>ブラウザが裏側でやっていることを、自分の手で再現します。HTTPは「テキスト形式のリクエストをTCPで送ると、テキスト形式のレスポンスが返ってくる」というシンプルなプロトコルです。リクエストラインとヘッダの構造、レスポンスが複数回に分かれて届くため受信を繰り返す必要があることを学びます。</p>
+    <h3>課題</h3>
+    <ol>
+      <li>まず接続先として、適当なフォルダで <code class="inline">python3 -m http.server 9001</code> を実行し、簡易サーバを起動しておく（Python標準のサーバです）</li>
+      <li><code class="inline">http_client.py</code> の雛形の TODO1・TODO2 を埋めて、<code class="inline">GET /</code> のレスポンス全体を表示するクライアントを完成させる</li>
+      <li>レスポンスの1行目（ステータスライン）と、本文がどこから始まるかを確認する</li>
+    </ol>
+    <h3>雛形コード</h3>
+    <div class="code-wrap"><div class="code-title">http_client.py（雛形）</div><pre class="code"><code>import socket
+
+HOST = &quot;127.0.0.1&quot;
+PORT = 9001
+
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.connect((HOST, PORT))
+
+<span class="todo"># TODO1: HTTPリクエストの文字列を組み立てる</span>
+#        1行目がリクエストライン「メソッド パス HTTPのバージョン」、
+#        最後は空行（\r\n が2つ続く）で終わる
+request = &quot;_____ / HTTP/1.0\r\nHost: localhost\r\n\r\n&quot;
+s.sendall(request.encode())
+
+<span class="todo"># TODO2: レスポンスを、相手が切断するまで繰り返し受信して連結する</span>
+response = b&quot;&quot;
+while True:
+    data = s._____(4096)
+    if not data:
+        break
+    response += data
+
+print(response.decode(errors=&quot;replace&quot;))
+s.close()</code></pre></div>
+    <h3>実行方法</h3>
+    <div class="code-wrap"><div class="code-title">ターミナル1（接続先サーバ）</div><pre class="code"><code>python3 -m http.server 9001</code></pre></div>
+    <div class="code-wrap"><div class="code-title">ターミナル2（クライアント）</div><pre class="code"><code>python3 http_client.py</code></pre></div>
+    <h3>期待される出力</h3>
+    <pre class="out">HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.x.x
+Date: （現在日時）
+Content-type: text/html; charset=utf-8
+Content-Length: （フォルダの中身によって変わります）
+
+&lt;!DOCTYPE HTML&gt;
+...（フォルダ内ファイルの一覧ページのHTMLが続きます）</pre>
+    <p>1行目の <code class="inline">HTTP/1.0 200 OK</code> がステータスライン、空行までがヘッダ、そのあとが本文（ボディ）です。ブラウザはこの本文のHTMLを解釈して画面に表示していたのだと分かります。</p>
+    <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">http_client.py（模範解答）</div><pre class="code"><code>import socket
+
+HOST = &quot;127.0.0.1&quot;
+PORT = 9001  # 接続先サーバのポート（python3 -m http.server 9001 など）
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+    s.connect((HOST, PORT))
+    request = &quot;GET / HTTP/1.0\r\nHost: localhost\r\n\r\n&quot;
+    s.sendall(request.encode())
+    chunks = []
+    while True:
+        data = s.recv(4096)
+        if not data:
+            break
+        chunks.append(data)
+
+response = b&quot;&quot;.join(chunks).decode(errors=&quot;replace&quot;)
+print(response)</code></pre></div><p>recv() は1回でレスポンス全体を受け取れるとは限りません。相手が接続を閉じる（空のバイト列が返る）まで繰り返し受信して連結するのが、ストリーム型通信の基本パターンです。</p></div></details>
+    <div class="note-box">
+      <h3>発展課題</h3>
+      <p>リクエストのパスを <code class="inline">/sonzai-shinai.html</code> のような存在しないものに変えて実行し、ステータスラインがどう変わるか（404 Not Found）を確認してみましょう。</p>
+    </div>
+  </section>
+
+  <section class="ex" id="ex3">
+    <h2><span class="ex-no">演習 3</span>簡易HTTPサーバ</h2>
+    <p class="ex-meta">関連：コンピュータネットワーク 第10回（HTTPサーバ）／基礎編「1. ネットワークの仕組み」1.7 WebとHTTP</p>
+    <h3>目的と学ぶこと</h3>
+    <p>演習2とは逆に、HTTPサーバの側を実装します。どんなリクエストにも決まったHTMLを返す最小のサーバを作り、レスポンスの組み立て方（ステータスライン／ヘッダ／本文、改行コードは <code class="inline">\r\n</code>）と、<code class="inline">Content-Length</code> が「本文のバイト数」であることを学びます。ブラウザから実際にアクセスできるのがこの演習の醍醐味です。</p>
+    <h3>課題</h3>
+    <ol>
+      <li><code class="inline">http_server.py</code> の雛形の TODO を埋めて、常に <code class="inline">Hello, HTTP!</code> のページを返すサーバを完成させる</li>
+      <li>サーバを起動し、ブラウザで <code class="inline">http://127.0.0.1:9001/</code> を開いてページが表示されることを確認する</li>
+      <li>サーバ側のターミナルに、ブラウザが送ってきたリクエストが表示されることを確認する</li>
+    </ol>
+    <h3>雛形コード</h3>
+    <div class="code-wrap"><div class="code-title">http_server.py（雛形）</div><pre class="code"><code>import socket
+
+HOST = &quot;127.0.0.1&quot;
+PORT = 9001
+BODY = &quot;&lt;html&gt;&lt;body&gt;&lt;h1&gt;Hello, HTTP!&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;&quot;
+
+ss = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+ss.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+ss.bind((HOST, PORT))
+ss.listen(5)
+print(f&quot;http://{HOST}:{PORT}/ で起動しました（Ctrl+Cで終了）&quot;)
+
+while True:
+    conn, addr = ss.accept()
+    with conn:
+        request = conn.recv(4096)
+        if not request:
+            continue
+        print(request.decode(errors=&quot;replace&quot;))
+<span class="todo">        # TODO: ステータスライン・ヘッダ・本文を組み立てて送り返す</span>
+        status_line = &quot;_____&quot;  # 例: プロトコル/バージョン ステータスコード
+        headers = &quot;Content-Type: text/html; charset=utf-8\r\n&quot; \
+                  f&quot;Content-Length: {_____}\r\n&quot;  # 本文のバイト数
+        response = status_line + &quot;\r\n&quot; + headers + &quot;\r\n&quot; + BODY
+        conn.sendall(response._____())</code></pre></div>
+    <h3>実行方法</h3>
+    <div class="code-wrap"><div class="code-title">ターミナル</div><pre class="code"><code>python3 http_server.py</code></pre></div>
+    <p>起動したら、ブラウザで <code class="inline">http://127.0.0.1:9001/</code> を開くか、別のターミナルから <code class="inline">curl -i http://127.0.0.1:9001/</code> で確認します。終了は Ctrl+C です。</p>
+    <h3>期待される出力</h3>
+    <pre class="out">$ curl -i http://127.0.0.1:9001/
+HTTP/1.0 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 47
+
+&lt;html&gt;&lt;body&gt;&lt;h1&gt;Hello, HTTP!&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;</pre>
+    <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">http_server.py（模範解答）</div><pre class="code"><code>import socket
+
+HOST = &quot;127.0.0.1&quot;
+PORT = 9001
+BODY = &quot;&lt;html&gt;&lt;body&gt;&lt;h1&gt;Hello, HTTP!&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;&quot;
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as ss:
+    ss.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    ss.bind((HOST, PORT))
+    ss.listen(5)
+    print(f&quot;HTTPサーバを http://{HOST}:{PORT}/ で起動しました（Ctrl+Cで終了）&quot;)
+    try:
+        while True:
+            conn, addr = ss.accept()
+            with conn:
+                request = conn.recv(4096)
+                if not request:
+                    continue
+                print(&quot;受信したリクエスト:&quot;)
+                print(request.decode(errors=&quot;replace&quot;))
+                response = (
+                    &quot;HTTP/1.0 200 OK\r\n&quot;
+                    &quot;Content-Type: text/html; charset=utf-8\r\n&quot;
+                    f&quot;Content-Length: {len(BODY.encode())}\r\n&quot;
+                    &quot;\r\n&quot;
+                    + BODY
+                )
+                conn.sendall(response.encode())
+    except KeyboardInterrupt:
+        print(&quot;\n終了します&quot;)</code></pre></div><p>Content-Length は文字数ではなくバイト数です。本文に日本語を含めるときは encode() したあとの長さを使う点に注意してください（len(BODY.encode())）。また HTTP/1.0 では、レスポンスを送り終えて接続を閉じるのが基本動作になります。</p></div></details>
+    <div class="note-box">
+      <h3>発展課題</h3>
+      <p>リクエストラインを解析してパスを取り出し、存在しないパスには <code class="inline">404 Not Found</code> を返すように改造してみましょう。さらに進めば、パスに対応するファイルを返す本格的なサーバになります（講義第10回の内容です）。</p>
+    </div>
+  </section>
+
+  <section class="ex" id="ex4">
+    <h2><span class="ex-no">演習 4</span>シーザー暗号と総当たり解読</h2>
+    <p class="ex-meta">関連：情報セキュリティI 第6回（暗号）／基礎編「2. 暗号と認証」</p>
+    <h3>目的と学ぶこと</h3>
+    <p>古典暗号の代表であるシーザー暗号（アルファベットを一定数ずらす暗号）を実装します。暗号化と復号が「鍵（ずらす数）」で対になっていること、そして鍵の候補が26通りしかない暗号は<strong>総当たり（ブルートフォース）で簡単に解読できる</strong>ことを体感します。「鍵の候補の数（鍵空間）が小さい暗号は弱い」という、暗号の強さを考える出発点です。</p>
+    <h3>課題</h3>
+    <ol>
+      <li><code class="inline">caesar.py</code> の雛形の TODO を埋めて、シーザー暗号の関数を完成させる</li>
+      <li><code class="inline">attack at dawn</code> を鍵3で暗号化し、<code class="inline">dwwdfn dw gdzq</code> になることを確認する</li>
+      <li>総当たり解読のループを完成させ、鍵を知らない状態から元の文を復元する</li>
+    </ol>
+    <h3>雛形コード</h3>
+    <div class="code-wrap"><div class="code-title">caesar.py（雛形）</div><pre class="code"><code>def caesar(text, shift):
+    result = &quot;&quot;
+    for ch in text:
+        if &quot;a&quot; &lt;= ch &lt;= &quot;z&quot;:
+<span class="todo">            # TODO: アルファベットを shift 分ずらす（z の次は a に戻るよう剰余を使う）</span>
+            result += chr((ord(ch) - ord(&quot;a&quot;) + _____) % _____ + ord(&quot;a&quot;))
+        elif &quot;A&quot; &lt;= ch &lt;= &quot;Z&quot;:
+            result += chr((ord(ch) - ord(&quot;A&quot;) + shift) % 26 + ord(&quot;A&quot;))
+        else:
+            result += ch
+    return result
+
+cipher = caesar(&quot;attack at dawn&quot;, 3)
+print(cipher)              # dwwdfn dw gdzq になるはず
+print(caesar(cipher, -3))  # 元の文に戻るはず
+
+# 総当たり解読：鍵を 0〜25 すべて試す
+for shift in range(_____):
+    print(shift, caesar(cipher, -shift))</code></pre></div>
+    <h3>実行方法</h3>
+    <div class="code-wrap"><div class="code-title">ターミナル</div><pre class="code"><code>python3 caesar.py</code></pre></div>
+    <h3>期待される出力</h3>
+    <pre class="out">平文　: attack at dawn
+暗号文: dwwdfn dw gdzq
+復号　: attack at dawn
+
+--- 総当たり解読（鍵を0〜25すべて試す） ---
+鍵  0 で復号: dwwdfn dw gdzq
+鍵  1 で復号: cvvcem cv fcyp
+鍵  2 で復号: buubdl bu ebxo
+鍵  3 で復号: attack at dawn
+...（以下略。人間が読んで意味の通るものが正解の鍵です）</pre>
+    <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">caesar.py（模範解答）</div><pre class="code"><code>def caesar(text, shift):
+    result = &quot;&quot;
+    for ch in text:
+        if &quot;a&quot; &lt;= ch &lt;= &quot;z&quot;:
+            result += chr((ord(ch) - ord(&quot;a&quot;) + shift) % 26 + ord(&quot;a&quot;))
+        elif &quot;A&quot; &lt;= ch &lt;= &quot;Z&quot;:
+            result += chr((ord(ch) - ord(&quot;A&quot;) + shift) % 26 + ord(&quot;A&quot;))
+        else:
+            result += ch
+    return result
+
+plain = &quot;attack at dawn&quot;
+cipher = caesar(plain, 3)
+print(&quot;平文　:&quot;, plain)
+print(&quot;暗号文:&quot;, cipher)
+print(&quot;復号　:&quot;, caesar(cipher, -3))
+
+print(&quot;\n--- 総当たり解読（鍵を0〜25すべて試す） ---&quot;)
+for shift in range(26):
+    print(f&quot;鍵 {shift:2d} で復号: {caesar(cipher, -shift)}&quot;)</code></pre></div><p>ずらす処理は「a を 0 として数え、shift を足して 26 で割った余りを取る」のが定石です。復号は shift を負の数にするだけ。総当たりが効くのは、鍵が 26 通りしかないからです。現代の暗号は鍵の候補が天文学的な数になるよう設計されています。</p></div></details>
+    <div class="note-box">
+      <h3>発展課題</h3>
+      <p>総当たりではなく「頻度分析」で解読してみましょう。英文で最もよく現れる文字は e です。暗号文の中で最も多く現れる文字を数え、それが e だと仮定すると鍵が推定できます。<code class="inline">collections.Counter</code> を使うと簡単です。</p>
+    </div>
+  </section>
+
+  <section class="ex" id="ex5">
+    <h2><span class="ex-no">演習 5</span>ハッシュと雪崩効果</h2>
+    <p class="ex-meta">関連：情報セキュリティI 第5回・第6回（ハッシュ関数とパスワード保管）／基礎編「2. 暗号と認証」</p>
+    <h3>目的と学ぶこと</h3>
+    <p>ハッシュ関数 SHA-256 を実際に使い、「入力が1文字でも変わると出力がまったく別物になる」という<strong>雪崩効果（アバランチ効果）</strong>を目で確認します。サーバがパスワードそのものではなくハッシュ値を保存する理由（漏洩しても元のパスワードが分からない、改ざん検知に使える）の前提になる性質です。</p>
+    <h3>課題</h3>
+    <ol>
+      <li><code class="inline">hash_demo.py</code> の雛形の TODO を埋めて、文字列の SHA-256 ハッシュ値を返す関数を完成させる</li>
+      <li><code class="inline">password</code> と、最後の1文字だけ変えた <code class="inline">passwore</code> のハッシュ値を比べ、何文字異なるか数える</li>
+      <li>同じ文字列を2回ハッシュすると、必ず同じ値になることも確認する</li>
+    </ol>
+    <h3>雛形コード</h3>
+    <div class="code-wrap"><div class="code-title">hash_demo.py（雛形）</div><pre class="code"><code>import hashlib
+
+def sha256(text):
+<span class="todo">    # TODO: text をバイト列に変換し、SHA-256 のハッシュ値を16進数文字列で返す</span>
+    return hashlib.sha256(_____).hexdigest()
+
+h1 = sha256(&quot;password&quot;)
+h2 = sha256(&quot;passwore&quot;)  # 最後の1文字だけ違う
+print(h1)
+print(h2)
+
+<span class="todo"># TODO: 2つのハッシュ値が何文字異なるか数える</span>
+diff = sum(1 for a, b in zip(h1, h2) if _____)
+print(f&quot;64文字中 {diff} 文字が異なります&quot;)</code></pre></div>
+    <h3>実行方法</h3>
+    <div class="code-wrap"><div class="code-title">ターミナル</div><pre class="code"><code>python3 hash_demo.py</code></pre></div>
+    <h3>期待される出力</h3>
+    <pre class="out">password のハッシュ: 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8
+passwore のハッシュ: 983d1e2e97e2a7df780e6db431fb6c623663cd5e44ccae4dd686212e10db1652
+
+64文字のうち 61 文字が異なります
+入力が少しでも変わると、ハッシュ値は大きく変わります（雪崩効果）</pre>
+    <p>ハッシュ値は決定的（同じ入力→必ず同じ出力）なのに、似た入力でも出力は似ません。この「予測できなさ」が、ハッシュの安全性を支えています。</p>
+    <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">hash_demo.py（模範解答）</div><pre class="code"><code>import hashlib
+
+def sha256(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+h1 = sha256(&quot;password&quot;)
+h2 = sha256(&quot;passwore&quot;)  # 最後の1文字だけ変えたもの
+
+print(&quot;password のハッシュ:&quot;, h1)
+print(&quot;passwore のハッシュ:&quot;, h2)
+
+diff = sum(1 for a, b in zip(h1, h2) if a != b)
+print(f&quot;\n64文字のうち {diff} 文字が異なります&quot;)
+print(&quot;入力が少しでも変わると、ハッシュ値は大きく変わります（雪崩効果）&quot;)</code></pre></div><p>hashlib の関数はバイト列を受け取るので、文字列は encode() が必要です。hexdigest() は結果を16進数64文字（=256ビット）の文字列にします。異なる文字数を数える処理は zip で並べて比べるのが簡潔です。</p></div></details>
+    <div class="note-box">
+      <h3>発展課題</h3>
+      <p>パスワードをそのまま SHA-256 で保存する方式には、同じパスワードが同じハッシュになるため「レインボーテーブル」で逆引きされる弱点があります。それを防ぐ「ソルト」とは何か、基礎編「2. 暗号と認証」2.7 とあわせて調べてみましょう。</p>
+    </div>
+  </section>
+
+  <section class="ex" id="ex6">
+    <h2><span class="ex-no">演習 6</span>パスワード強度チェッカー</h2>
+    <p class="ex-meta">関連：情報セキュリティI 第5回（パスワードと攻撃）／基礎編「2. 暗号と認証」2.7</p>
+    <h3>目的と学ぶこと</h3>
+    <p>講義で学んだ「パスワードの強さは計算できる」を実装します。強さの本質は「攻撃者が試すべき組み合わせの総数 ＝（文字種のサイズ）<sup>長さ</sup>」です。自分でチェッカーを書くことで、<strong>長さが効く理由</strong>と、文字種を増やす効果を数字で理解します。ブルートフォース攻撃への防御の考え方そのものです。</p>
+    <h3>課題</h3>
+    <ol>
+      <li><code class="inline">pw_check.py</code> の雛形の TODO を埋めて、文字種のサイズを数える関数を完成させる</li>
+      <li>組み合わせ総数と、1秒に100億回試せると仮定した解読時間の目安、弱い／普通／強いの評価を表示する（模範解答の形を参考に、表示部分は自分で書いてよい）</li>
+      <li><code class="inline">abc123</code> と、自分が考えた長いパスワードで結果を比べる</li>
+    </ol>
+    <h3>雛形コード</h3>
+    <div class="code-wrap"><div class="code-title">pw_check.py（雛形）</div><pre class="code"><code>import string
+
+def charset_size(pw):
+    size = 0
+<span class="todo">    # TODO: pw に含まれる文字種を判定し、そのサイズを加える</span>
+    #        英小文字 26 / 英大文字 26 / 数字 10 / 記号 32
+    if any(c.islower() for c in pw):
+        size += _____
+    if any(_____ for c in pw):  # 英大文字の判定
+        size += 26
+    if any(_____ for c in pw):  # 数字の判定
+        size += 10
+    if any(c in string.punctuation for c in pw):
+        size += 32
+    return size
+
+pw = input(&quot;評価するパスワードを入力: &quot;)
+size = charset_size(pw)
+combos = size ** len(pw)  # 組み合わせの総数
+print(f&quot;文字種のサイズ: {size}、長さ: {len(pw)}&quot;)
+print(f&quot;組み合わせ総数: {combos:,}&quot;)</code></pre></div>
+    <h3>実行方法</h3>
+    <div class="code-wrap"><div class="code-title">ターミナル</div><pre class="code"><code>python3 pw_check.py</code></pre></div>
+    <h3>期待される出力</h3>
+    <pre class="out">$ python3 pw_check.py
+評価するパスワードを入力: abc123
+文字種のサイズ: 36、長さ: 6 文字
+組み合わせ総数: 2,176,782,336
+総当たりで破るまでの時間の目安: 最大 約 0.2 秒
+評価: 弱い</pre>
+    <p><code class="inline">abc123</code> は約21億通りもありますが、高速な攻撃の前では一瞬です。一方、文字種94・長さ12文字にすると組み合わせは約4.8×10<sup>23</sup> 通り、目安は約150万年になります。<strong>1文字増やすごとに組み合わせが文字種のサイズ倍になる</strong>——指数関数の効き目を実感してください。</p>
+    <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">pw_check.py（模範解答）</div><pre class="code"><code>import string
+
+def charset_size(pw):
+    &quot;&quot;&quot;パスワードに含まれる文字種の合計サイズを返す&quot;&quot;&quot;
+    size = 0
+    if any(c.islower() for c in pw):
+        size += 26  # 英小文字
+    if any(c.isupper() for c in pw):
+        size += 26  # 英大文字
+    if any(c.isdigit() for c in pw):
+        size += 10  # 数字
+    if any(c in string.punctuation for c in pw):
+        size += 32  # 記号
+    return size
+
+def human_time(seconds):
+    if seconds &lt; 60:
+        return f&quot;約 {seconds:,.1f} 秒&quot;
+    if seconds &lt; 3600:
+        return f&quot;約 {seconds / 60:,.1f} 分&quot;
+    if seconds &lt; 86400:
+        return f&quot;約 {seconds / 3600:,.1f} 時間&quot;
+    if seconds &lt; 31557600:
+        return f&quot;約 {seconds / 86400:,.1f} 日&quot;
+    return f&quot;約 {seconds / 31557600:,.0f} 年&quot;
+
+def evaluate(pw):
+    size = charset_size(pw)
+    combos = size ** len(pw)      # 組み合わせの総数
+    seconds = combos / 1e10       # 1秒に100億回試せると仮定
+    if seconds &lt; 86400:
+        level = &quot;弱い&quot;
+    elif seconds &lt; 31557600 * 10000:
+        level = &quot;普通&quot;
+    else:
+        level = &quot;強い&quot;
+    return size, combos, seconds, level
+
+pw = input(&quot;評価するパスワードを入力: &quot;)
+size, combos, seconds, level = evaluate(pw)
+print(f&quot;文字種のサイズ: {size}、長さ: {len(pw)} 文字&quot;)
+print(f&quot;組み合わせ総数: {combos:,}&quot;)
+print(f&quot;総当たりで破るまでの時間の目安: 最大 {human_time(seconds)}&quot;)
+print(f&quot;評価: {level}&quot;)</code></pre></div><p>評価は「解読時間の目安」で段階分けしています。実際の攻撃速度は環境やハッシュ方式で大きく変わるため、あくまで桁感をつかむための目安です。また、この計算はランダムなパスワードを前提にしています。人間が考えた単語ベースのパスワードは、辞書攻撃でずっと早く破られる点にも注意してください。</p></div></details>
+    <div class="note-box">
+      <h3>発展課題</h3>
+      <p>よく使われるパスワードのリスト（例：<code class="inline">password</code>, <code class="inline">123456</code>, <code class="inline">qwerty</code> など）を用意し、入力がリストに含まれていたら「辞書攻撃ですぐ破られます」と警告する機能を追加してみましょう。強度計算だけでは捉えられない弱さを検出できます。</p>
+    </div>
+  </section>
+
+  <section class="ex" id="ex7">
+    <h2><span class="ex-no">演習 7</span>アクセスログ解析</h2>
+    <p class="ex-meta">関連：情報セキュリティI 第7回・第9回（攻撃と対策）／基礎編「3. 脅威と攻撃手法」「4. 防御の考え方」</p>
+    <h3>目的と学ぶこと</h3>
+    <p>防御側の基本作業である<strong>ログ分析</strong>を体験します。Webサーバのアクセスログ（Apache形式のダミーデータ）から、ステータスコードの集計、404を多発させるIP、管理画面や設定ファイルを狙う不審なパスへのアクセスを抽出します。攻撃者は公開されていないはずのパスを総当たり的に探る（スキャン）ことが多く、ログにはその痕跡が残ります。</p>
+    <h3>課題</h3>
+    <ol>
+      <li>下記のダミーログを読み、1行が「IPアドレス … "メソッド パス HTTPのバージョン" ステータスコード サイズ」の並びになっていることを確認する</li>
+      <li><code class="inline">log_analyze.py</code> の雛形の TODO を埋めて、ステータスコード別件数、404を返したIP、不審なパス（<code class="inline">/admin</code>、<code class="inline">/wp-</code>、<code class="inline">/.env</code> で始まるもの）へのアクセスを抽出する</li>
+      <li>結果から「どのIPが、何を狙ったスキャンをしたか」を自分の言葉で説明できるようにする</li>
+    </ol>
+    <h3>ダミーログ</h3>
+    <p>以下はこの演習用に作った架空のログです（IPアドレスもテスト用の予約アドレスです）。</p>
+    <div class="code-wrap"><div class="code-title">access.log（ダミーデータ）</div><pre class="code"><code>192.168.1.10 - - [08/Dec/2026:10:00:01 +0900] &quot;GET /index.html HTTP/1.1&quot; 200 1024
+192.168.1.11 - - [08/Dec/2026:10:00:05 +0900] &quot;GET /style.css HTTP/1.1&quot; 200 2048
+192.168.1.10 - - [08/Dec/2026:10:01:12 +0900] &quot;GET /about.html HTTP/1.1&quot; 200 856
+203.0.113.99 - - [08/Dec/2026:10:02:31 +0900] &quot;GET /admin HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:32 +0900] &quot;GET /wp-login.php HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:33 +0900] &quot;GET /.env HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:34 +0900] &quot;GET /admin/config.php HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:35 +0900] &quot;GET /wp-admin/ HTTP/1.1&quot; 404 153
+192.168.1.12 - - [08/Dec/2026:10:03:44 +0900] &quot;GET /products.html HTTP/1.1&quot; 200 3120
+192.168.1.11 - - [08/Dec/2026:10:04:02 +0900] &quot;GET /old-page.html HTTP/1.1&quot; 404 153
+198.51.100.23 - - [08/Dec/2026:10:05:19 +0900] &quot;GET /index.html HTTP/1.1&quot; 200 1024
+203.0.113.99 - - [08/Dec/2026:10:05:40 +0900] &quot;GET /.env.bak HTTP/1.1&quot; 404 153
+192.168.1.10 - - [08/Dec/2026:10:06:27 +0900] &quot;POST /login HTTP/1.1&quot; 302 0
+198.51.100.23 - - [08/Dec/2026:10:07:03 +0900] &quot;GET /news.html HTTP/1.1&quot; 200 2210</code></pre></div>
+    <h3>雛形コード</h3>
+    <div class="code-wrap"><div class="code-title">log_analyze.py（雛形）</div><pre class="code"><code>from collections import Counter
+
+# ダミーのアクセスログ（Apache形式）
+LOG = &quot;&quot;&quot;192.168.1.10 - - [08/Dec/2026:10:00:01 +0900] &quot;GET /index.html HTTP/1.1&quot; 200 1024
+192.168.1.11 - - [08/Dec/2026:10:00:05 +0900] &quot;GET /style.css HTTP/1.1&quot; 200 2048
+192.168.1.10 - - [08/Dec/2026:10:01:12 +0900] &quot;GET /about.html HTTP/1.1&quot; 200 856
+203.0.113.99 - - [08/Dec/2026:10:02:31 +0900] &quot;GET /admin HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:32 +0900] &quot;GET /wp-login.php HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:33 +0900] &quot;GET /.env HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:34 +0900] &quot;GET /admin/config.php HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:35 +0900] &quot;GET /wp-admin/ HTTP/1.1&quot; 404 153
+192.168.1.12 - - [08/Dec/2026:10:03:44 +0900] &quot;GET /products.html HTTP/1.1&quot; 200 3120
+192.168.1.11 - - [08/Dec/2026:10:04:02 +0900] &quot;GET /old-page.html HTTP/1.1&quot; 404 153
+198.51.100.23 - - [08/Dec/2026:10:05:19 +0900] &quot;GET /index.html HTTP/1.1&quot; 200 1024
+203.0.113.99 - - [08/Dec/2026:10:05:40 +0900] &quot;GET /.env.bak HTTP/1.1&quot; 404 153
+192.168.1.10 - - [08/Dec/2026:10:06:27 +0900] &quot;POST /login HTTP/1.1&quot; 302 0
+198.51.100.23 - - [08/Dec/2026:10:07:03 +0900] &quot;GET /news.html HTTP/1.1&quot; 200 2210&quot;&quot;&quot;
+
+status_count = Counter()
+ip_404 = Counter()
+suspicious = []
+
+for line in LOG.strip().splitlines():
+    parts = line.split()
+    ip = parts[0]
+<span class="todo">    # TODO: パスとステータスコードは、それぞれ何番目の要素か</span>
+    path = parts[_____]
+    status = parts[_____]
+    status_count[status] += 1
+    if status == &quot;_____&quot;:  # 「ページが見つからない」を表すコード
+        ip_404[ip] += 1
+    if path.startswith((&quot;/admin&quot;, &quot;/wp-&quot;, &quot;/.env&quot;)):
+        suspicious.append((ip, path, status))
+
+# 結果の表示部分は、模範解答を参考に自分で書いてみよう</code></pre></div>
+    <h3>実行方法</h3>
+    <div class="code-wrap"><div class="code-title">ターミナル</div><pre class="code"><code>python3 log_analyze.py</code></pre></div>
+    <h3>期待される出力</h3>
+    <pre class="out">=== ステータスコード別の件数 ===
+200: 6 件
+302: 1 件
+404: 7 件
+
+=== 404 を返した IP（多い順） ===
+203.0.113.99: 6 件
+192.168.1.11: 1 件
+
+=== 不審なパスへのアクセス ===
+203.0.113.99 -&gt; /admin (404)
+203.0.113.99 -&gt; /wp-login.php (404)
+203.0.113.99 -&gt; /.env (404)
+203.0.113.99 -&gt; /admin/config.php (404)
+203.0.113.99 -&gt; /wp-admin/ (404)
+203.0.113.99 -&gt; /.env.bak (404)</pre>
+    <p><code class="inline">203.0.113.99</code> は1秒間隔で管理系のパスを次々に試しており、典型的なスキャンの痕跡です。すべて404（存在しない）で終わっているため、この試行自体は成功していません。一方 <code class="inline">192.168.1.11</code> の404は1件だけで、古いリンクを踏んだ通常の利用と考えるのが自然です。<strong>件数と間隔と対象パスをあわせて見る</strong>のがログ分析のコツです。</p>
+    <details class="answer"><summary>模範解答を見る</summary><div class="answer-body"><div class="code-wrap"><div class="code-title">log_analyze.py（模範解答）</div><pre class="code"><code>from collections import Counter
+
+# ダミーのアクセスログ（Apache形式）
+LOG = &quot;&quot;&quot;192.168.1.10 - - [08/Dec/2026:10:00:01 +0900] &quot;GET /index.html HTTP/1.1&quot; 200 1024
+192.168.1.11 - - [08/Dec/2026:10:00:05 +0900] &quot;GET /style.css HTTP/1.1&quot; 200 2048
+192.168.1.10 - - [08/Dec/2026:10:01:12 +0900] &quot;GET /about.html HTTP/1.1&quot; 200 856
+203.0.113.99 - - [08/Dec/2026:10:02:31 +0900] &quot;GET /admin HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:32 +0900] &quot;GET /wp-login.php HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:33 +0900] &quot;GET /.env HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:34 +0900] &quot;GET /admin/config.php HTTP/1.1&quot; 404 153
+203.0.113.99 - - [08/Dec/2026:10:02:35 +0900] &quot;GET /wp-admin/ HTTP/1.1&quot; 404 153
+192.168.1.12 - - [08/Dec/2026:10:03:44 +0900] &quot;GET /products.html HTTP/1.1&quot; 200 3120
+192.168.1.11 - - [08/Dec/2026:10:04:02 +0900] &quot;GET /old-page.html HTTP/1.1&quot; 404 153
+198.51.100.23 - - [08/Dec/2026:10:05:19 +0900] &quot;GET /index.html HTTP/1.1&quot; 200 1024
+203.0.113.99 - - [08/Dec/2026:10:05:40 +0900] &quot;GET /.env.bak HTTP/1.1&quot; 404 153
+192.168.1.10 - - [08/Dec/2026:10:06:27 +0900] &quot;POST /login HTTP/1.1&quot; 302 0
+198.51.100.23 - - [08/Dec/2026:10:07:03 +0900] &quot;GET /news.html HTTP/1.1&quot; 200 2210&quot;&quot;&quot;
+
+status_count = Counter()
+ip_404 = Counter()
+suspicious = []
+
+for line in LOG.strip().splitlines():
+    parts = line.split()
+    ip = parts[0]
+    path = parts[6]
+    status = parts[8]
+    status_count[status] += 1
+    if status == &quot;404&quot;:
+        ip_404[ip] += 1
+    if path.startswith((&quot;/admin&quot;, &quot;/wp-&quot;, &quot;/.env&quot;)):
+        suspicious.append((ip, path, status))
+
+print(&quot;=== ステータスコード別の件数 ===&quot;)
+for status, count in sorted(status_count.items()):
+    print(f&quot;{status}: {count} 件&quot;)
+
+print(&quot;\n=== 404 を返した IP（多い順） ===&quot;)
+for ip, count in ip_404.most_common():
+    print(f&quot;{ip}: {count} 件&quot;)
+
+print(&quot;\n=== 不審なパスへのアクセス ===&quot;)
+for ip, path, status in suspicious:
+    print(f&quot;{ip} -&gt; {path} ({status})&quot;)</code></pre></div><p>空白で分割すると、パスは7番目（インデックス6）、ステータスコードは9番目（インデックス8）にあります。集計には collections.Counter が便利です。実務では fail2ban のようなツールが、この検出と遮断を自動化しています。</p></div></details>
+    <div class="note-box">
+      <h3>発展課題</h3>
+      <p><code class="inline">POST /login</code> へのアクセスだけを抽出して数えてみましょう。短時間に大量のログイン試行があれば、パスワードへの総当たりやリスト攻撃の兆候かもしれません。時刻の情報も使って「1分あたりの件数」を集計できると、より実務的になります。</p>
+    </div>
+  </section>
+
+  <div class="sources">
+    <h2>出典</h2>
+    <p>コンピュータネットワーク 第7回・第9回・第10回／情報セキュリティI 第5回・第6回・第7回・第9回</p>
+  </div>
+
+  <nav class="pager" aria-label="章の前後ナビゲーション">
+    <a href="quiz.html" class="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span><span class="pager-label">前へ</span><span class="pager-title">チェックテスト</span></span></a>
+    <a href="index.html" class="next"><span><span class="pager-label">次へ</span><span class="pager-title">トップ</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+  </nav>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p>コンピュータの仕組み入門 — 大学の講義資料（情報倫理・情報セキュリティI・コンピュータネットワーク）をもとに作成した学習ノートのWeb版です。</p>
+  </div>
+</footer>
+</body>
+</html>

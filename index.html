@@ -13,13 +13,16 @@
     <nav aria-label="サイト内ナビゲーション">
       <ul>
         <li><a href="index.html" class="current" aria-current="page">トップ</a></li>
+        <li class="nav-label">基礎編</li>
         <li><a href="network.html">ネットワークの仕組み</a></li>
         <li><a href="crypto.html">暗号と認証</a></li>
         <li><a href="threats.html">脅威と攻撃手法</a></li>
         <li><a href="defense.html">防御の考え方</a></li>
         <li><a href="privacy.html">プライバシーと倫理・法制度</a></li>
         <li><a href="glossary.html">用語集</a></li>
+        <li class="nav-label">演習編</li>
         <li><a href="quiz.html">チェックテスト</a></li>
+        <li><a href="exercises.html">コード演習</a></li>
       </ul>
     </nav>
   </div>
@@ -28,65 +31,96 @@
   <section class="hero">
     <p class="hero-eyebrow">LEARNING NOTES</p>
     <h1>コンピュータの仕組み入門</h1>
-    <p class="lead">コンピュータとネットワークの仕組みを、基礎用語から説明する学習サイトです。大学の講義資料（情報倫理・情報セキュリティI・コンピュータネットワーク）をもとに、テーマ別に整理しました。</p>
+    <p class="lead">コンピュータとネットワークの仕組みを、基礎用語から説明する学習サイトです。大学の講義資料（情報倫理・情報セキュリティI・コンピュータネットワーク）をもとに、テーマ別に整理しました。「基礎編」で読んで理解し、「演習編」で手を動かして確かめる、2つのトラックで学べます。</p>
   </section>
 
-  <div class="chapter-list">
-    <div class="chapter-card card-network">
-      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></div>
-      <h2>1. ネットワークの仕組み</h2>
-      <p>インターネットの成り立ち、階層モデル、IPアドレスとポート番号、DNS・DHCP、メールとWeb（HTTP/HTTPS）の仕組みを解説します。</p>
-      <a href="network.html">読む →</a>
+  <section class="track">
+    <div class="track-head">
+      <span class="track-tag">基礎編</span>
+      <h2>読んで理解する</h2>
+      <p>仕組みと考え方を、図解とともに順を追って解説します。</p>
     </div>
-    <div class="chapter-card card-crypto">
-      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4"/></svg></div>
-      <h2>2. 暗号と認証</h2>
-      <p>共通鍵暗号・公開鍵暗号・ハッシュ関数・電子署名・PKIといった暗号技術と、身元確認・当人認証・認可の全体像、パスワードをめぐる攻防を解説します。</p>
-      <a href="crypto.html">読む →</a>
+    <div class="chapter-list">
+      <div class="chapter-card card-network">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></div>
+        <h2>1. ネットワークの仕組み</h2>
+        <p>インターネットの成り立ち、階層モデル、IPアドレスとポート番号、DNS・DHCP、メールとWeb（HTTP/HTTPS）の仕組みを解説します。</p>
+        <a href="network.html">読む →</a>
+      </div>
+      <div class="chapter-card card-crypto">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4"/></svg></div>
+        <h2>2. 暗号と認証</h2>
+        <p>共通鍵暗号・公開鍵暗号・ハッシュ関数・電子署名・PKIといった暗号技術と、身元確認・当人認証・認可の全体像、パスワードをめぐる攻防を解説します。</p>
+        <a href="crypto.html">読む →</a>
+      </div>
+      <div class="chapter-card card-threats">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><circle cx="12" cy="16.6" r="0.6" fill="currentColor" stroke="none"/></svg></div>
+        <h2>3. 脅威と攻撃手法</h2>
+        <p>資産・脅威・脆弱性・リスクの枠組みから、Webアプリへの攻撃、マルウェア、人を狙う攻撃、DoS/DDoS攻撃まで、代表的な攻撃手法を解説します。</p>
+        <a href="threats.html">読む →</a>
+      </div>
+      <div class="chapter-card card-defense">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.8L12 3z"/><path d="m9 11.6 2.2 2.2 4-4.2"/></svg></div>
+        <h2>4. 防御の考え方</h2>
+        <p>リスクマネジメントとISMS、管理策の4分類、DMZ・IDS/IPS・WAFなどの防御技術、多層防御とガバナンスの視点を解説します。</p>
+        <a href="defense.html">読む →</a>
+      </div>
+      <div class="chapter-card card-privacy">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v7.5M9.5 10v7.5M14.5 10v7.5M19 10v7.5"/><path d="M3 21h18"/><path d="M3 17.5h18"/></svg></div>
+        <h2>5. プライバシーと倫理・法制度</h2>
+        <p>個人情報保護法やGDPR、マイナンバーの安全管理、本人確認と匿名化、セキュリティ関連の法制度、知的財産と社会・倫理の広がりを解説します。</p>
+        <a href="privacy.html">読む →</a>
+      </div>
+      <div class="chapter-card card-glossary">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div>
+        <h2>用語集</h2>
+        <p>各章に登場する基本用語（約60語）を、簡潔な定義と出典付きでまとめました。</p>
+        <a href="glossary.html">読む →</a>
+      </div>
     </div>
-    <div class="chapter-card card-threats">
-      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><circle cx="12" cy="16.6" r="0.6" fill="currentColor" stroke="none"/></svg></div>
-      <h2>3. 脅威と攻撃手法</h2>
-      <p>資産・脅威・脆弱性・リスクの枠組みから、Webアプリへの攻撃、マルウェア、人を狙う攻撃、DoS/DDoS攻撃まで、代表的な攻撃手法を解説します。</p>
-      <a href="threats.html">読む →</a>
+  </section>
+
+  <section class="track">
+    <div class="track-head">
+      <span class="track-tag">演習編</span>
+      <h2>手を動かして試す</h2>
+      <p>クイズで知識を確認し、Pythonコードを書いて仕組みを体感します。</p>
     </div>
-    <div class="chapter-card card-defense">
-      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.8L12 3z"/><path d="m9 11.6 2.2 2.2 4-4.2"/></svg></div>
-      <h2>4. 防御の考え方</h2>
-      <p>リスクマネジメントとISMS、管理策の4分類、DMZ・IDS/IPS・WAFなどの防御技術、多層防御とガバナンスの視点を解説します。</p>
-      <a href="defense.html">読む →</a>
+    <div class="chapter-list">
+      <div class="chapter-card card-quiz">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.9"/><path d="m3.5 12 1.2 1.2L7 10.9"/><path d="m3.5 18 1.2 1.2L7 16.9"/></svg></div>
+        <h2>チェックテスト</h2>
+        <p>講義の一回ごとに用意した4択クイズ（全31回・93問）。クリックするとその場で正誤と解説が表示され、回ごとと全体のスコアが分かります。</p>
+        <a href="quiz.html">解く →</a>
+      </div>
+      <div class="chapter-card card-exercises">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg></div>
+        <h2>コード演習</h2>
+        <p>Pythonで実際にコードを書く演習（全7題）。EchoサーバやHTTPサーバの実装、シーザー暗号の解読、ハッシュの雪崩効果、パスワード強度チェッカー、アクセスログ解析まで、すべて自分のPCの中で完結します。</p>
+        <a href="exercises.html">取り組む →</a>
+      </div>
     </div>
-    <div class="chapter-card card-privacy">
-      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v7.5M9.5 10v7.5M14.5 10v7.5M19 10v7.5"/><path d="M3 21h18"/><path d="M3 17.5h18"/></svg></div>
-      <h2>5. プライバシーと倫理・法制度</h2>
-      <p>個人情報保護法やGDPR、マイナンバーの安全管理、本人確認と匿名化、セキュリティ関連の法制度、知的財産と社会・倫理の広がりを解説します。</p>
-      <a href="privacy.html">読む →</a>
-    </div>
-    <div class="chapter-card card-glossary">
-      <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div>
-      <h2>用語集</h2>
-      <p>各章に登場する基本用語（約60語）を、簡潔な定義と出典付きでまとめました。</p>
-      <a href="glossary.html">読む →</a>
-    </div>
-  </div>
+  </section>
 
   <section class="path">
     <h2>学習の進め方（おすすめ順路）</h2>
-    <p>各章は「仕組み → 守る技術 → 攻撃 → 防御 → 社会のルール」という流れでつながっています。番号順に進むのがおすすめです。言葉でつまずいたら用語集に戻り、最後にチェックテストで理解を確認しましょう。</p>
+    <p>まずは基礎編を番号順に読み、言葉でつまずいたら用語集に戻ります。各章は「仕組み → 守る技術 → 攻撃 → 防御 → 社会のルール」という流れでつながっています。読み終えたら演習編へ。チェックテストで知識を確認し、コード演習で実際に手を動かすと、仕組みが体感として定着します。</p>
     <div class="path-flow">
-      <a class="path-step ps-network" href="network.html"><span class="ps-no">STEP 1</span><span class="ps-title">ネットワークの仕組み</span><span class="ps-desc">通信の土台を理解する</span></a>
+      <a class="path-step ps-network" href="network.html"><span class="ps-no">基礎 1</span><span class="ps-title">ネットワークの仕組み</span><span class="ps-desc">通信の土台を理解する</span></a>
       <svg class="path-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-      <a class="path-step ps-crypto" href="crypto.html"><span class="ps-no">STEP 2</span><span class="ps-title">暗号と認証</span><span class="ps-desc">守るための技術を知る</span></a>
+      <a class="path-step ps-crypto" href="crypto.html"><span class="ps-no">基礎 2</span><span class="ps-title">暗号と認証</span><span class="ps-desc">守るための技術を知る</span></a>
       <svg class="path-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-      <a class="path-step ps-threats" href="threats.html"><span class="ps-no">STEP 3</span><span class="ps-title">脅威と攻撃手法</span><span class="ps-desc">攻撃者の手口を知る</span></a>
+      <a class="path-step ps-threats" href="threats.html"><span class="ps-no">基礎 3</span><span class="ps-title">脅威と攻撃手法</span><span class="ps-desc">攻撃者の手口を知る</span></a>
       <svg class="path-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-      <a class="path-step ps-defense" href="defense.html"><span class="ps-no">STEP 4</span><span class="ps-title">防御の考え方</span><span class="ps-desc">守り方の全体像をつかむ</span></a>
+      <a class="path-step ps-defense" href="defense.html"><span class="ps-no">基礎 4</span><span class="ps-title">防御の考え方</span><span class="ps-desc">守り方の全体像をつかむ</span></a>
       <svg class="path-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-      <a class="path-step ps-privacy" href="privacy.html"><span class="ps-no">STEP 5</span><span class="ps-title">プライバシーと倫理・法制度</span><span class="ps-desc">社会のルールを学ぶ</span></a>
+      <a class="path-step ps-privacy" href="privacy.html"><span class="ps-no">基礎 5</span><span class="ps-title">プライバシーと倫理・法制度</span><span class="ps-desc">社会のルールを学ぶ</span></a>
       <svg class="path-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-      <a class="path-step ps-glossary" href="glossary.html"><span class="ps-no">STEP 6</span><span class="ps-title">用語集</span><span class="ps-desc">言葉の意味を確認する</span></a>
+      <a class="path-step ps-glossary" href="glossary.html"><span class="ps-no">基礎 6</span><span class="ps-title">用語集</span><span class="ps-desc">言葉の意味を確認する</span></a>
       <svg class="path-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-      <a class="path-step ps-quiz" href="quiz.html"><span class="ps-no">STEP 7</span><span class="ps-title">チェックテスト</span><span class="ps-desc">一回ごとの理解を確認する</span></a>
+      <a class="path-step ps-quiz" href="quiz.html"><span class="ps-no">演習 1</span><span class="ps-title">チェックテスト</span><span class="ps-desc">一回ごとの理解を確認する</span></a>
+      <svg class="path-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      <a class="path-step ps-exercises" href="exercises.html"><span class="ps-no">演習 2</span><span class="ps-title">コード演習</span><span class="ps-desc">コードを書いて仕組みを体感する</span></a>
     </div>
   </section>
 </main>
